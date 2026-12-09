@@ -692,6 +692,30 @@ JSON/TOML giữ nguyên byte; manifest là xác nhận bao phủ các file cấu
 
 ---
 
+## Xác nhận của Codex — 2026-12-09
+
+- **Agent**: Codex, phiên làm việc hiện tại.
+- **Repository**: `TOTAL_LAB-PRACTICE_REINFORCEMENT_LEARNING`.
+- **Phạm vi**: Lab 1, Q01–Q02.
+
+### Nguồn đã đối chiếu
+
+- [Tổng quan quy tắc repo](../.agents/README.md)
+- [Quy trình làm việc của agent](../.agents/rules/AGENT_AI.md)
+- [Quy tắc audit codebase](../.agents/rules/CODEBASE_AUDIT.md)
+- [Quy tắc header notebook](../.agents/rules/NOTEBOOK_HEADER_CONVENTION.md)
+- [Kế hoạch tổng thể Lab 1](../docs/plan/plan_overview/lab/lab1/plan_overview.md)
+
+### Xác nhận
+
+Codex xác nhận áp dụng quy trình Human review cho phạm vi trên.
+Trình bày phương án và cách kiểm tra trước khi sửa, triển khai
+sau khi Human phê duyệt, và báo rõ kết quả đã kiểm chứng.
+
+**Signature**: Codex — phiên làm việc hiện tại — 2026-12-09 (+07:00)
+
+---
+
 <div align="center">
 
 **[⬆ Back to Top](#table-of-contents)**

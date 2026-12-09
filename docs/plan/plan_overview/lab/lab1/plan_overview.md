@@ -2776,4 +2776,14 @@ https://gymnasium.farama.org/api/wrappers/misc_wrappers/
 
 Official documentation references do not establish the installed runtime version.
 
+## Cập nhật triển khai Q01–Q02
+
+- **Ngày cập nhật**: 2026-12-09.
+- **Phạm vi**: Environment foundation của Thường, gồm Q01, Q02 và các mục N01–N02 trong notebook chung.
+- **Dependency**: Python 3.12, Gymnasium 1.4.0, NumPy 2.5.5 và Matplotlib 3.11.2. Các phiên bản thư viện được khóa trong [requirements.txt](../../../../../src/lab/lab_1/requirements.txt).
+- **Cấu hình**: CartPole-v1 giới hạn 500 bước, MountainCar-v0 giới hạn 200 bước với `goal_velocity=0.0`. Seed gốc là 42. Mặc định chạy headless và factory hỗ trợ chuyển tiếp chế độ `human` hoặc `rgb_array`.
+- **Bàn giao**: [EnvironmentConfig](../../../../../src/lab/lab_1/config/environment_config.py), [factory](../../../../../src/lab/lab_1/src/environments/factory.py), [kiểu dữ liệu dùng chung](../../../../../src/lab/lab_1/src/contracts.py), [inspection](../../../../../src/lab/lab_1/src/environments/inspection.py) và [notebook Lab 1](../../../../../src/lab/lab_1/notebook/lab1_reinforcement_learning_baseline.ipynb).
+- **Kết quả xác minh**: Kernel Python 3.12.7 với đúng ba phiên bản đã chạy N01–N02. N02 in observation space, action space, reward và điều kiện dừng của cả hai môi trường. Kernel thiếu Gymnasium và lệch NumPy in báo cáo N01 rồi dừng trước N02. Factory đã chạy `reset()` và `step()` ở chế độ headless cho cả hai môi trường.
+- **Giới hạn xác minh**: Hai chế độ có hình được kiểm tra ở mức chuyển tiếp tham số. Cửa sổ và frame render thực tế chưa được chạy. Output xác minh notebook chưa được ghi vào file.
+
 END OF MASTER PLAN.
