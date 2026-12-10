@@ -252,6 +252,31 @@ class PlanningComparison:
 
 
 @dataclass(frozen=True)
+class EvaluationResult:
+    policy_id: str
+    episodes: tuple[EpisodeResult, ...]
+    summary: EpisodeSummary
+    fallback_decisions: int | None
+    total_decisions: int
+    fallback_frequency: float | None
+    evaluation_seed_fingerprint: str
+    environment_fingerprint: str
+    policy_fingerprint: str
+    run_metadata: RunMetadata
+
+
+@dataclass(frozen=True)
+class ComparisonResult:
+    evaluations: tuple[EvaluationResult, ...]
+    metrics_table: tuple[tuple[str, str, str, str], ...]
+    comparison_summary: Mapping[str, float]
+    protocol_fingerprint: str
+    environment_id: str
+    evaluation_config_fingerprint: str
+    run_metadata: RunMetadata
+
+
+@dataclass(frozen=True)
 class EnvironmentInfo:
     env_id: str
     gymnasium_version: str

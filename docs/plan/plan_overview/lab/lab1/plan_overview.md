@@ -2786,4 +2786,23 @@ Official documentation references do not establish the installed runtime version
 - **Kết quả xác minh**: Kernel Python 3.12.7 với đúng ba phiên bản đã chạy N01–N02. N02 in observation space, action space, reward và điều kiện dừng của cả hai môi trường. Kernel thiếu Gymnasium và lệch NumPy in báo cáo N01 rồi dừng trước N02. Factory đã chạy `reset()` và `step()` ở chế độ headless cho cả hai môi trường.
 - **Giới hạn xác minh**: Hai chế độ có hình được kiểm tra ở mức chuyển tiếp tham số. Cửa sổ và frame render thực tế chưa được chạy. Output xác minh notebook chưa được ghi vào file.
 
+## Cập nhật triển khai Q04E–Q05
+
+- **Ngày cập nhật**: 2026-12-10.
+- **Phạm vi**: Evaluation, comparison và analysis của Nhật, gồm Q04E, Q05 và các mục N11–N13 trong notebook chung.
+- **Môi trường**: Python 3.14.8 (arm64, Homebrew) trong `.venv/`; `venv/` cũ (Python 3.10.11) được giữ nguyên. Python 3.12 không có trên máy này. Dependency giữ nguyên `gymnasium==1.4.0`, `numpy==2.5.5`, `matplotlib==3.11.2`; `pip check` không phát hiện xung đột.
+- **File mới**: [evaluation_config.py](../../../../../src/lab/lab_1/config/evaluation_config.py), [policy_adapter.py](../../../../../src/lab/lab_1/src/evaluation/policy_adapter.py), [evaluate_rollouts.py](../../../../../src/lab/lab_1/src/evaluation/evaluate_rollouts.py), [comparison_plots.py](../../../../../src/lab/lab_1/src/visualization/comparison_plots.py).
+- **File được mở rộng có kiểm soát**: [metrics.py](../../../../../src/lab/lab_1/src/evaluation/metrics.py) (thêm hàm, giữ nguyên hàm cũ), [contracts.py](../../../../../src/lab/lab_1/src/contracts.py) (thêm `EvaluationResult`, `ComparisonResult`), [discretization.py](../../../../../src/lab/lab_1/src/mdp/discretization.py) (thêm `encode_readonly` để không làm lệch clipping diagnostics của experiment khác).
+- **Giao thức đánh giá**: `CartPole-v1`, 100 episodes mỗi policy, cùng ordered reset seeds, action seeds riêng theo policy, seed stream `evaluation` tách khỏi `baseline`, `sampling`, `validation`.
+- **Kết quả Q04E (actual)**: mean return Random 20.79, Value Iteration 210.57, Policy Iteration 181.13; sample SD lần lượt 9.3887, 72.4412, 67.6337; fallback frequency 0 với cả hai DP policy.
+- **Q04E-a**: ĐÃ_TRẢ_LỜI.
+- **Q04E-b**: ĐÃ_TRẢ_LỜI. VI 1376 sweeps (0.3253 s) so với PI 8 outer iterations / 14672 inner sweeps (1.5595 s); không so sánh trực tiếp sweep với outer iteration.
+- **Q04E-c**: ĐÃ_TRẢ_LỜI. Random ít biến động nhưng performance thấp; VI và PI biến động lớn hơn nhưng return cao hơn nhiều.
+- **Q05-a đến Q05-e**: ĐÃ_TRẢ_LỜI trong N12.
+- **Notebook execution**: chạy từ clean kernel, 15/15 code cells thực thi, 0 error cells, outputs được lưu.
+- **Bug record**: [bug_lab1_001](../../../../bugs/lab/lab1/bug_lab1_001_python_310_numpy_incompatibility.md) cho lỗi Python 3.10 / NumPy 2.5.5, trạng thái RESOLVED.
+- **Giới hạn đã biết**: model xấp xỉ với 93.52% trạng thái không được hỗ trợ; một evaluation run mỗi policy; chưa có kiểm định thống kê; VI và PI khác nhau tại 15 trạng thái.
+- **Formal test suite**: CHƯA_CHẠY (không được cấp quyền trong nhiệm vụ này).
+- **Trạng thái bàn giao**: M05 hoàn thành source, notebook và documentation.
+
 END OF MASTER PLAN.

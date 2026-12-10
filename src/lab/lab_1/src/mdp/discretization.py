@@ -69,6 +69,35 @@ class StateDiscretizer:
             raise ValueError("Observation must contain only finite values")
         return arr
 
+    def encode_readonly(self, observation: np.ndarray) -> int:
+        arr = np.asarray(observation, dtype=np.float64)
+        if arr.shape != (4,):
+            raise ValueError(f"Expected observation shape (4,), got {arr.shape}")
+        if not np.all(np.isfinite(arr)):
+            raise ValueError("Observation must contain only finite values")
+        indices: list[int] = []
+        for dim in range(4):
+            val = float(arr[dim])
+            low = self._lows[dim]
+            high = self._highs[dim]
+            if val < low:
+                val = low
+            elif val > high:
+                val = high
+
+            edges = self._spec.edges[dim]
+            n_bins = self._spec.bins[dim]
+            if val == high:
+                idx = n_bins - 1
+            else:
+                idx = int(np.searchsorted(edges, val, side="right")) - 1
+                if idx < 0:
+                    idx = 0
+                elif idx >= n_bins:
+                    idx = n_bins - 1
+            indices.append(idx)
+        return self.flatten((indices[0], indices[1], indices[2], indices[3]))
+
     def encode_tuple(self, observation: np.ndarray) -> tuple[int, int, int, int]:
         arr = self._validate_observation(observation)
         self._total_encoded += 1

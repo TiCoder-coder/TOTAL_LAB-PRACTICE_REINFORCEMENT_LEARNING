@@ -6,10 +6,13 @@ import numpy as np
 from numpy.typing import NDArray
 
 from ..contracts import (
+    ComparisonResult,
     DPResult,
     EpisodeResult,
     EpisodeSummary,
+    EvaluationResult,
     PlanningComparison,
+    RunMetadata,
 )
 
 
@@ -118,4 +121,120 @@ def compare_planning_results(
         agreed_within_tolerance=agreed,
         faster_algorithm=faster,
         metrics_table=metrics_table,
+    )
+
+
+def format_metric(value: float | int | None, digits: int = 4) -> str:
+    if value is None:
+        return "NOT_APPLICABLE"
+    if isinstance(value, float):
+        return f"{value:.{digits}f}"
+    return str(value)
+
+
+def summarize_evaluation(
+    policy_id: str,
+    episodes: Sequence[EpisodeResult],
+    fallback_decisions: int | None,
+    evaluation_seed_fingerprint: str,
+    environment_fingerprint: str,
+    policy_fingerprint: str,
+    run_metadata: RunMetadata,
+) -> EvaluationResult:
+    summary = summarize_episodes(episodes)
+    total_decisions = int(sum(episode.episode_length for episode in episodes))
+    if fallback_decisions is None:
+        fallback_frequency = None
+    else:
+        if fallback_decisions < 0:
+            raise ValueError("fallback_decisions must be nonnegative")
+        if total_decisions <= 0:
+            raise ValueError("total decisions must be positive to compute fallback frequency")
+        fallback_frequency = fallback_decisions / total_decisions
+    return EvaluationResult(
+        policy_id=policy_id,
+        episodes=tuple(episodes),
+        summary=summary,
+        fallback_decisions=fallback_decisions,
+        total_decisions=total_decisions,
+        fallback_frequency=fallback_frequency,
+        evaluation_seed_fingerprint=evaluation_seed_fingerprint,
+        environment_fingerprint=environment_fingerprint,
+        policy_fingerprint=policy_fingerprint,
+        run_metadata=run_metadata,
+    )
+
+
+def build_comparison_table(
+    evaluations: Sequence[EvaluationResult],
+) -> tuple[tuple[str, str, str, str], ...]:
+    if len(evaluations) != 3:
+        raise ValueError("comparison table requires exactly three policy evaluations")
+    headers = tuple(evaluation.policy_id for evaluation in evaluations)
+
+    rows = [
+        ("Evaluation episodes",) + (tuple(str(evaluation.summary.episode_count) for evaluation in evaluations)
+        ),
+        ("Mean return",) + (tuple(format_metric(evaluation.summary.mean_return) for evaluation in evaluations)
+        ),
+        ("Sample SD",) + (tuple(format_metric(evaluation.summary.std_return) for evaluation in evaluations)
+        ),
+        ("Median return",) + (tuple(format_metric(evaluation.summary.median_return) for evaluation in evaluations)
+        ),
+        ("Min return",) + (tuple(format_metric(evaluation.summary.min_return) for evaluation in evaluations)
+        ),
+        ("Max return",) + (tuple(format_metric(evaluation.summary.max_return) for evaluation in evaluations)
+        ),
+        ("Mean episode length",) + (tuple(format_metric(evaluation.summary.mean_length) for evaluation in evaluations)
+        ),
+        ("Termination count",) + (tuple(str(sum(1 for episode in evaluation.episodes if episode.terminated)) for evaluation in evaluations)
+        ),
+        ("Truncation count",) + (tuple(str(sum(1 for episode in evaluation.episodes if episode.truncated)) for evaluation in evaluations)
+        ),
+        ("Fallback frequency",) + (tuple(format_metric(evaluation.fallback_frequency) for evaluation in evaluations)
+        ),
+    ]
+    table_headers = ("Metric", headers[0], headers[1], headers[2])
+    return (table_headers, tuple(rows))
+
+
+def comparison_summary(evaluations: Sequence[EvaluationResult]) -> dict[str, float]:
+    if len(evaluations) != 3:
+        raise ValueError("comparison summary requires exactly three policy evaluations")
+    means = {evaluation.policy_id: evaluation.summary.mean_return for evaluation in evaluations}
+    random_mean = means["random"]
+    best_policy = max(means, key=lambda policy_id: means[policy_id])
+    summary = {
+        "best_mean_return": means[best_policy],
+        "worst_mean_return": min(means.values()),
+        "mean_return_spread": max(means.values()) - min(means.values()),
+        "value_iteration_minus_policy_iteration": means["value_iteration"] - means["policy_iteration"],
+        "value_iteration_minus_random": means["value_iteration"] - random_mean,
+        "policy_iteration_minus_random": means["policy_iteration"] - random_mean,
+    }
+    if random_mean != 0.0:
+        summary["value_iteration_improvement_percent"] = (
+            (means["value_iteration"] - random_mean) / random_mean * 100.0
+        )
+        summary["policy_iteration_improvement_percent"] = (
+            (means["policy_iteration"] - random_mean) / random_mean * 100.0
+        )
+    return summary
+
+
+def assemble_comparison(
+    evaluations: Sequence[EvaluationResult],
+    environment_id: str,
+    evaluation_config_fingerprint: str,
+    protocol_fingerprint: str,
+    run_metadata: RunMetadata,
+) -> ComparisonResult:
+    return ComparisonResult(
+        evaluations=tuple(evaluations),
+        metrics_table=build_comparison_table(evaluations),
+        comparison_summary=comparison_summary(evaluations),
+        protocol_fingerprint=protocol_fingerprint,
+        environment_id=environment_id,
+        evaluation_config_fingerprint=evaluation_config_fingerprint,
+        run_metadata=run_metadata,
     )

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="460" viewBox="0 0 1600 460" role="img" aria-labelledby="title description">
+  <title id="title">Lab 1 — Foundations of Reinforcement Learning</title>
+  <desc id="description">Blue and gold scientific technology banner showing an agent and environment loop with states, actions, rewards, and model-based planning.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#020617"/>
+      <stop offset="0.55" stop-color="#0B163F"/>
+      <stop offset="1" stop-color="#102B68"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.58" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#F5B942"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#7DD3FC" stroke-opacity="0.10" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="460" rx="26" fill="url(#background)"/>
+  <rect width="1600" height="460" rx="26" fill="url(#grid)"/>
+  <path d="M0 392C280 320 438 462 716 385S1194 312 1600 382V460H0Z" fill="#06102E" fill-opacity="0.62"/>
+  <path d="M0 390C280 318 438 460 716 383S1194 310 1600 380" fill="none" stroke="url(#accent)" stroke-opacity="0.48" stroke-width="2"/>
+
+  <g fill="none" stroke="#22D3EE" stroke-opacity="0.62" stroke-width="2">
+    <path d="M1110 122L1242 170L1374 118L1490 174"/>
+    <path d="M1110 122L1160 268L1292 318L1374 118"/>
+    <path d="M1242 170L1292 318L1490 174"/>
+    <path d="M1160 268L1068 350L1292 318L1490 174"/>
+    <path d="M1374 118L1454 300" stroke="#F5B942" stroke-opacity="0.65"/>
+  </g>
+  <g stroke="#020617" stroke-width="4">
+    <circle cx="1110" cy="122" r="9" fill="#22D3EE"/>
+    <circle cx="1242" cy="170" r="11" fill="#F5B942"/>
+    <circle cx="1374" cy="118" r="8" fill="#60A5FA"/>
+    <circle cx="1490" cy="174" r="10" fill="#22D3EE"/>
+    <circle cx="1160" cy="268" r="8" fill="#F5B942"/>
+    <circle cx="1292" cy="318" r="11" fill="#22D3EE"/>
+    <circle cx="1454" cy="300" r="8" fill="#F5B942"/>
+    <circle cx="1068" cy="350" r="7" fill="#60A5FA"/>
+  </g>
+
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <text x="92" y="94" fill="#67E8F9" font-size="19" font-weight="700" letter-spacing="4">REINFORCEMENT LEARNING SERIES</text>
+    <text x="88" y="224" fill="#F8FAFC" font-size="102" font-weight="800" letter-spacing="-3">LAB 01</text>
+    <rect x="94" y="252" width="466" height="5" rx="2.5" fill="url(#accent)"/>
+    <text x="94" y="304" fill="#F8FAFC" font-size="31" font-weight="700" letter-spacing="1.2">FOUNDATIONS OF REINFORCEMENT LEARNING</text>
+    <text x="96" y="350" fill="#CBD5E1" font-size="21" font-weight="500">Agent · Environment · MDP · Dynamic Programming</text>
+    <text x="96" y="405" fill="#F5B942" font-size="17" font-weight="700" letter-spacing="1">CARTPOLE  /  MOUNTAINCAR  /  VALUE ITERATION  /  POLICY ITERATION</text>
+  </g>
+
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="1080" y="58" width="120" height="34" rx="17" fill="#0B163F" stroke="#22D3EE" stroke-opacity="0.8"/>
+    <text x="1140" y="80" fill="#BAF6FF">STATE</text>
+    <rect x="1330" y="352" width="120" height="34" rx="17" fill="#0B163F" stroke="#F5B942" stroke-opacity="0.9"/>
+    <text x="1390" y="374" fill="#FFE3A2">REWARD</text>
+    <rect x="1468" y="228" width="92" height="34" rx="17" fill="#0B163F" stroke="#60A5FA" stroke-opacity="0.9"/>
+    <text x="1514" y="250" fill="#BFDBFE">ACTION</text>
+  </g>
+</svg>
