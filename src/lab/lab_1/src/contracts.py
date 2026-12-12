@@ -238,6 +238,10 @@ class DPResult:
     spec_fingerprint: str
     configuration_fingerprint: str
     gamma: float
+    cpu_time_seconds: float | None = None
+    peak_memory_bytes: int | None = None
+    gpu_time_seconds: float | None = None
+    values_policy_consistent: bool = True
 
 
 @dataclass(frozen=True)

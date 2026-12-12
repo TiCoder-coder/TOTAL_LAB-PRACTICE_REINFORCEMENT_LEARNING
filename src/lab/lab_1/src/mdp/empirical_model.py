@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 
+import gymnasium as gym
 import numpy as np
 
 from ..contracts import (
@@ -20,6 +21,7 @@ def _fingerprint(
     probabilities: np.ndarray,
     transition_counts: np.ndarray,
     visit_counts: np.ndarray,
+    expected_rewards: np.ndarray,
     spec_fingerprint: str,
 ) -> str:
     digest = hashlib.sha256()
@@ -29,23 +31,48 @@ def _fingerprint(
         probabilities,
         transition_counts,
         visit_counts,
+        np.nan_to_num(expected_rewards, nan=-1e9),
     ):
         digest.update(np.ascontiguousarray(array).tobytes())
     digest.update(spec_fingerprint.encode("utf-8"))
     return digest.hexdigest()
 
 
+def _resolve_action_count(samples: SamplingResult, records: tuple, action_count: int | None) -> int:
+    if action_count is not None:
+        if type(action_count) is not int or action_count <= 0:
+            raise ValueError("action_count must be a positive integer")
+        return action_count
+    meta_cfg = samples.run_metadata.configuration if samples.run_metadata is not None else {}
+    if isinstance(meta_cfg, dict) and "action_count" in meta_cfg:
+        return int(meta_cfg["action_count"])
+    if samples.environment_id:
+        try:
+            env = gym.make(samples.environment_id)
+            try:
+                if isinstance(env.action_space, gym.spaces.Discrete):
+                    return int(env.action_space.n)
+            finally:
+                env.close()
+        except Exception:
+            pass
+    return max(record.action_index for record in records) + 1
+
+
 def estimate_empirical_mdp(
     samples: SamplingResult,
     discretizer,
+    action_count: int | None = None,
 ) -> EmpiricalMDP:
+    if samples.spec_fingerprint != discretizer.fingerprint:
+        raise ValueError("samples spec_fingerprint does not match discretizer fingerprint")
     num_states = discretizer.num_states
     terminal_index = discretizer.terminal_index
     records = samples.transitions
     if not records:
         raise ValueError("samples must contain at least one transition")
 
-    num_actions = max(record.action_index for record in records) + 1
+    num_actions = _resolve_action_count(samples, records, action_count)
     row_count = num_states * num_actions
     states = np.fromiter((record.state_index for record in records), dtype=np.int64, count=len(records))
     actions = np.fromiter((record.action_index for record in records), dtype=np.int64, count=len(records))
@@ -53,6 +80,13 @@ def estimate_empirical_mdp(
         (record.next_state_index for record in records), dtype=np.int64, count=len(records)
     )
     rewards = np.fromiter((record.reward for record in records), dtype=np.float64, count=len(records))
+
+    if states.min() < 0 or states.max() >= num_states:
+        raise ValueError("transition state_index out of discretizer bounds")
+    if actions.min() < 0 or actions.max() >= num_actions:
+        raise ValueError("transition action_index out of bounds")
+    if next_states.min() < 0 or next_states.max() > terminal_index:
+        raise ValueError("transition next_state_index out of discretizer bounds")
 
     row_ids = states * num_actions + actions
     visit_counts = np.bincount(row_ids, minlength=row_count).astype(np.int64)
@@ -84,6 +118,7 @@ def estimate_empirical_mdp(
         probabilities,
         edge_counts,
         visit_counts,
+        expected_rewards,
         samples.spec_fingerprint,
     )
 
@@ -107,12 +142,40 @@ def estimate_empirical_mdp(
 
 def validate_empirical_mdp(model: EmpiricalMDP) -> ModelValidationReport:
     issues: list[str] = []
+    if model.num_states <= 0 or model.num_actions <= 0:
+        return ModelValidationReport(
+            is_valid=False,
+            known_row_count=0,
+            unknown_row_count=0,
+            max_row_sum_error=0.0,
+            count_conservation_error=0,
+            issues=("num_states and num_actions must be positive",),
+        )
+
     row_count = model.num_states * model.num_actions
 
     if model.terminal_index != model.num_states:
         issues.append("terminal_index must equal num_states")
-    if model.row_offsets.shape != (row_count + 1,):
+    if model.row_offsets.ndim != 1 or model.row_offsets.shape != (row_count + 1,) or model.row_offsets.size == 0:
         issues.append("row_offsets shape mismatch")
+        return ModelValidationReport(
+            is_valid=False,
+            known_row_count=0,
+            unknown_row_count=row_count,
+            max_row_sum_error=0.0,
+            count_conservation_error=0,
+            issues=tuple(issues),
+        )
+    if model.successor_indices.ndim != 1 or model.probabilities.shape != model.successor_indices.shape or model.transition_counts.shape != model.successor_indices.shape:
+        issues.append("edge arrays shape mismatch")
+        return ModelValidationReport(
+            is_valid=False,
+            known_row_count=0,
+            unknown_row_count=row_count,
+            max_row_sum_error=0.0,
+            count_conservation_error=0,
+            issues=tuple(issues),
+        )
     if model.row_offsets[0] != 0 or model.row_offsets[-1] != model.successor_indices.size:
         issues.append("row_offsets boundaries inconsistent with edge arrays")
     if np.any(np.diff(model.row_offsets) < 0):
@@ -123,30 +186,49 @@ def validate_empirical_mdp(model: EmpiricalMDP) -> ModelValidationReport:
         issues.append("successor index out of range")
     if model.visit_counts.shape != (model.num_states, model.num_actions):
         issues.append("visit_counts shape mismatch")
-    if model.known_action_mask.shape != model.visit_counts.shape:
+    if model.expected_rewards.shape != (model.num_states, model.num_actions):
+        issues.append("expected_rewards shape mismatch")
+    if model.known_action_mask.shape != (model.num_states, model.num_actions):
         issues.append("known_action_mask shape mismatch")
+
+    if issues:
+        return ModelValidationReport(
+            is_valid=False,
+            known_row_count=0,
+            unknown_row_count=row_count,
+            max_row_sum_error=0.0,
+            count_conservation_error=0,
+            issues=tuple(issues),
+        )
+
     if not np.array_equal(model.known_action_mask, model.visit_counts > 0):
         issues.append("known_action_mask inconsistent with visit_counts")
 
     edge_row_counts = np.diff(model.row_offsets)
-    count_conservation_error = int(
-        abs(int(model.transition_counts.sum()) - int(model.visit_counts.sum()))
-    )
-    if count_conservation_error != 0:
-        issues.append("transition counts must sum to total visit counts")
+    non_empty_rows = edge_row_counts > 0
+    row_transition_sums = np.zeros(row_count, dtype=np.int64)
+    if np.any(non_empty_rows):
+        row_transition_sums[non_empty_rows] = np.add.reduceat(
+            model.transition_counts, model.row_offsets[:-1][non_empty_rows]
+        )
+    flat_visits = model.visit_counts.ravel()
+    per_row_diff = np.abs(row_transition_sums - flat_visits)
+    count_conservation_error = int(np.sum(per_row_diff))
+    if np.any(per_row_diff != 0):
+        issues.append("per-state-action transition counts must sum to visit counts")
     if int(edge_row_counts.sum()) != int(model.transition_counts.size):
         issues.append("row_offsets must cover every stored edge exactly once")
     if np.any(model.probabilities < 0.0) or not np.all(np.isfinite(model.probabilities)):
         issues.append("probabilities must be finite and nonnegative")
 
     row_sums = np.add.reduceat(
-        model.probabilities, model.row_offsets[:-1][edge_row_counts > 0]
-    ) if np.any(edge_row_counts > 0) else np.empty(0)
+        model.probabilities, model.row_offsets[:-1][non_empty_rows]
+    ) if np.any(non_empty_rows) else np.empty(0)
     max_row_sum_error = float(np.max(np.abs(row_sums - 1.0))) if row_sums.size else 0.0
     if max_row_sum_error > 1e-9:
         issues.append("known rows must sum to one")
 
-    known_row_count = int(np.count_nonzero(edge_row_counts))
+    known_row_count = int(np.count_nonzero(non_empty_rows))
     unknown_row_count = int(row_count - known_row_count)
     known_rewards = model.expected_rewards[model.known_action_mask]
     if known_rewards.size and not np.all(np.isfinite(known_rewards)):
@@ -168,6 +250,8 @@ def assess_model_predictions(
     model: EmpiricalMDP,
     heldout_samples: SamplingResult,
 ) -> ModelPredictionReport:
+    if heldout_samples.spec_fingerprint != model.spec_fingerprint:
+        raise ValueError("heldout_samples spec_fingerprint does not match model spec_fingerprint")
     records = heldout_samples.transitions
     if not records:
         raise ValueError("heldout_samples must contain at least one transition")

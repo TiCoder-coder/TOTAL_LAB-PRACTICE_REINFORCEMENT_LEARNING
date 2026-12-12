@@ -20,19 +20,23 @@ def summarize_episodes(episodes: Sequence[EpisodeResult]) -> EpisodeSummary:
     if not episodes:
         raise ValueError("episodes must contain at least one result")
 
+    for episode in episodes:
+        if isinstance(episode.episode_length, bool) or not isinstance(episode.episode_length, (int, np.integer)):
+            raise ValueError("episode lengths must be integers")
+        if int(episode.episode_length) < 0:
+            raise ValueError("episode lengths must be finite and nonnegative")
+
     returns = np.asarray(
         [episode.episode_return for episode in episodes],
         dtype=np.float64,
     )
     lengths = np.asarray(
-        [episode.episode_length for episode in episodes],
-        dtype=np.float64,
+        [int(episode.episode_length) for episode in episodes],
+        dtype=np.int64,
     )
 
     if not np.isfinite(returns).all():
         raise ValueError("episode returns must be finite")
-    if not np.isfinite(lengths).all() or (lengths < 0).any():
-        raise ValueError("episode lengths must be finite and nonnegative")
     if len(episodes) < 2:
         raise ValueError("at least two episodes are required for sample standard deviation")
 
@@ -86,13 +90,16 @@ def compare_planning_results(
     if vi_result.gamma != pi_result.gamma:
         raise ValueError("planning results must share the same gamma")
 
-    shared = min(vi_result.values.size, pi_result.values.size)
+    if vi_result.values.shape != pi_result.values.shape:
+        raise ValueError("planning results must have matching value array shapes")
+    if vi_result.policy.shape != pi_result.policy.shape:
+        raise ValueError("planning results must have matching policy array shapes")
+
     max_value_difference = float(
-        np.max(np.abs(vi_result.values[:shared] - pi_result.values[:shared]))
-    ) if shared else 0.0
-    policy_length = min(vi_result.policy.size, pi_result.policy.size)
+        np.max(np.abs(vi_result.values - pi_result.values))
+    ) if vi_result.values.size else 0.0
     policy_difference_count = int(
-        np.count_nonzero(vi_result.policy[:policy_length] != pi_result.policy[:policy_length])
+        np.count_nonzero(vi_result.policy != pi_result.policy)
     )
     agreed = max_value_difference <= tolerance
     faster = (
@@ -100,6 +107,11 @@ def compare_planning_results(
         if vi_result.planning_time_seconds <= pi_result.planning_time_seconds
         else "policy_iteration"
     )
+
+    vi_cpu = format_metric(vi_result.cpu_time_seconds)
+    pi_cpu = format_metric(pi_result.cpu_time_seconds)
+    vi_ram = format_metric(vi_result.peak_memory_bytes / 1024.0 if vi_result.peak_memory_bytes is not None else None, 1)
+    pi_ram = format_metric(pi_result.peak_memory_bytes / 1024.0 if pi_result.peak_memory_bytes is not None else None, 1)
 
     metrics_table = (
         ("outer iterations", "NOT_APPLICABLE", str(pi_result.pi_outer_iterations)),
@@ -109,6 +121,9 @@ def compare_planning_results(
         ("successor edge evaluations", str(vi_result.edge_evaluation_count), str(pi_result.edge_evaluation_count)),
         ("final optimality residual", f"{vi_result.final_optimality_residual:.3e}", f"{pi_result.final_optimality_residual:.3e}"),
         ("planning wall time (s)", f"{vi_result.planning_time_seconds:.4f}", f"{pi_result.planning_time_seconds:.4f}"),
+        ("planning cpu time (s)", vi_cpu, pi_cpu),
+        ("peak traced ram (KiB)", vi_ram, pi_ram),
+        ("gpu time", "N/A", "N/A"),
         ("convergence flag", str(vi_result.converged), str(pi_result.converged)),
         ("stop reason", vi_result.stop_reason, pi_result.stop_reason),
     )
@@ -202,22 +217,31 @@ def comparison_summary(evaluations: Sequence[EvaluationResult]) -> dict[str, flo
     if len(evaluations) != 3:
         raise ValueError("comparison summary requires exactly three policy evaluations")
     means = {evaluation.policy_id: evaluation.summary.mean_return for evaluation in evaluations}
-    random_mean = means["random"]
+    baseline_eval = evaluations[0]
+    baseline_mean = baseline_eval.summary.mean_return
+    first_solver = evaluations[1]
+    second_solver = evaluations[2]
     best_policy = max(means, key=lambda policy_id: means[policy_id])
     summary = {
         "best_mean_return": means[best_policy],
         "worst_mean_return": min(means.values()),
         "mean_return_spread": max(means.values()) - min(means.values()),
-        "value_iteration_minus_policy_iteration": means["value_iteration"] - means["policy_iteration"],
-        "value_iteration_minus_random": means["value_iteration"] - random_mean,
-        "policy_iteration_minus_random": means["policy_iteration"] - random_mean,
+        f"{first_solver.policy_id}_minus_{second_solver.policy_id}": (
+            first_solver.summary.mean_return - second_solver.summary.mean_return
+        ),
+        f"{first_solver.policy_id}_minus_{baseline_eval.policy_id}": (
+            first_solver.summary.mean_return - baseline_mean
+        ),
+        f"{second_solver.policy_id}_minus_{baseline_eval.policy_id}": (
+            second_solver.summary.mean_return - baseline_mean
+        ),
     }
-    if random_mean != 0.0:
-        summary["value_iteration_improvement_percent"] = (
-            (means["value_iteration"] - random_mean) / random_mean * 100.0
+    if baseline_mean != 0.0:
+        summary[f"{first_solver.policy_id}_improvement_percent"] = (
+            (first_solver.summary.mean_return - baseline_mean) / baseline_mean * 100.0
         )
-        summary["policy_iteration_improvement_percent"] = (
-            (means["policy_iteration"] - random_mean) / random_mean * 100.0
+        summary[f"{second_solver.policy_id}_improvement_percent"] = (
+            (second_solver.summary.mean_return - baseline_mean) / baseline_mean * 100.0
         )
     return summary
 
