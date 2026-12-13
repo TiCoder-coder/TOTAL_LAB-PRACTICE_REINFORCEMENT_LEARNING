@@ -8,7 +8,7 @@ from ..contracts import PlanningComparison
 def plot_planning_convergence(comparison: PlanningComparison) -> Figure:
     vi = comparison.vi_result
     pi = comparison.pi_result
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.2))
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2))
 
     if vi.residual_history.size:
         axes[0].semilogy(
@@ -44,19 +44,6 @@ def plot_planning_convergence(comparison: PlanningComparison) -> Figure:
     axes[1].set_title("Computation Cost")
     axes[1].legend()
     axes[1].grid(True, axis="y", alpha=0.3)
-
-    rows = list(comparison.metrics_table)
-    axes[2].axis("off")
-    table = axes[2].table(
-        cellText=[[name, left, right] for name, left, right in rows],
-        colLabels=["Metric", "VI", "PI"],
-        loc="center",
-        cellLoc="left",
-    )
-    table.auto_set_font_size(False)
-    table.set_fontsize(7)
-    table.scale(1.0, 1.35)
-    axes[2].set_title("Planning Comparison")
 
     fig.tight_layout()
     return fig

@@ -632,7 +632,7 @@ def plot_model_prediction_accuracy(
     axes[1].set_ylabel("Mean Assigned Probability (%)")
     axes[1].grid(True, alpha=0.3)
 
-    fig.suptitle("Empirical Transition Model Accuracy vs Sample Budget", fontsize=14, fontweight="bold")
+    fig.suptitle("Empirical Transition Model Validation vs Sample Budget", fontsize=14, fontweight="bold")
     fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.93], pad=2.0, w_pad=2.5)
     return fig
 
