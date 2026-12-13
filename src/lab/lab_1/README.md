@@ -6,7 +6,7 @@
 - **Detailed Plan**: Danh tính/tổng quan; kiến thức RL; kiến trúc và danh mục thực tế; cài đặt/chạy/cấu hình; bằng chứng thí nghiệm và QA; quản trị/tái lập; tiến độ, giới hạn, lộ trình và tham khảo.
 - **References**: [Lab 1 report](src/lab/lab_1/README.md); [Lab 1 notebook](src/lab/lab_1/notebook/lab1_reinforcement_learning_baseline.ipynb); [Rule Code](docs/rule_for_human%26AI/rule_code/rule_code.md); official software documentation listed in §32.
 - **Created**: 2026-12-10T16:22:15+07:00
-- **Last Updated**: 2026-12-10T16:43:44+07:00
+- **Last Updated**: 2026-12-13T10:25:00+07:00
 
 ---
 
@@ -215,9 +215,10 @@ Trong source, các module được nhóm thành `environments`, `experiments`, `
 |---|---|---|
 | [`src/lab/`](src/lab/README.md) | Nhóm các Lab | Lab 1 đã triển khai; Lab 2–4 là placeholder |
 | [`src/lab/lab_1/config/`](src/lab/lab_1/config/README.md) | Cấu hình environment, baseline, rời rạc hóa, DP và đánh giá | Config Lab 1 đã triển khai |
-| [`src/lab/lab_1/src/`](src/lab/lab_1/src/README.md) | Contracts, environments, thí nghiệm, MDP, planning, đánh giá và biểu đồ | Source Lab 1 đã triển khai |
+| [`src/lab/lab_1/src/`](src/lab/lab_1/src/README.md) | Contracts, environments, thí nghiệm, MDP, planning, đánh giá và biểu đồ | Source Lab 1 đã triển khai (kèm [`environment_step_plots.py`](src/visualization/environment_step_plots.py), [`html_report.py`](src/visualization/html_report.py)) |
 | [`src/lab/lab_1/notebook/`](src/lab/lab_1/notebook/README.md) | Diễn giải thí nghiệm và outputs đã lưu | Một notebook Lab 1 chính thức |
-| [`src/lab/lab_1/__tests__/`](src/lab/lab_1/__tests__/README.md) | Các module test tập trung của Lab 1 | Hai file test Python |
+| [`src/lab/lab_1/reports/lab1_report.html`](reports/lab1_report.html) | Báo cáo HTML tự chứa (nhúng sẵn 23 biểu đồ PNG & 3 GIF động) | Đã xuất bản đầy đủ |
+| [`src/lab/lab_1/__tests__/`](src/lab/lab_1/__tests__/README.md) | Các module test tập trung của Lab 1 | Bốn file test Python (`13` test cases) |
 | [`src/coursework/`](src/coursework/README.md) | Khu vực coursework dự phòng | README placeholder rỗng |
 | [`src/presentation/`](src/presentation/README.md) | Khu vực presentation dự phòng | README placeholder rỗng |
 | [`libs/shared/`](libs/shared/README.md) | Khu vực thư viện dùng chung dự phòng | Không tìm thấy phần triển khai thư viện |
@@ -233,7 +234,7 @@ Tên thư mục được giữ nguyên như filesystem, bao gồm cách viết `
 
 | Lab | Trạng thái hiện tại | Nội dung đã xác minh | Điều hướng |
 |---|---|---|---|
-| Lab 1 — Foundations of Reinforcement Learning | **Đã triển khai; đã xem source và có output notebook đã lưu** | Khám phá CartPole/MountainCar và Random baseline; discretization CartPole, empirical model, Value/Policy Iteration và rollout evaluation | [Báo cáo đầy đủ](src/lab/lab_1/README.md) · [Hướng dẫn notebook](src/lab/lab_1/notebook/README.md) · [Notebook](src/lab/lab_1/notebook/lab1_reinforcement_learning_baseline.ipynb) |
+| Lab 1 — Foundations of Reinforcement Learning | **Đã triển khai; đã xem source và có output notebook đã lưu** | Khám phá CartPole/MountainCar và Random baseline; discretization CartPole, empirical model, Value/Policy Iteration và rollout evaluation | [Báo cáo đầy đủ](src/lab/lab_1/README.md) · [HTML Report](reports/lab1_report.html) · [Hướng dẫn notebook](src/lab/lab_1/notebook/README.md) · [Notebook](src/lab/lab_1/notebook/lab1_reinforcement_learning_baseline.ipynb) |
 | Lab 2 | **Chỉ có scaffold; chưa tìm thấy implementation** | README placeholder rỗng; không tìm thấy source, config, notebook, tests hay dependency manifest | [Mục thư mục](src/lab/lab_2/README.md) |
 | Lab 3 | **Chỉ có scaffold; chưa tìm thấy implementation** | README placeholder rỗng; không tìm thấy source, config, notebook, tests hay dependency manifest | [Mục thư mục](src/lab/lab_3/README.md) |
 | Lab 4 | **Chỉ có scaffold; chưa tìm thấy implementation** | README placeholder rỗng; không tìm thấy source, config, notebook, tests hay dependency manifest | [Mục thư mục](src/lab/lab_4/README.md) |
