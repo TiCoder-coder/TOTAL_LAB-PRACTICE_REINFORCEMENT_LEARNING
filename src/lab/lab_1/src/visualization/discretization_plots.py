@@ -42,3 +42,43 @@ def plot_discretization(report: DiscretizationReport) -> Figure:
 
     fig.tight_layout()
     return fig
+
+
+def plot_pole_angle_bins(report: DiscretizationReport) -> Figure:
+    """Show pole-angle bin boundaries on their own scale, without changing bins."""
+
+    edges = report.spec.edges[2]
+    bin_count = report.spec.bins[2]
+    fig, axis = plt.subplots(figsize=(10, 3.2))
+
+    for index, (low, high) in enumerate(zip(edges[:-1], edges[1:])):
+        axis.axvspan(low, high, color="#dbeafe" if index % 2 == 0 else "#eff6ff")
+        axis.text(
+            (low + high) / 2,
+            0.5,
+            str(index),
+            ha="center",
+            va="center",
+            color="#163f70",
+            fontsize=11,
+        )
+    for edge in edges:
+        axis.axvline(edge, color="#2563eb", linewidth=1.2)
+
+    axis.set_xlim(float(edges[0]), float(edges[-1]))
+    axis.set_ylim(0, 1)
+    axis.set_yticks([])
+    axis.set_xticks(edges)
+    axis.set_xticklabels([f"{edge:.3f}" for edge in edges], fontsize=9)
+    axis.set_xlabel(
+        f"pole_angle (rad) — bin width: {report.bin_widths[2]:.5f} rad "
+        f"({np.degrees(report.bin_widths[2]):g}°)"
+    )
+
+    degrees_axis = axis.secondary_xaxis("top", functions=(np.degrees, np.radians))
+    degrees_axis.set_xticks(np.degrees(edges))
+    degrees_axis.set_xticklabels([f"{value:g}°" for value in np.degrees(edges)], fontsize=9)
+    degrees_axis.set_xlabel("pole_angle (degrees)")
+    fig.suptitle(f"pole_angle — {bin_count} bins / {len(edges)} edges (bin IDs: 0–{bin_count - 1})")
+    fig.tight_layout(rect=(0, 0, 1, 0.90))
+    return fig
