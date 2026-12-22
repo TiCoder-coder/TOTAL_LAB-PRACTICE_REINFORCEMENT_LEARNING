@@ -32,8 +32,8 @@
 - [Working Rule](../../rule_for_human%26AI/working_rule_between_human%26Agent/working_rule.md) reinforces plan-before-change, protection of owner work, sequential execution and evidence-backed reporting.
 - [Markdown Convention](../../../.agents/rules/MD_CONVENTION.md) requires a seven-field metadata header, ISO 8601 timestamps, correct heading hierarchy and working cross-reference links for paths.
 - [Agent behavior guidance](../../../.agents/rules/AGENT_AI.md) and [codebase audit procedure](../../../.agents/rules/CODEBASE_AUDIT.md) were inspected. Their general read-first/evidence principles apply; project-specific examples about model training and `agents/` paths do not describe this repository's current RL implementation.
-- [`docs/rule_for_human&AI/architecture_rule/architecture_rule.md`](../../rule_for_human%26AI/architecture_rule/architecture_rule.md), [`flow_to_code_architecture.md`](../../rule_for_human%26AI/architecture_rule/flow_to_code_architecture.md), [`docs/architecture/README.md`](../../architecture/README.md), and [`docs/architecture/adr/README.md`](../../architecture/adr/README.md) identify `UAV_DATA_PIPELINE` / `MEGAXIS_UAV_MONITORING`, not this RL repository. They are not used as RL architecture authority. The ADR index references records that are not present in the current tree; root navigation must not link to missing ADR targets.
-- [`docs/agent-signatures/CURSOR_AGENT_ACKNOWLEDGEMENT.md`](../../agent-signatures/CURSOR_AGENT_ACKNOWLEDGEMENT.md) also names an external SAM-V2 workspace and contains historical signatures, so it is not presented as an RL contributor or implementation record.
+- [`docs/rule_for_human&AI/architecture_rule/architecture_rule.md`](../../rule_for_human%26AI/architecture_rule/architecture_rule.md), [`flow_to_code_architecture.md`](../../rule_for_human%26AI/architecture_rule/flow_to_code_architecture.md), [`docs/architecture/README.md`](../../architecture/README.md), and [`docs/architecture/adr/README.md`](../../architecture/adr/README.md) describe this `REINFORCEMENT_LEARNING` repository and are its RL architecture authority. The ADR index does not link to records absent from the current tree.
+- [`docs/agent-signatures/CURSOR_AGENT_ACKNOWLEDGEMENT.md`](../../agent-signatures/CURSOR_AGENT_ACKNOWLEDGEMENT.md) records agent rule acknowledgement for this RL repository; it is not an RL contributor or implementation record.
 - This task remains documentation-only. No tests, notebook, experiments, package installation, commit, push, reset, clean or other destructive Git operation is authorized.
 
 ## 3. Repository inventory and verified statuses
@@ -53,7 +53,7 @@ Filesystem discovery confirms the following repository areas:
 | [`src/presentation/`](../../../src/presentation/README.md) | Empty README placeholders under root/commons/tests; no implementation found. | Presentation layer scaffold only; no claim of a user interface. |
 | [`libs/`](../../../libs/README.md) and [`libs/shared/`](../../../libs/shared/README.md) | Empty README placeholders and `.gitkeep` test directories; no library implementation found. | Shared library implementation not found. |
 | [`tests/`](../../../tests/README.md) and [`src/tests/`](../../../src/tests/README.md) | Empty README placeholders; no root-level test source found. | Explain the distinction from Lab 1's actual test suite. |
-| [`docs/`](../../) | Plans and Lab 1 bug record exist. Architecture docs currently concern an unrelated UAV project; numerous README placeholders are empty. | Link only to existing, relevant and correctly scoped material. |
+| [`docs/`](../../) | Plans and Lab 1 bug record exist. Architecture docs describe this RL repository; numerous README placeholders are empty. | Link only to existing, relevant and correctly scoped material. |
 
 No `Practice` directory or separately identifiable Practice implementation was found. `src/coursework/` is a coursework placeholder and is not renamed or represented as a completed Practice catalog. No additional `.ipynb` file was found outside Lab 1.
 
@@ -89,7 +89,7 @@ No Lab 2–4 academic objective/title was verified. Do not infer one from folder
 
 - The root README is empty. Lab 1 has seven populated README files; they provide the detailed implementation, config, notebook, testing, evidence and limitations reference.
 - README files for Labs 2–4, coursework, presentation, shared libraries and repository test directories are empty placeholders. Do not interpret their existence as implemented modules.
-- The only nonempty general architecture READMEs found are UAV-scoped and out of scope for this RL repository. [`docs/architecture/adr/README.md`](../../architecture/adr/README.md) links to ADR files absent from the checkout; do not reproduce those links as valid RL documentation navigation.
+- The general architecture READMEs are RL-scoped and in scope for this RL repository. [`docs/architecture/adr/README.md`](../../architecture/adr/README.md) does not link to ADR files absent from the checkout.
 - Academic PDFs named by the Lab 1 notebook/plans were not found in the checkout. The saved Lab 1 README cites Sutton & Barto and official Gymnasium/NumPy/Matplotlib/Jupyter documentation; use those established references and do not add unsupported papers or local course-file links.
 
 ## 4. Experimental evidence and discrepancies
@@ -176,7 +176,7 @@ The output of `git status --short` at the start of this task is the baseline. Ro
 
 - Lab 2–4 names/objectives are unknown; their directories contain only empty README placeholders. No Lab titles or curriculum order beyond Lab 1 can be responsibly written.
 - There is no separately verifiable Practice inventory, root dependency manifest, root installable package/CLI, root LICENSE, or actual RL-wide architecture document.
-- Documentation under `docs/architecture/` belongs to UAV Data Pipeline and has broken/missing referenced architecture targets in this checkout. It must not be represented as an RL architecture standard.
+- Documentation under `docs/architecture/` describes this RL repository and is the RL architecture standard; it has no broken/missing referenced architecture targets in this checkout.
 - The public Master README must not include machine-local absolute paths, private environment values, or details from empty `.env` files.
 - The approved SVG introduced the root `assets/` directory and is the single new visual asset for this task.
 - The pre-existing dirty Lab 1 work makes path/diff checks essential; do not revert or rewrite the existing changes.

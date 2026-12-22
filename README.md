@@ -206,7 +206,7 @@ Trong source, các module được nhóm thành `environments`, `experiments`, `
 - Notebook Lab 1 điều phối source APIs và giải thích kết quả; thuật toán canonical nằm trong các Python module.
 - CartPole có luồng discretize → sample → plan → evaluate. MountainCar được khám phá và đưa vào Random baseline, nhưng source hiện tại không chạy VI/PI policy evaluation cho môi trường này.
 - Tại baseline đã kiểm tra, các thư mục cấp repository `coursework`, `presentation`, `libs/shared` và `tests` chưa có implementation.
-- Tài liệu kiến trúc trong [`docs/architecture/`](docs/architecture/README.md) mô tả một dự án UAV Data Pipeline khác, không phải nguồn kiến trúc có thẩm quyền cho repository này.
+- Tài liệu kiến trúc trong [`docs/architecture/`](docs/architecture/README.md) đã được chuyển sang Reinforcement Learning và nhất quán với `architecture_rule.md` của repository này.
 
 <a id="repository-structure"></a>
 ## 08 · 📂 Cấu trúc repository
@@ -448,7 +448,7 @@ flowchart TB
   GOV --> ROOT
 ```
 
-Sơ đồ phân cấp mang tính mô tả, không khẳng định mọi thư mục đều có nội dung. Tài liệu Lab 1 chi tiết được liên kết tại [điều hướng tài liệu](#documentation-navigation). README placeholder rỗng của Lab/Practice không được xem như hướng dẫn có nội dung. Tài liệu kiến trúc thuộc UAV hiện tại không được dùng làm nguồn kiến trúc RL.
+Sơ đồ phân cấp mang tính mô tả, không khẳng định mọi thư mục đều có nội dung. Tài liệu Lab 1 chi tiết được liên kết tại [điều hướng tài liệu](#documentation-navigation). README placeholder rỗng của Lab/Practice không được xem như hướng dẫn có nội dung. Tài liệu kiến trúc hiện tại mô tả chính repository RL này.
 
 ### Vòng đời tài liệu
 
@@ -478,7 +478,7 @@ Quy trình này phản ánh approval gate của repository và plan được own
 - Tuân thủ [Rule Code](docs/rule_for_human%26AI/rule_code/rule_code.md) áp dụng cho phạm vi, plan, approval và verification gate.
 - [Working Rule](docs/rule_for_human%26AI/working_rule_between_human%26Agent/working_rule.md) cung cấp hướng dẫn cộng tác và kiểm soát thay đổi.
 - [Markdown Convention](.agents/rules/MD_CONVENTION.md) quy định metadata, timestamp và cross-reference link cho Markdown.
-- Không tìm thấy tài liệu kiến trúc đặc thù RL. Tài liệu dưới `docs/architecture/` ghi rõ thuộc UAV Data Pipeline, không được sao chép thành quy tắc kiến trúc RL.
+- Tài liệu kiến trúc đặc thù RL nằm trong `docs/architecture/` và `docs/rule_for_human&AI/architecture_rule/`, được dùng làm quy tắc kiến trúc RL.
 - README chỉ ghi nhận ranh giới module quan sát được ở Lab 1. Nó không tuyên bố repository có Clean Architecture, dependency-injection system hoặc framework dùng chung.
 
 <a id="human-and-ai-collaboration"></a>
@@ -614,7 +614,7 @@ Không suy diễn họ tên đầy đủ, mã số, đơn vị, thông tin liên
 | Human–Agent Working Rule | Collaboration principles | Current governance source | [Working Rule](docs/rule_for_human%26AI/working_rule_between_human%26Agent/working_rule.md) |
 | Markdown convention | Metadata and links | Agent documentation convention | [Markdown Convention](.agents/rules/MD_CONVENTION.md) |
 
-Các trang `docs/architecture/` nói về UAV Data Pipeline nên được loại khỏi tài liệu kiến trúc RL. ADR index trỏ tới những file không có trong checkout này; README không lặp lại các liên kết hỏng đó.
+Các trang `docs/architecture/` đã được chuyển sang Reinforcement Learning. ADR index hiện không trỏ tới file ADR nào chưa tồn tại.
 
 <a id="references-and-academic-resources"></a>
 ## 32 · 📖 Tài liệu tham khảo

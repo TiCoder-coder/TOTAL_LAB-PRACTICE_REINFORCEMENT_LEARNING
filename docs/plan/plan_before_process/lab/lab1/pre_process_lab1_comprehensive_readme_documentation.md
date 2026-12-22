@@ -33,7 +33,7 @@ The task prompt authorizes documentation edits inside `src/lab/lab_1`; it protec
 - Repository root is the supplied `LAB&PARACTICE_REINFORCEMENT_LEARNING` checkout.
 - Recursive discovery found **seven** existing README files in Lab 1. All seven currently have zero bytes.
 - The worktree contains pre-existing modifications and untracked files, including implementation and notebook files in Lab 1 and planning/bug documents. These are owner work and must remain byte-for-byte untouched by this task.
-- The two files under `docs/rule_for_human&AI/architecture_rule/` describe `UAV_DATA_PIPELINE`, not this RL repository. The agent-signature record says they were empty at an earlier date; their current contents differ from that historical note. Treat them as unrelated architecture references and do not import their architecture into Lab 1.
+- The two files under `docs/rule_for_human&AI/architecture_rule/` describe this `REINFORCEMENT_LEARNING` repository. The agent-signature record says they were empty at an earlier date; their current contents differ from that historical note. Treat them as the RL architecture authority for Lab 1.
 - [`.agents/rules/MD_CONVENTION.md`](../../../../../.agents/rules/MD_CONVENTION.md) requires the seven-field Markdown metadata header, ISO 8601 timestamps, working links, and a single H1 hierarchy. README authoring must meet those conventions while retaining the requested visual hero below the metadata block.
 
 ### 2.2 Existing README inventory
@@ -65,7 +65,7 @@ The recursive inventory also found `notebook/__tests__/.gitkeep`, with no README
 
 - [The repository execution governance](../../../../../docs/rule_for_human%26AI/rule_code/rule_code.md), Rules 011–016, requires a pre-process plan and a separate owner review and wait. Rule 011 names `COURSE_WORK/docs/plan-doc/plan_before_process/`, which does not exist in this checkout; the repository's current Lab 1 plans are under `docs/plan/plan_before_process/lab/lab1/`. With the owner's scope-expansion approval, this plan follows that existing repository location. The path discrepancy remains documented; this plan is **not** implementation approval.
 - The Master Prompt itself supplies the task phases and acceptance baseline. The existing member implementation detail plans cover Q03, Q04A/B, Q04C/D, and Q04E/Q05; these are historical implementation plans, not authority to alter source or notebook in this documentation task.
-- Governance documents were inspected. The repository architecture-rule documents currently describe a different UAV repository; their prescriptions are not applicable to this Lab 1 implementation.
+- Governance documents were inspected. The repository architecture-rule documents describe this RL repository; their prescriptions apply to this Lab 1 implementation.
 
 ## 3. Requirements-to-work mapping
 

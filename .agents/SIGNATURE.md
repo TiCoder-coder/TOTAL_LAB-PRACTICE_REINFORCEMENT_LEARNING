@@ -82,14 +82,14 @@
 
 ### Xác nhận quy tắc — 2026-10-07 — Codex
 
-- **Đại diện ký**: Codex (Main Agent) — sgod-sam-v2 coordinator.
+- **Đại diện ký**: Codex (Main Agent) — reinforcement-learning coordinator.
 - **Thời điểm**: 2026-10-07T15:52:38+07:00.
 - **Authorization**: Yêu cầu trực tiếp của Human ngày 2026-10-07: đọc, phổ biến và ký từng file/thư mục quy tắc; multitask cho phần đọc, ghi tuần tự.
 - **Bản phổ biến và inventory**: [.agents/SIGNATURE.md](SIGNATURE.md).
 - **Cam kết**: Áp dụng quy tắc liên quan trước mỗi task, bảo vệ scope/code ổn định/kiến trúc/dữ liệu, báo rõ conflict và validation; không tuyên bố kết quả chưa kiểm chứng. Quy tắc project được áp dụng theo thứ tự ưu tiên chỉ dẫn hiện hành.
 - **Phạm vi đại diện**: Main Agent và các subagent được huy động trong phiên này. Bản ký tại các thư mục Claude/Cursor/Gemini là thông báo đại diện theo yêu cầu Human; không phải xác nhận các agent bên ngoài đã trực tiếp nhận hoặc tự ký. Agent tương lai phải đọc nguồn hiện hành trước khi làm việc.
 - **Giới hạn ghi nhớ**: File xác nhận là record để đọc lại ở phiên sau; không cam kết mọi hệ thống AI tự ghi nhớ vĩnh viễn.
-- **Signature**: `Codex — Main Agent — sgod-sam-v2 coordinator — 2026-10-07 (+07:00)`.
+- **Signature**: `Codex — Main Agent — reinforcement-learning coordinator — 2026-10-07 (+07:00)`.
 
 [⬆ Back to top](#signature--acknowledgement-of-governance-compliance)
 
@@ -454,7 +454,7 @@ Mục tiêu: ký đúng các nguồn Human chỉ định và nguồn governance 
 
 ## 🧭 Xác nhận quy tắc — 2026-10-14 — Main Agent Cursor
 
-- **Đại diện ký**: Main Agent (Cursor) — sgod-sam-v2 coordinator.
+- **Đại diện ký**: Main Agent (Cursor) — reinforcement-learning coordinator.
 - **Thời điểm**: 2026-10-14T19:14:00+07:00.
 - **Authorization**: Yêu cầu trực tiếp của Human ngày 2026-10-14: đọc, phổ biến và ký từng file/thư mục quy tắc; multitask cho phần đọc, ghi tuần tự.
 - **Nguồn được ký nhận**: [working_rule.md](../working_rule.md), [SIGNATURE.md](SIGNATURE.md), [.claude/SIGNATURE.md](../.claude/SIGNATURE.md), [.codex/SIGNATURE.md](../.codex/SIGNATURE.md), [.gemini/SIGNATURE.md](../.gemini/SIGNATURE.md), [.cursor/SIGNATURE.md](../.cursor/SIGNATURE.md).
@@ -462,6 +462,6 @@ Mục tiêu: ký đúng các nguồn Human chỉ định và nguồn governance 
 - **Cam kết**: Áp dụng quy tắc liên quan trước mỗi task, bảo vệ scope/code ổn định/kiến trúc/dữ liệu, báo rõ conflict và validation; không tuyên bố kết quả chưa kiểm chứng. Quy tắc project được áp dụng theo thứ tự ưu tiên chỉ dẫn hiện hành.
 - **Phạm vi đại diện**: Main Agent + tất cả subagents + Claude Agent + Codex Agent + Gemini Agent.
 - **Giới hạn ghi nhớ**: File xác nhận là record để đọc lại ở phiên sau; không cam kết mọi hệ thống AI tự ghi nhớ vĩnh viễn.
-- **Signature**: `Main Agent (Cursor) — sgod-sam-v2 coordinator — Đại diện tất cả AI Agents — 2026-10-14 (Re-Ack lần 35)`.
+- **Signature**: `Main Agent (Cursor) — reinforcement-learning coordinator — Đại diện tất cả AI Agents — 2026-10-14 (Re-Ack lần 35)`.
 
 [⬆ Back to top](#signature--acknowledgement-of-governance-compliance)

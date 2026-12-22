@@ -1,6 +1,6 @@
-# ARCHITECTURE RULE — UAV DATA PIPELINE
+# ARCHITECTURE RULE — REINFORCEMENT LEARNING
 
-> **Mandatory architecture contract for the `UAV_DATA_PIPELINE` workstream of the `MEGAXIS_UAV_MONITORING` ecosystem.**
+> **Mandatory architecture contract for the `REINFORCEMENT_LEARNING` workstream.**
 >
 > This document is the authoritative source of truth for module boundaries, dependency
 > direction, data flow, artifact locations, configuration ownership and execution order.
@@ -13,13 +13,13 @@
 | Field | Value |
 |---|---|
 | **Document** | `architecture_rule.md` |
-| **Repository** | `UAV_DATA_PIPELINE` |
-| **Ecosystem** | `MEGAXIS_UAV_MONITORING` |
+| **Repository** | `LAB&PARACTICE_REINFORCEMENT_LEARNING` |
+| **Project** | `REINFORCEMENT_LEARNING` |
 | **Status** | Active, mandatory |
-| **Scope** | Bronze/Silver/Gold data lake, labeling pipeline, model inference, collection, modeling |
+| **Scope** | Lab source, configuration, notebooks, evaluation and scientific reporting |
 | **Primary Language** | Vietnamese prose; English technical terminology |
 | **Decision Authority** | Human / Project Owner |
-| **Derived From** | Actual source tree, `working_rule.md` Chapter 11, `rule_code.md` Rule 004 / Rule 005 |
+| **Derived From** | Actual source tree, `working_rule.md`, `rule_code.md` Rule 004 / Rule 005 |
 
 > [!IMPORTANT]
 > Agent không được tự suy đoán nội dung tài liệu này. Phải đọc bản hiện tại trên
@@ -31,37 +31,36 @@
 
 ## 1. ARCHITECTURE PRINCIPLES
 
-### 1.1 Clean Architecture layering
+### 1.1 Layered responsibility
 
-Mọi workstream trong repository tuân thủ 4 tầng với **dependency direction điểm xuống**:
+Mọi workstream trong repository tuân thủ phân tầng theo **dependency direction hướng xuống**:
 
 ```text
-Domain  <-  Ports  <-  Use Cases  <-  Adapters  <-  Orchestration
+Configuration / Shared Contracts  <-  Environment & MDP Core  <-  Experiments  <-  Evaluation / Visualization  <-  Notebook
 ```
 
 Tầng trong không được import tầng ngoài. Tầng ngoài được phép phụ thuộc tầng trong.
 
 | Layer | Responsibility | Allowed Dependencies |
 |---|---|---|
-| Domain | Value objects, business invariants | Standard library only |
-| Ports | Abstract interfaces (`ABC`) | Domain |
-| Use Cases | Application workflows, orchestration logic | Domain, Ports |
-| Adapters | Concrete implementations of ports | Domain, Ports, third-party libraries |
-| Orchestration | Composition root, CLI entry points | All layers |
+| Configuration (`config/`) | Immutable experiment parameters | Standard library, shared contracts only |
+| Shared Contracts (`src/contracts.py`) | Typed data schemas and protocols | Standard library, type-checking imports |
+| Core (`environments/`, `agents/`, `mdp/`, `dynamic_programming/`) | Environment lifecycle, policies, model estimation, planning | Configuration, contracts, NumPy, Gymnasium |
+| Experiments (`experiments/`) | Episode orchestration and baselines | Core, configuration, contracts |
+| Evaluation / Visualization (`evaluation/`, `visualization/`) | Metrics, comparison, figures | Core results, contracts, Matplotlib |
+| Notebook (`notebook/`) | Narrative, orchestration, presentation | Public APIs of all layers |
 
-### 1.2 Dependency Injection
+### 1.2 Explicit data flow
 
-Adapters được khởi tạo tại **composition root** và truyền vào Use Cases qua constructor.
-Use Case không bao giờ `import` adapter cụ thể.
+Kết quả được truyền qua typed dataclass trong `contracts.py`. Không truyền state ẩn qua global variables.
 
 ### 1.3 Configuration ownership
 
-Cấu hình YAML là **nguồn tham chiếu duy nhất** cho đường dẫn artifact, ngưỡng nghiệp vụ và
-tham số mô hình. Code chỉ đọc cấu hình, không hardcode giá trị nghiệp vụ.
+Mỗi parameter thí nghiệm có **đúng một** canonical owner trong `config/`. Code đọc cấu hình, không hardcode lại giá trị nghiệp vụ ở nơi khác.
 
-### 1.4 Immutability of source data
+### 1.4 Evidence integrity
 
-Tầng Bronze và Silver là **bất biến**. Pipeline chỉ đọc từ Bronze/Silver và chỉ ghi vào Gold.
+Không được tạo kết quả giả, sửa artifact bằng tay để downstream pass, hoặc trình bày output cũ như kết quả mới.
 
 ---
 
@@ -69,362 +68,169 @@ Tầng Bronze và Silver là **bất biến**. Pipeline chỉ đọc từ Bronze
 
 ```mermaid
 graph TD
-    ROOT["UAV_DATA_PIPELINE"]
+    ROOT["LAB&PARACTICE_REINFORCEMENT_LEARNING"]
 
-    ROOT --> PRE["preprocessing/"]
-    ROOT --> COL["collection/"]
-    ROOT --> PROC["processing/"]
-    ROOT --> PIPE["pipelines/"]
-    ROOT --> SCR["scripts/"]
-    ROOT --> TOOL["tool/"]
-    ROOT --> CFG["config/"]
-    ROOT --> UTIL["utils/"]
-    ROOT --> SCHEMA["models/schema/"]
-    ROOT --> AI["ai-models/"]
-    ROOT --> DATA[".data/"]
+    ROOT --> SRC["src/"]
+    ROOT --> DOCS["docs/"]
+    ROOT --> TESTS["tests/"]
+    ROOT --> LIBS["libs/"]
 
-    SRC["src/"] --> SRCMOD["src/modeling/"]
-    SRC --> SRCDEPL["src/deployment/"]
+    SRC --> LAB["lab/"]
+    LAB --> L1["lab_1/ · implemented"]
+    LAB --> L2["lab_2/ · placeholder"]
+    LAB --> L3["lab_3/ · placeholder"]
+    LAB --> L4["lab_4/ · placeholder"]
+
+    L1 --> CFG["config/"]
+    L1 --> CODE["src/"]
+    L1 --> NB["notebook/"]
+    L1 --> LT["__tests__/"]
+
+    DOCS --> PLAN["plan/"]
+    DOCS --> RULES["rule_for_human&AI/"]
+    DOCS --> BUGS["bugs/"]
+    DOCS --> ADR["architecture/adr/"]
 ```
 
 ### 2.1 Directory responsibilities
 
 | Directory | Responsibility | Boundary Rule |
 |---|---|---|
-| `config/` | YAML configuration + `config_loader.py` | Owns all runtime paths and thresholds |
-| `processing/labeling/` | Labeling domain, ports, use cases, adapters | Core of the pipeline; no cross-workstream imports |
-| `processing/{quality,storage,validation}/` | Reserved subpackages | Placeholders, no implementation |
-| `collection/` | Data acquisition from external sources | Must not import `processing/` |
-| `preprocessing/` | Reserved preprocessing subpackages | Placeholders, no implementation |
-| `src/modeling/` | Reserved modeling subpackages | Placeholders, no implementation |
-| `pipelines/` | Composition roots / orchestration entry points | Only place allowed to wire Domain -> Ports -> Adapters -> Use Cases |
-| `models/schema/` | Shared inference schema dataclasses | Must not import `processing/` |
-| `scripts/python/` | Operational scripts (weight download, manifest) | Standalone CLI, no pipeline state mutation |
-| `tool/visualize/` | Review/visualization tooling | Read-only over Gold artifacts |
-| `utils/` | Cross-cutting helpers (logger) | Must not import any workstream package |
-| `src/deployment/` | Reserved deployment package | Placeholder |
-| `ai-models/` | Model weight artifacts | Git-ignored, downloaded via script |
-| `.data/` | Data lake runtime state | Git-ignored, generated output |
+| `src/lab/lab_1/config/` | Immutable configuration dataclasses | Must not import algorithm modules |
+| `src/lab/lab_1/src/contracts.py` | Shared schemas, protocols, type aliases | Must not import algorithms or configuration |
+| `src/lab/lab_1/src/environments/` | Environment construction and inspection | Sole owner of Gymnasium environment creation |
+| `src/lab/lab_1/src/agents/` | Policy implementations | Must not own environment lifecycle |
+| `src/lab/lab_1/src/mdp/` | MDP specification, discretization, sampling, empirical model | Must not import evaluation or visualization |
+| `src/lab/lab_1/src/dynamic_programming/` | Bellman core, Value Iteration, Policy Iteration | Must not import notebook |
+| `src/lab/lab_1/src/experiments/` | Episode runner and baselines | Reuses environments, agents, metrics |
+| `src/lab/lab_1/src/evaluation/` | Metrics, policy adapters, rollout comparison | Must not import notebook or visualization |
+| `src/lab/lab_1/src/visualization/` | Figures from result objects | Must not perform experiments |
+| `src/lab/lab_1/notebook/` | Academic narrative and orchestration | Must not define algorithms or classes |
+| `docs/` | Plans, bugs, ADRs, governance | Must not be treated as runtime code |
 
 ### 2.2 Forbidden dependencies
 
 ```text
-Domain layer  ->  MUST NOT import any internal package
-Domain layer  ->  MUST NOT import torch / ultralytics / numpy / yaml
-utils/        ->  MUST NOT import any workstream package
-models/       ->  MUST NOT import processing/ or modeling/
-collection/   ->  MUST NOT import processing/
-preprocessing/->  MUST NOT import processing/
-Adapters      ->  MUST NOT import from pipelines/
-Use Cases     ->  MUST NOT import concrete adapters
+Configuration        ->  MUST NOT import implementation modules
+Shared contracts     ->  MUST NOT import algorithm implementations
+Evaluation metrics   ->  MUST NOT import evaluation orchestration or DP solvers
+Experimental model   ->  MUST NOT import evaluation
+Source               ->  MUST NOT import notebook
+Notebook             ->  MUST use public source APIs, not redefine them
 ```
 
 ---
 
-## 3. DATA LAKE HIERARCHY (MEDALLION)
+## 3. LAB LAYOUT
 
-```mermaid
-graph LR
-    EXT["External sources<br/>Kaggle / USC / Anti-UAV / mav_vid"]
-    BRONZE["BRONZE<br/>.data/storage/bronze/<br/>source datasets, immutable"]
-    SILVER["SILVER<br/>.data/storage/silver/<br/>curated + annotated"]
-    GOLD["GOLD<br/>.data/storage/gold/<br/>production outputs"]
-    META["METADATA<br/>.data/metadata/gold/"]
-    CKPT["CHECKPOINT<br/>.data/storage/checkpoint/gold/"]
+### 3.1 Lab 1 structure
 
-    EXT --> BRONZE
-    BRONZE --> SILVER
-    BRONZE --> GOLD
-    SILVER --> GOLD
-    GOLD --> META
-    GOLD --> CKPT
+```text
+src/lab/lab_1/
+├── config/
+│   ├── environment_config.py
+│   ├── baseline_config.py
+│   ├── discretization_config.py
+│   ├── dynamic_programming_config.py
+│   └── evaluation_config.py
+├── src/
+│   ├── contracts.py
+│   ├── environments/
+│   ├── agents/
+│   ├── experiments/
+│   ├── mdp/
+│   ├── dynamic_programming/
+│   ├── evaluation/
+│   └── visualization/
+├── notebook/
+│   └── lab1_reinforcement_learning_baseline.ipynb
+└── __tests__/
 ```
 
-### 3.1 Layer contracts
+### 3.2 Lab ownership discipline
 
-| Layer | Path | Mutability | Rule |
-|---|---|---|---|
-| Bronze | `.data/storage/bronze/{source}/{dataset}` | Read-only | Never written by pipeline |
-| Silver | `.data/storage/silver/{dataset}` | Read-only | Never written by pipeline |
-| Gold | `.data/storage/gold/**` | Write | Sole output target of labeling pipeline |
-| Metadata | `.data/metadata/gold/` | Write | Aggregated pass records |
-| Checkpoint | `.data/storage/checkpoint/gold/` | Write | Processed-hash ledger |
-
-### 3.2 Source dataset registry
-
-| Dataset key | Bronze / Silver path | Parser | `have_bbox` |
-|---|---|---|---|
-| `drone_dataset_kaggle` | `bronze/kaggle/drone_dataset` | `voc_xml` | true |
-| `anti_uav_tracking` | `bronze/other/Anti-UAV-Tracking-V0` | `anti_uav_tracking` | true |
-| `usc_drones_labeled` | `silver/USC-DRONES-LABELED` | `usc_json` | true |
-| `usc_drone` | `bronze/other/USC-DRONES` | null | false |
-| `mav_vid_dataset` | `bronze/other/mav_vid_dataset` | null | false |
-
-Dataset không có ground truth phải giữ `have_bbox: false` và `parser: null`.
-Không được sinh dữ liệu giả cho dataset vắng mặt.
+| Layer | Rule |
+|---|---|
+| Lab source | One canonical owner per module |
+| Lab notebook | Serial integration by the notebook owner |
+| Lab configuration | Single canonical owner per parameter |
+| Lab tests | Written only when authorized |
 
 ---
 
-## 4. LABELING PIPELINE ARCHITECTURE
+## 4. EXPERIMENT ARCHITECTURE
 
 ### 4.1 Layer map
 
 ```mermaid
 graph TD
-    subgraph DOM["Domain Layer — models/schema/labeling_domain.py"]
-        D1["BoundingBox"]
-        D2["Detection"]
-        D3["FileHashes"]
-        D4["DatasetSample"]
-        D5["MatchPair"]
-        D6["MatchEvaluation"]
+    subgraph CFG["Configuration"]
+        C1["EnvironmentConfig"]
+        C2["BaselineConfig"]
+        C3["DiscretizationConfig"]
+        C4["DPConfig"]
+        C5["EvaluationConfig"]
     end
 
-    subgraph PORTS["Ports — interfaces.py"]
-        P1["ILabelParser"]
-        P2["IDetectorService"]
-        P3["IDatasetRouter"]
-        P4["IDatasetStorageService"]
+    subgraph SHARED["Shared"]
+        S1["contracts.py"]
     end
 
-    subgraph UC["Use Cases — use_cases/"]
-        U1["ValidateSampleUseCase"]
-        U2["AutoLabelSampleUseCase"]
+    subgraph CORE["Core"]
+        E1["environments/factory.py"]
+        E2["environments/inspection.py"]
+        A1["agents/random_agent.py"]
+        M1["mdp/specification.py"]
+        M2["mdp/discretization.py"]
+        M3["mdp/sampling.py"]
+        M4["mdp/empirical_model.py"]
+        D1["dynamic_programming/bellman.py"]
+        D2["dynamic_programming/value_iteration.py"]
+        D3["dynamic_programming/policy_iteration.py"]
     end
 
-    subgraph ADP["Adapters"]
-        A1["PascalVOCParser"]
-        A2["YOLOTxtParser"]
-        A3["AntiUAVTrackingParser"]
-        A4["USCJsonParser"]
-        A5["YOLODetectorAdapter"]
-        A6["FilesystemDatasetRouter"]
-        A7["LocalDatasetStorageService"]
+    subgraph EXP["Experiments"]
+        X1["experiments/episode_runner.py"]
+        X2["experiments/random_baseline.py"]
     end
 
-    subgraph REG["Registry — parsers/registry.py"]
-        R1["PARSER_REGISTRY"]
+    subgraph EVAL["Evaluation and Visualization"]
+        V1["evaluation/metrics.py"]
+        V2["evaluation/policy_adapter.py"]
+        V3["evaluation/evaluate_rollouts.py"]
+        V4["visualization/*"]
     end
 
-    subgraph ORCH["Composition Root — pipelines/labeling_pipeline.py"]
-        O1["LabelingPipeline"]
-    end
-
-    D1 --> U1
-    D2 --> U1
-    D4 --> U1
-    D6 --> U1
-    D1 --> U2
-    D2 --> U2
-    D4 --> U2
-    P1 --> A1
-    P1 --> A2
-    P1 --> A3
-    P1 --> A4
-    P2 --> A5
-    P3 --> A6
-    P4 --> A7
-    O1 --> U1
-    O1 --> U2
-    O1 --> A5
-    O1 --> A6
-    O1 --> A7
-    R1 --> A1
-    R1 --> A2
-    R1 --> A3
-    R1 --> A4
+    CFG --> SHARED
+    SHARED --> CORE
+    CORE --> EXP
+    EXP --> EVAL
 ```
 
-### 4.2 Domain layer contract
+### 4.2 Data contracts
 
-`processing/labeling/models/schema/labeling_domain.py` chứa **dataclass thuần**, chỉ import
-`dataclasses`, `pathlib`, `typing`.
+Mọi cấu trúc kết quả dùng chung được khai báo trong `src/contracts.py`: `EpisodeResult`, `EpisodeSummary`, `RunMetadata`, `BaselineResult`, `SamplingResult`, `EmpiricalMDP`, `DPResult`, `PlanningComparison`, `EvaluationResult`, `ComparisonResult`, `EnvironmentInfo`.
 
-| Type | Purpose | Key Fields |
-|---|---|---|
-| `BoundingBox` | Pixel bounding box, top-left / bottom-right | `xmin`, `ymin`, `xmax`, `ymax` |
-| `Detection` | One detected or parsed object | `label`, `bbox`, `confidence`, `occlusion`, `visibility`, `track_id` |
-| `FileHashes` | Content identity of a source file | `md5`, `sha256` |
-| `DatasetSample` | Pipeline input unit | `dataset_name`, `image_path`, `annotation_path`, `have_bbox`, `parser_id`, `annotation_index` |
-| `MatchPair` | One matched GT/pred box pair | `gt_bbox`, `pred_bbox`, `iou`, `label` |
-| `MatchEvaluation` | Cross-validation outcome | `is_pass`, `mean_iou`, `gt_count`, `pred_count`, `matched_pairs` |
+Thêm field mới là thay đổi contract: phải kiểm tra reverse dependencies trước khi thực hiện.
 
-Invariants enforced by the domain layer:
+### 4.3 Use case contracts
 
 ```text
-BoundingBox.width  >= 0
-BoundingBox.height >= 0
-BoundingBox.area   = width * height
-BoundingBox.scale_category follows MS COCO limits (32^2 small, 96^2 medium)
-compute_iou returns 0.0 when union <= 0.0
+make_environment(env_id, config) -> Env
+inspect_environment(env_id, config) -> EnvironmentInfo
+make_random_policy(action_count) -> Policy
+run_episode(env, policy, seeds, episode_index) -> EpisodeResult
+run_episodes(env_id, policy, environment_config, seeds) -> tuple[EpisodeResult, ...]
+collect_transitions(environment_config, discretizer, config) -> SamplingResult
+estimate_empirical_mdp(samples, discretizer) -> EmpiricalMDP
+value_iteration(model, config) -> DPResult
+policy_iteration(model, config) -> DPResult
+compare_policies(model, vi_result, pi_result, discretizer, environment_config, dp_config, evaluation_config) -> ComparisonResult
 ```
 
-### 4.3 Ports contract
+### 4.4 Artifact locations
 
-```text
-ILabelParser.parse(annotation_path, image_width, image_height) -> List[Detection]
-IDetectorService.detect(image_path) -> Tuple[List[Detection], int, int]
-IDatasetRouter.route(dataset_name, config) -> List[DatasetSample]
-IDatasetStorageService.store_validated / store_mismatched / store_auto_labeled
-                           / store_rebbox / store_no_detection / finalize_all
-```
-
-### 4.4 Parser registry
-
-`processing/labeling/parsers/registry.py` là **nguồn tra cứu duy nhất** để chọn parser.
-
-| Parser ID | Class | Layout | Annotation unit |
-|---|---|---|---|
-| `voc_xml` | `PascalVOCParser` | Paired or separated | One file per image |
-| `yolo_txt` | `YOLOTxtParser` | Paired or separated | One file per image |
-| `anti_uav_tracking` | `AntiUAVTrackingParser` | Sequence | One `*_gt.txt` per sequence |
-| `usc_json` | `USCJsonParser` | Sequence | One `sequence_*.json` per sequence |
-
-`SEQUENCE_PARSER_IDS` xác định các parser có chỉ số frame theo sequence.
-Router, Use Case và config **không được** nhân bản logic dispatch parser ở nhiều nơi.
-
-### 4.5 Annotation format contracts
-
-```text
-Anti-UAV-Tracking-V0
-  file        : <sequence>_gt.txt, đặt cạnh frame trong cùng thư mục
-  row format  : x_min, y_min, width, height   (pixel, top-left origin)
-  row order   : theo thứ tự số thứ tự của frame, bắt đầu từ 1
-  sentinel    : [-100, -100, -100, -100] nghĩa là frame không có mục tiêu
-  rule        : sentinel KHÔNG được tạo thành nhãn background giả
-
-USC-DRONES-LABELED
-  file        : sequence_<id>.json
-  frames[]    : { frame_id: int, image_path: str, bbox: {x, y, width, height} }
-  bbox format : xyxy
-  fields      : occlusion (int), visibility (str)
-  rule        : category khác "drone" (non-drone, non-target) phải bị lọc bỏ
-```
-
-### 4.6 Router layout cases
-
-```mermaid
-flowchart TD
-    START["route(dataset_name, config)"] --> H0{"have_bbox?"}
-    H0 -->|"false"| RAW["Quét ảnh thô<br/>annotation_path = None"]
-    H0 -->|"true"| H1{"parser in SEQUENCE_PARSER_IDS?"}
-    H1 -->|"true"| SEQ["_route_sequence_layout"]
-    H1 -->|"false"| H2{"Images/ + Annotations/ tồn tại?"}
-    H2 -->|"yes"| SEP["_route_separated_layout"]
-    H2 -->|"no"| SAME["_route_same_dir_layout"]
-    SEQ --> A1["anti_uav_tracking<br/>annotation_index = thứ tự frame"]
-    SEQ --> A2["usc_json<br/>annotation_index = frame_id"]
-```
-
-Rule bắt buộc: tên file chứa `(1)` được xem là bản sao trùng lặp từ cơ chế copy của
-Finder và phải bị loại khỏi quét, vì làm lệch chỉ số frame so với ground truth.
-
-### 4.7 Use case contracts
-
-`ValidateSampleUseCase` — dataset **có** ground truth:
-
-```text
-1. Resolve parser theo sample.parser_id qua parser_registry
-2. Parse ground truth (dùng sample.annotation_index cho parser theo sequence)
-3. Detector.detect(image_path)
-4. Greedy matching theo IoU, chỉ giữ box có label == target_label
-5. match_all = (matched == gt_count) AND (pred_count == gt_count)
-6. Trả về MatchEvaluation(is_pass, mean_iou, counts, matched_pairs)
-```
-
-`AutoLabelSampleUseCase` — dataset **không** có ground truth:
-
-```text
-1. Detector.detect(image_path)
-2. Lọc box có label == target_label
-3. max_conf >= gold_conf_threshold (0.8)              -> "gold"
-4. rebbox_conf_min <= max_conf < gold_conf (0.6)      -> "rebbox"
-5. max_conf < rebbox_conf_min hoặc không có box        -> "no_detection"
-```
-
-`max_conf` là confidence **cao nhất** trong số các box `drone` được phát hiện.
-Ngưỡng **không** được hardcode trong use case; chúng đến từ `inference_config.yaml`.
-
-### 4.8 Storage contracts
-
-| Method | Writes image | Target file | Content |
-|---|---|---|---|
-| `store_validated` | Yes | `gold_metadata_file` | Pass record + annotations |
-| `store_auto_labeled` | Yes | `gold_metadata_file` | Auto-label record + annotations |
-| `store_rebbox` | **No** | `review_rebbox_file` | `suggested_annotations` |
-| `store_no_detection` | **No** | `review_no_detection_file` | reason, empty corrections |
-| `store_mismatched` | **No** | `review_mismatching_file` | GT + predicted + mean_iou |
-
-Ràng buộc bắt buộc:
-
-```text
-Ảnh GOLD được đặt tên theo MD5 của file gốc: {gold_images_dir}/{md5}.jpg
-Ảnh SVG phải được chuyển sang JPEG (không copy trực tiếp file .svg)
-Review files KHÔNG BAO GIỜ copy ảnh, chỉ giữ original_image_path
-Metadata record phải giữ occlusion / visibility / track_id khi parser cung cấp
-Checkpoint là tập hash SHA-256 đã xử lý; nạp lại để resume, không ghi đè dữ liệu cũ
-```
-
-### 4.9 Artifact locations
-
-```text
-.data/storage/gold/images/drone/{md5}.jpg
-.data/metadata/gold/drone_metadata.json
-.data/storage/gold/review/drone_review.json
-.data/storage/gold/review/images/drone/drone_rebbox.json
-.data/storage/gold/review/images/drone/drone_no_detection.json
-.data/storage/gold/review/images/drone/drone_mismatching.json
-.data/storage/checkpoint/gold/processed_hashes.json
-.data/storage/gold/manifest/yolo_object_detection.json
-```
-
-Tất cả đường dẫn trên lấy từ `config/inference_config.yaml` -> `output`.
-`storage_adapter.py` được phép có giá trị default **trùng** với config, nhưng config là
-nguồn tham chiếu; lệch nhau là defect.
-
-### 4.10 Execution order
-
-```mermaid
-sequenceDiagram
-    participant CLI as CLI
-    participant PIPE as LabelingPipeline
-    participant CFG as ConfigLoader
-    participant ADP as Adapters
-    participant UC as Use Cases
-    participant ST as Storage
-
-    CLI->>PIPE: LabelingPipeline(config paths)
-    PIPE->>CFG: nạp source_config.yaml + inference_config.yaml
-    PIPE->>ADP: khởi tạo detector, router, parsers, storage
-    PIPE->>UC: truyền adapter qua constructor
-    loop mỗi dataset trong source_config
-        PIPE->>ADP: router.route(dataset, config)
-        ADP-->>PIPE: List[DatasetSample]
-        PIPE->>PIPE: split train/test 90/10 (seed 42)
-        PIPE->>ST: is_processed(sample) — lọc theo SHA-256
-        alt have_bbox == true
-            PIPE->>UC: validate_uc.execute(sample)
-            UC-->>PIPE: MatchEvaluation
-            PIPE->>ST: store_validated / store_mismatched
-        else have_bbox == false
-            PIPE->>UC: autolabel_uc.execute(sample)
-            UC-->>PIPE: status tier
-            PIPE->>ST: store_auto_labeled / store_rebbox / store_no_detection
-        end
-    end
-    PIPE->>ST: finalize_all()
-```
-
-Quy tắc thứ tự bất biến:
-
-```text
-1. Load config TRƯỚC khi khởi tạo bất kỳ component nào
-2. Route dataset TRƯỚC khi split
-3. Split xong TRƯỚC khi lọc checkpoint
-4. Lọc checkpoint TRƯỚC khi xử lý từng sample
-5. finalize_all() chỉ chạy MỘT LẦN ở cuối phiên
-6. finalize_all() ghi file, KHÔNG xóa dữ liệu cũ đã có
-```
+Notebook outputs được lưu trực tiếp trong `.ipynb`. Documentation artifact nằm dưới `docs/plan/`, `docs/bugs/` và `docs/architecture/adr/`.
 
 ---
 
@@ -432,74 +238,45 @@ Quy tắc thứ tự bất biến:
 
 | File | Owns | Consumers |
 |---|---|---|
-| `config/source_config.yaml` | Dataset registry, storage paths, parser designation, `have_bbox` | Router, LabelingPipeline |
-| `config/inference_config.yaml` | Model selection, weights, thresholds, output paths, confidence tiers | LabelingPipeline, `scripts/python/download_weights.py`, `processing/labeling/run_inference.py` |
-| `config/schema/metadata.yaml` | Output metadata schema, sequence annotation schemas | Storage adapter, visualization tooling |
-| `config/visualize_config.yaml` | Visualization paths and dataset filters | `tool/visualize/` |
-| `config/collection/ecommerce_config.yaml` | Collection scraper settings | `collection/` |
-| `config/config_loader.py` | Generic YAML loading helper | Any workstream |
+| `config/environment_config.py` | Environment IDs, render mode, master seed, horizons, environment kwargs | All layers |
+| `config/baseline_config.py` | Baseline episode budget, rolling window, seed stream | Random baseline, notebook |
+| `config/discretization_config.py` | Bins, ranges, index order, overflow strategy | Sampling, model, planning, evaluation |
+| `config/dynamic_programming_config.py` | Gamma, tolerances, solver budgets, sampling budgets, seed streams | Sampling, VI, PI, evaluation |
+| `config/evaluation_config.py` | Evaluation episodes, policy identities, seed streams, fallback strategy | Evaluation, notebook |
 
-### 5.1 Model artifact contract
-
-`inference_config.yaml` là **nguồn tham chiếu duy nhất** cho model artifact.
-Mỗi model phải khai báo `source` gồm `provider`, `repo_id`, `revision`, `remote_filename`,
-`sha256`, `size_bytes`, `license`.
-
-```text
-Yêu cầu bắt buộc:
-  revision phải là commit bất biến, không phải branch name
-  sha256 phải là checksum của đúng artifact được tải
-  download_weights.py phải tải qua .part rồi rename (atomic replace)
-  checksum không khớp phải abort, không ghi file đích
-  license phải được ghi nhận vì ảnh hưởng quyền sử dụng thương mại
-```
-
-### 5.2 TLS/SSL contract
-
-Trên macOS, Python build từ python.org không có CA bundle mặc định.
-`requirements.txt` phải khai báo `certifi`, và mọi tác vụ tải qua mạng phải dựng
-`ssl.SSLContext` từ `certifi.where()`.
-
-```text
-Không bao giờ tắt xác minh chứng thư: không được dùng verify=False
-Không bao giờ tắt xác minh hostname
-```
+Không định nghĩa trùng một parameter tại hai nơi. `gamma` thuộc `DPConfig`; discretization thuộc `DiscretizationConfig`.
 
 ---
 
 ## 6. EXECUTION ENTRY POINTS
 
-| Entry point | Purpose | Mutates Gold |
+| Entry point | Purpose | Mutates source |
 |---|---|---|
-| `pipelines/labeling_pipeline.py` | Main labeling + validation pipeline | Yes |
-| `processing/labeling/run_inference.py` | Standalone single/batch inference | No |
-| `scripts/python/download_weights.py` | Fetch and verify model weights | No |
-| `scripts/python/generate_manifest.py` | Regenerate dataset manifest | Manifest only |
-| `tool/visualize/visualize_annotations.py` | Review annotated samples | No |
+| Notebook `lab1_reinforcement_learning_baseline.ipynb` | End-to-end experiment narrative | No |
+| Python session importing `src.lab.lab_1` modules | Reusable API use | No |
+
+Repository không có root installer hay CLI chung. Dependency manifest duy nhất là `src/lab/lab_1/requirements.txt`.
 
 ---
 
 ## 7. NON-NEGOTIABLE INVARIANTS
 
 ```text
-I-01  Không được ghi vào Bronze hoặc Silver.
-I-02  Không được sinh dữ liệu giả cho dataset thiếu.
-I-03  Dataset không có ground truth phải giữ have_bbox=false.
-I-04  Không được hardcode path, threshold hoặc model name trong code.
-I-05  Domain layer không được import package nội bộ hoặc framework.
-I-06  Use Case không được import adapter cụ thể.
-I-07  Mọi tầng ngoài được import qua interface đã định nghĩa.
-I-08  Ảnh Gold chỉ được đặt tên theo MD5 của file gốc.
-I-09  Review file không được copy ảnh.
-I-10  occlusion / visibility / track_id phải được giữ khi parser cung cấp.
-I-11  Sentinel [-100,-100,-100,-100] không được chuyển thành nhãn giả.
-I-12  Category khác "drone" phải bị lọc khỏi kết quả parse.
-I-13  File trùng lặp "(1)" phải bị loại khỏi quét dataset.
-I-14  finalize_all() không được xóa bản ghi đã tồn tại.
-I-15  Không được tạo hoặc chạy test tự động nếu Human chưa cho phép.
-I-16  Không được thêm comment hoặc icon vào source code.
-I-17  Không được commit, push, stash hoặc reset Git khi chưa có Human cho phép.
-I-18  Không được phá vỡ xác minh chứng thư TLS.
+I-01  Không được ghi đè output của Lab khác.
+I-02  Không được sinh dữ liệu giả cho kết quả thiếu.
+I-03  Không được hardcode path, threshold hoặc parameter trong code.
+I-04  Configuration không được import implementation.
+I-05  Shared contracts không được import algorithm.
+I-06  Source không được import notebook.
+I-07  Notebook không được định nghĩa algorithm, class hay custom loop.
+I-08  Mọi kết quả khoa học phải traceable tới output thực tế.
+I-09  Không được sửa artifact bằng tay để downstream pass.
+I-10  Seed và fingerprint phải được giữ khi lặp lại thí nghiệm.
+I-11  Không được tuyên bố hội tụ khi residual chưa đạt tiêu chuẩn.
+I-12  Không được coi policy tối ưu cho discrete MDP là tối ưu cho environment gốc.
+I-13  Không được tạo hoặc chạy test tự động nếu Human chưa cho phép.
+I-14  Không được thêm comment hoặc icon vào source code.
+I-15  Không được commit, push, stash hoặc reset Git khi chưa có Human cho phép.
 ```
 
 ---
@@ -529,10 +306,10 @@ Mọi thay đổi kiến trúc phải cập nhật tài liệu này ở cùng co
 docs/rule_for_human&AI/working_rule_between_human&Agent/working_rule.md
 docs/rule_for_human&AI/rule_code/rule_code.md
 docs/rule_for_human&AI/architecture_rule/flow_to_code_architecture.md
-config/README.md
-HOW_TO_USE_LABELING_TOOL.md
+docs/architecture/adr/README.md
+docs/plan/plan_overview/lab/lab1/plan_overview.md
 ```
 
 ---
 
-**Signature:** `Main Agent (Cursor) — UAV_DATA_PIPELINE — 2026-11-27`
+**Signature:** `Cursor Agent — REINFORCEMENT_LEARNING architecture baseline`
