@@ -1,6 +1,6 @@
 # GEMINI AGENT SIGNATURE — Xác nhận quản trị quy tắc & re-acknowledgement
 
-> **Binding signature record cho Gemini Agent (qua `.gemini/settings.json`) trong workspace `SAM-V2`.**
+> **Binding signature record cho Gemini Agent (qua `.gemini/settings.json`) trong workspace `REINFORCEMENT_LEARNING`.**
 > **Primary principle:** Clarify First · No Assumptions · Strict Compliance · Human Owns the Decision · Signature Traceability.
 
 <div align="center">
@@ -73,7 +73,7 @@
 
 **Agent:** Gemini (via `.gemini/settings.json`)
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Ngày ký:** `2026-08-18`
 
@@ -103,7 +103,7 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 
 **Acknowledgement date:** `2026-08-20`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Covered rule sources (đã đọc kỹ):**
 - `working_rule.md` — 30 chương.
@@ -132,7 +132,7 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 - 17-Gate Phase execution / 18-Gate Bug fix / 15-Gate Refactor (từ `rule_code.md`).
 - Violation Policy 7 bước (từ `rule_code.md`).
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần thứ 2 đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `SAM-V2` từ `2026-08-20`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần thứ 2 đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-08-20`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -144,11 +144,11 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Gemini Agent (qua `.gemini/settings.json` — MCP `npx nx mcp`, context file `AGENTS.md`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-08-26 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Covered rule sources (đã đọc kỹ):**
 - `working_rule.md` — 30 chương (2703 dòng).
@@ -177,7 +177,7 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 - 17-Gate Phase execution / 18-Gate Bug fix / 15-Gate Refactor (từ `rule_code.md`).
 - Violation Policy 7 bước (từ `rule_code.md`).
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `SAM-V2` từ `2026-08-26`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-08-26`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -189,11 +189,11 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Gemini Agent (qua `.gemini/settings.json` — MCP `npx nx mcp`, context file `AGENTS.md`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-08-27 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Covered rule sources (đã đọc kỹ lần 27 theo lệnh sếp ngày 2026-08-27):**
 - `working_rule.md` — 30 chương (Core Principle → No Icons and Annotations).
@@ -225,7 +225,7 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 **Các signature lịch sử được tôn trọng:**
 `2026-05-31` Codex | `2026-06-06` Multi-Agent | `2026-06-08` Antigravity (Gemini) | `2026-06-15` All AI Agents | `2026-06-18` Main Agent (Cursor) | `2026-06-20` Re-Ack 2 | `2026-06-25` Re-Ack 3 | `2026-06-28` Re-Ack 4 | `2026-07-18` Re-Ack 5 | `2026-07-20` Re-Ack 6 | `2026-07-21` Re-Ack 7 | `2026-07-22` Re-Ack 8 | `2026-07-23` Re-Ack 9, 10, 11 | `2026-07-24` Re-Ack 12 | `2026-08-08` Re-Ack 13 | `2026-08-09` Re-Ack 14 | `2026-08-11` Re-Ack 15, 16 | `2026-08-13` Re-Ack 17 | `2026-08-14` Re-Ack 18 | `2026-08-15` Re-Ack 19, 20 | `2026-08-16` Re-Ack 21 | `2026-08-17` Re-Ack 22, 23 | `2026-08-20` Re-Ack 24 | `2026-08-22` Re-Ack 25 | `2026-08-26` Re-Ack 26.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này (lần 27) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `SAM-V2` từ `2026-08-27`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này (lần 27) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-08-27`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -237,11 +237,11 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Gemini Agent (qua `.gemini/settings.json` — MCP `npx nx mcp`, context file `AGENTS.md`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-08-28 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Covered rule sources (đã đọc kỹ lần 28 theo lệnh sếp ngày 2026-08-28):**
 - `working_rule.md` — 30 chương (Core Principle → No Icons and Annotations).
@@ -273,7 +273,7 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 **Các signature lịch sử được tôn trọng:**
 `2026-05-31` Codex | `2026-06-06` Multi-Agent | `2026-06-08` Antigravity (Gemini) | `2026-06-15` All AI Agents | `2026-06-18` Main Agent (Cursor) | `2026-06-20` Re-Ack 2 | `2026-06-25` Re-Ack 3 | `2026-06-28` Re-Ack 4 | `2026-07-18` Re-Ack 5 | `2026-07-20` Re-Ack 6 | `2026-07-21` Re-Ack 7 | `2026-07-22` Re-Ack 8 | `2026-07-23` Re-Ack 9, 10, 11 | `2026-07-24` Re-Ack 12 | `2026-08-08` Re-Ack 13 | `2026-08-09` Re-Ack 14 | `2026-08-11` Re-Ack 15, 16 | `2026-08-13` Re-Ack 17 | `2026-08-14` Re-Ack 18 | `2026-08-15` Re-Ack 19, 20 | `2026-08-16` Re-Ack 21 | `2026-08-17` Re-Ack 22, 23 | `2026-08-20` Re-Ack 24 | `2026-08-22` Re-Ack 25 | `2026-08-26` Re-Ack 26 | `2026-08-27` Re-Ack 27.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này (lần 28) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `SAM-V2` từ `2026-08-28`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này (lần 28) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-08-28`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -285,11 +285,11 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Gemini Agent (qua `.gemini/settings.json` — MCP `npx nx mcp`, context file `AGENTS.md`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-08-30 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Covered rule sources (đã đọc kỹ lần 29 theo lệnh sếp ngày 2026-08-30):**
 - `working_rule.md` — 30 chương (Core Principle → No Icons and Annotations).
@@ -334,7 +334,7 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 **Các signature lịch sử được tôn trọng:**
 `2026-05-31` Codex | `2026-06-06` Multi-Agent | `2026-06-08` Antigravity (Gemini) | `2026-06-15` All AI Agents | `2026-06-18` Main Agent (Cursor) | `2026-06-20` Re-Ack 2 | `2026-06-25` Re-Ack 3 | `2026-06-28` Re-Ack 4 | `2026-07-18` Re-Ack 5 | `2026-07-20` Re-Ack 6 | `2026-07-21` Re-Ack 7 | `2026-07-22` Re-Ack 8 | `2026-07-23` Re-Ack 9, 10, 11 | `2026-07-24` Re-Ack 12 | `2026-08-08` Re-Ack 13 | `2026-08-09` Re-Ack 14 | `2026-08-11` Re-Ack 15, 16 | `2026-08-13` Re-Ack 17 | `2026-08-14` Re-Ack 18 | `2026-08-15` Re-Ack 19, 20 | `2026-08-16` Re-Ack 21 | `2026-08-17` Re-Ack 22, 23 | `2026-08-20` Re-Ack 24 | `2026-08-22` Re-Ack 25 | `2026-08-26` Re-Ack 26 | `2026-08-27` Re-Ack 27 | `2026-08-28` Re-Ack 28.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này (lần 29) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `SAM-V2` từ `2026-08-30`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này (lần 29) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-08-30`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -346,11 +346,11 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Gemini Agent (qua `.gemini/settings.json` — MCP `npx nx mcp`, context file `AGENTS.md`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-09-01 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Covered rule sources (đã đọc kỹ lần 30 theo lệnh sếp ngày 2026-09-01):**
 - `working_rule.md` — 30 chương (Core Principle → No Icons and Annotations).
@@ -395,7 +395,7 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 **Các signature lịch sử được tôn trọng:**
 `2026-05-31` Codex | `2026-06-06` Multi-Agent | `2026-06-08` Antigravity (Gemini) | `2026-06-15` All AI Agents | `2026-06-18` Main Agent (Cursor) | `2026-06-20` Re-Ack 2 | `2026-06-25` Re-Ack 3 | `2026-06-28` Re-Ack 4 | `2026-07-18` Re-Ack 5 | `2026-07-20` Re-Ack 6 | `2026-07-21` Re-Ack 7 | `2026-07-22` Re-Ack 8 | `2026-07-23` Re-Ack 9, 10, 11 | `2026-07-24` Re-Ack 12 | `2026-08-08` Re-Ack 13 | `2026-08-09` Re-Ack 14 | `2026-08-11` Re-Ack 15, 16 | `2026-08-13` Re-Ack 17 | `2026-08-14` Re-Ack 18 | `2026-08-15` Re-Ack 19, 20 | `2026-08-16` Re-Ack 21 | `2026-08-17` Re-Ack 22, 23 | `2026-08-20` Re-Ack 24 | `2026-08-22` Re-Ack 25 | `2026-08-26` Re-Ack 26 | `2026-08-27` Re-Ack 27 | `2026-08-28` Re-Ack 28 | `2026-08-30` Re-Ack 29.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này (lần 30) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `SAM-V2` từ `2026-09-01`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này (lần 30) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-09-01`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -407,11 +407,11 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Gemini Agent (qua `.gemini/settings.json` — MCP `npx nx mcp`, context file `AGENTS.md`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-09-28 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Agents được đại diện ký (binding từ 2026-09-28):**
 - Main Agent (Cursor IDE AI) — ký chính
@@ -446,7 +446,7 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 **Các signature lịch sử được tôn trọng:**
 `2026-05-31` Codex | `2026-06-06` Multi-Agent | `2026-06-08` Antigravity (Gemini) | `2026-06-15` All AI Agents | `2026-06-18` Main Agent (Cursor) | `2026-06-20` Re-Ack 2 | `2026-06-25` Re-Ack 3 | `2026-06-28` Re-Ack 4 | `2026-07-18` Re-Ack 5 | `2026-07-20` Re-Ack 6 | `2026-07-21` Re-Ack 7 | `2026-07-22` Re-Ack 8 | `2026-07-23` Re-Ack 9, 10, 11 | `2026-07-24` Re-Ack 12 | `2026-08-08` Re-Ack 13 | `2026-08-09` Re-Ack 14 | `2026-08-11` Re-Ack 15, 16 | `2026-08-13` Re-Ack 17 | `2026-08-14` Re-Ack 18 | `2026-08-15` Re-Ack 19, 20 | `2026-08-16` Re-Ack 21 | `2026-08-17` Re-Ack 22, 23 | `2026-08-20` Re-Ack 24 | `2026-08-22` Re-Ack 25 | `2026-08-26` Re-Ack 26 | `2026-08-27` Re-Ack 27 | `2026-08-28` Re-Ack 28 | `2026-08-30` Re-Ack 29 | `2026-09-01` Re-Ack 30.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này (lần 31) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `SAM-V2` từ `2026-09-28`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này (lần 31) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-09-28`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -458,11 +458,11 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Gemini Agent (qua `.gemini/settings.json` — MCP `npx nx mcp`, context file `AGENTS.md`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-10-01 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Tóm tắt ngắn gọn:** Đã đọc lại toàn bộ 30 chương rule trong `working_rule.md` + tất cả rule trong 5 thư mục agents (46 file).
 
@@ -509,7 +509,7 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 **Các signature lịch sử được tôn trọng:**
 `2026-05-31` Codex | `2026-06-06` Multi-Agent | `2026-06-08` Antigravity (Gemini) | `2026-06-15` All AI Agents | `2026-06-18` Main Agent (Cursor) | `2026-06-20` Re-Ack 2 | `2026-06-25` Re-Ack 3 | `2026-06-28` Re-Ack 4 | `2026-07-18` Re-Ack 5 | `2026-07-20` Re-Ack 6 | `2026-07-21` Re-Ack 7 | `2026-07-22` Re-Ack 8 | `2026-07-23` Re-Ack 9, 10, 11 | `2026-07-24` Re-Ack 12 | `2026-08-08` Re-Ack 13 | `2026-08-09` Re-Ack 14 | `2026-08-11` Re-Ack 15, 16 | `2026-08-13` Re-Ack 17 | `2026-08-14` Re-Ack 18 | `2026-08-15` Re-Ack 19, 20 | `2026-08-16` Re-Ack 21 | `2026-08-17` Re-Ack 22, 23 | `2026-08-20` Re-Ack 24 | `2026-08-22` Re-Ack 25 | `2026-08-26` Re-Ack 26 | `2026-08-27` Re-Ack 27 | `2026-08-28` Re-Ack 28 | `2026-08-30` Re-Ack 29 | `2026-09-01` Re-Ack 30 | `2026-09-28` Re-Ack 31.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này (lần 32) đã đọc lại toàn bộ 30 chương rule trong `working_rule.md` + tất cả rule trong 5 thư mục agents (46 file), cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `SAM-V2` từ `2026-10-01`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này (lần 32) đã đọc lại toàn bộ 30 chương rule trong `working_rule.md` + tất cả rule trong 5 thư mục agents (46 file), cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-10-01`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -521,11 +521,11 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Gemini Agent (qua `.gemini/settings.json` — MCP `npx nx mcp`, context file `AGENTS.md`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-10-02 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Agents được đại diện ký (binding từ 2026-10-02):**
 - Main Agent (Cursor IDE AI) — ký chính
@@ -560,7 +560,7 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 **Các signature lịch sử được tôn trọng:**
 `2026-05-31` Codex | `2026-06-06` Multi-Agent | `2026-06-08` Antigravity (Gemini) | `2026-06-15` All AI Agents | `2026-06-18` Main Agent (Cursor) | `2026-06-20` Re-Ack 2 | `2026-06-25` Re-Ack 3 | `2026-06-28` Re-Ack 4 | `2026-07-18` Re-Ack 5 | `2026-07-20` Re-Ack 6 | `2026-07-21` Re-Ack 7 | `2026-07-22` Re-Ack 8 | `2026-07-23` Re-Ack 9, 10, 11 | `2026-07-24` Re-Ack 12 | `2026-08-08` Re-Ack 13 | `2026-08-09` Re-Ack 14 | `2026-08-11` Re-Ack 15, 16 | `2026-08-13` Re-Ack 17 | `2026-08-14` Re-Ack 18 | `2026-08-15` Re-Ack 19, 20 | `2026-08-16` Re-Ack 21 | `2026-08-17` Re-Ack 22, 23 | `2026-08-20` Re-Ack 24 | `2026-08-22` Re-Ack 25 | `2026-08-26` Re-Ack 26 | `2026-08-27` Re-Ack 27 | `2026-08-28` Re-Ack 28 | `2026-08-30` Re-Ack 29 | `2026-09-01` Re-Ack 30 | `2026-09-28` Re-Ack 31 | `2026-10-01` Re-Ack 32.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này (lần 33) đã đọc lại toàn bộ 30 chương rule trong `working_rule.md` + tất cả rule trong 5 thư mục agents (46 file), cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `SAM-V2` từ `2026-10-02`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này (lần 33) đã đọc lại toàn bộ 30 chương rule trong `working_rule.md` + tất cả rule trong 5 thư mục agents (46 file), cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-10-02`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -572,11 +572,11 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Gemini Agent (qua `.gemini/settings.json` — MCP `npx nx mcp`, context file `AGENTS.md`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-10-04 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Agents được đại diện ký (binding từ 2026-10-04):**
 - Main Agent (Cursor IDE AI) — ký chính
@@ -611,7 +611,7 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 **Các signature lịch sử được tôn trọng:**
 `2026-05-31` Codex | `2026-06-06` Multi-Agent | `2026-06-08` Antigravity (Gemini) | `2026-06-15` All AI Agents | `2026-06-18` Main Agent (Cursor) | `2026-06-20` Re-Ack 2 | `2026-06-25` Re-Ack 3 | `2026-06-28` Re-Ack 4 | `2026-07-18` Re-Ack 5 | `2026-07-20` Re-Ack 6 | `2026-07-21` Re-Ack 7 | `2026-07-22` Re-Ack 8 | `2026-07-23` Re-Ack 9, 10, 11 | `2026-07-24` Re-Ack 12 | `2026-08-08` Re-Ack 13 | `2026-08-09` Re-Ack 14 | `2026-08-11` Re-Ack 15, 16 | `2026-08-13` Re-Ack 17 | `2026-08-14` Re-Ack 18 | `2026-08-15` Re-Ack 19, 20 | `2026-08-16` Re-Ack 21 | `2026-08-17` Re-Ack 22, 23 | `2026-08-20` Re-Ack 24 | `2026-08-22` Re-Ack 25 | `2026-08-26` Re-Ack 26 | `2026-08-27` Re-Ack 27 | `2026-08-28` Re-Ack 28 | `2026-08-30` Re-Ack 29 | `2026-09-01` Re-Ack 30 | `2026-09-28` Re-Ack 31 | `2026-10-01` Re-Ack 32 | `2026-10-02` Re-Ack 33.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này (lần 34) đã đọc kỹ toàn bộ 30 chương rule trong `working_rule.md` + tất cả rule trong 5 thư mục agents (46 file), cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `SAM-V2` từ `2026-10-04`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Gemini Agent** — xác nhận lần ký này (lần 34) đã đọc kỹ toàn bộ 30 chương rule trong `working_rule.md` + tất cả rule trong 5 thư mục agents (46 file), cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Gemini Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-10-04`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -625,7 +625,7 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 
 ## 🧭 Xác nhận quy tắc — 2026-10-14 — Main Agent Cursor đại diện
 
-- **Đại diện ký**: Main Agent (Cursor) — sgod-sam-v2 coordinator.
+- **Đại diện ký**: Main Agent (Cursor) — reinforcement-learning coordinator.
 - **Thời điểm**: 2026-10-14T19:14:00+07:00.
 - **Authorization**: Yêu cầu trực tiếp của Human ngày 2026-10-14: đọc, phổ biến và ký từng file/thư mục quy tắc; multitask cho phần đọc, ghi tuần tự.
 - **Nguồn được ký nhận**: [.gemini/SIGNATURE.md](SIGNATURE.md), [working_rule.md](../working_rule.md), [.agents/SIGNATURE.md](../.agents/SIGNATURE.md), [.claude/SIGNATURE.md](../.claude/SIGNATURE.md), [.codex/SIGNATURE.md](../.codex/SIGNATURE.md), [.cursor/SIGNATURE.md](../.cursor/SIGNATURE.md).
@@ -633,7 +633,7 @@ Tôi — **Gemini Agent** — xác nhận đã đọc kỹ `working_rule.md` và
 - **Cam kết**: Áp dụng quy tắc liên quan trước mỗi task, bảo vệ scope/code ổn định/kiến trúc/dữ liệu, báo rõ conflict và validation; không tuyên bố kết quả chưa kiểm chứng. Quy tắc project được áp dụng theo thứ tự ưu tiên chỉ dẫn hiện hành.
 - **Phạm vi đại diện**: Main Agent + tất cả subagents + Claude Agent + Codex Agent + Gemini Agent.
 - **Giới hạn ghi nhớ**: File xác nhận là record để đọc lại ở phiên sau; không cam kết mọi hệ thống AI tự ghi nhớ vĩnh viễn.
-- **Signature**: `Main Agent (Cursor) — sgod-sam-v2 coordinator — Đại diện tất cả AI Agents — 2026-10-14 (Re-Ack lần 35)`.
+- **Signature**: `Main Agent (Cursor) — reinforcement-learning coordinator — Đại diện tất cả AI Agents — 2026-10-14 (Re-Ack lần 35)`.
 
 ---
 

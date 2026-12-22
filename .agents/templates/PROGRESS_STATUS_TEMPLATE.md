@@ -128,7 +128,7 @@
 
 ### Xác nhận quy tắc — 2026-10-07 — Codex
 
-- **Đại diện ký**: Codex (Main Agent) — sgod-sam-v2 coordinator.
+- **Đại diện ký**: Codex (Main Agent) — reinforcement-learning coordinator.
 - **Thời điểm**: 2026-10-07T15:52:38+07:00.
 - **Authorization**: Yêu cầu trực tiếp của Human ngày 2026-10-07: đọc, phổ biến và ký từng file/thư mục quy tắc; multitask cho phần đọc, ghi tuần tự.
 - **Nguồn được ký nhận**: [.agents/templates/PROGRESS_STATUS_TEMPLATE.md](PROGRESS_STATUS_TEMPLATE.md); SHA-256 trước ký: `ccaac2eb9b875d6b25368c6aa38e2777048de4363ff4ae6005c6359e28c81205`.
@@ -137,6 +137,6 @@
 - **Cam kết**: Áp dụng quy tắc liên quan trước mỗi task, bảo vệ scope/code ổn định/kiến trúc/dữ liệu, báo rõ conflict và validation; không tuyên bố kết quả chưa kiểm chứng. Quy tắc project được áp dụng theo thứ tự ưu tiên chỉ dẫn hiện hành.
 - **Phạm vi đại diện**: Main Agent và các subagent được huy động trong phiên này. Bản ký tại các thư mục Claude/Cursor/Gemini là thông báo đại diện theo yêu cầu Human; không phải xác nhận các agent bên ngoài đã trực tiếp nhận hoặc tự ký. Agent tương lai phải đọc nguồn hiện hành trước khi làm việc.
 - **Giới hạn ghi nhớ**: File xác nhận là record để đọc lại ở phiên sau; không cam kết mọi hệ thống AI tự ghi nhớ vĩnh viễn.
-- **Signature**: `Codex — Main Agent — sgod-sam-v2 coordinator — 2026-10-07 (+07:00)`.
+- **Signature**: `Codex — Main Agent — reinforcement-learning coordinator — 2026-10-07 (+07:00)`.
 
 [⬆ Back to top](#progress_status_template--phase-progress-status-tracking-template)

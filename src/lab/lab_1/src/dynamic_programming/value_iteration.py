@@ -1,41 +1,59 @@
 from __future__ import annotations
 
 import time
+import tracemalloc
 
 import numpy as np
 
 from ...config.dynamic_programming_config import DPConfig
 from ..contracts import DPResult, EmpiricalMDP
+from ..mdp.empirical_model import validate_empirical_mdp
 from .bellman import greedy_policy_from_values, optimality_backup, optimality_residual
 
 
 def value_iteration(model: EmpiricalMDP, config: DPConfig) -> DPResult:
+    validation = validate_empirical_mdp(model)
+    if not validation.is_valid:
+        raise ValueError(f"invalid empirical model: {'; '.join(validation.issues)}")
+
     started = time.perf_counter()
-    values = np.zeros(model.num_states + 1, dtype=np.float64)
-    residuals: list[float] = []
-    backup_count = 0
-    edge_evaluation_count = 0
-    stop_reason = "MAX_SWEEPS_REACHED"
-    sweeps = 0
+    cpu_started = time.process_time()
+    tracemalloc.start()
+    try:
+        values = np.zeros(model.num_states + 1, dtype=np.float64)
+        residuals: list[float] = []
+        backup_count = 0
+        edge_evaluation_count = 0
+        stop_reason = "MAX_SWEEPS_REACHED"
+        sweeps = 0
+        known_pairs = int(np.count_nonzero(model.known_action_mask))
+        total_edges = int(model.successor_indices.size)
 
-    for sweep in range(config.vi_max_sweeps):
-        backup = optimality_backup(model, values, config.gamma)
-        backup_count += int(np.count_nonzero(model.known_action_mask))
-        edge_evaluation_count += int(model.successor_indices.size)
-        delta = float(np.max(np.abs(backup - values)))
-        residuals.append(delta)
-        values = backup
-        sweeps = sweep + 1
-        if delta <= config.vi_tolerance:
-            stop_reason = "TOLERANCE_REACHED"
-            break
-        if time.perf_counter() - started > config.planning_wall_time_cap_seconds:
-            stop_reason = "WALL_TIME_CAP"
-            break
+        for sweep in range(config.vi_max_sweeps):
+            backup = optimality_backup(model, values, config.gamma)
+            backup_count += known_pairs
+            edge_evaluation_count += total_edges
+            delta = float(np.max(np.abs(backup - values)))
+            residuals.append(delta)
+            values = backup
+            sweeps = sweep + 1
+            if delta <= config.vi_tolerance:
+                stop_reason = "TOLERANCE_REACHED"
+                break
+            if time.perf_counter() - started > config.planning_wall_time_cap_seconds:
+                stop_reason = "WALL_TIME_CAP"
+                break
 
-    policy = greedy_policy_from_values(model, values, config.gamma)
-    residual = optimality_residual(model, values, config.gamma)
-    converged = residual <= config.optimality_residual_tolerance
+        policy = greedy_policy_from_values(model, values, config.gamma)
+        backup_count += known_pairs
+        edge_evaluation_count += total_edges
+        residual = optimality_residual(model, values, config.gamma)
+        backup_count += known_pairs
+        edge_evaluation_count += total_edges
+        converged = residual <= config.optimality_residual_tolerance
+        _, peak_memory_bytes = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
 
     return DPResult(
         algorithm_id="value_iteration",
@@ -56,4 +74,8 @@ def value_iteration(model: EmpiricalMDP, config: DPConfig) -> DPResult:
         spec_fingerprint=model.spec_fingerprint,
         configuration_fingerprint=config.fingerprint(),
         gamma=config.gamma,
+        cpu_time_seconds=time.process_time() - cpu_started,
+        peak_memory_bytes=int(peak_memory_bytes),
+        gpu_time_seconds=None,
+        values_policy_consistent=True,
     )

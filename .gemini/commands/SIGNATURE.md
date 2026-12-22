@@ -1,6 +1,6 @@
 # GEMINI COMMANDS SIGNATURE — Xác nhận quản trị quy tắc cho thư mục commands
 
-> **Binding signature record cho Gemini Agent commands (`.gemini/commands/`) trong workspace `SAM-V2`.**
+> **Binding signature record cho Gemini Agent commands (`.gemini/commands/`) trong workspace `REINFORCEMENT_LEARNING`.**
 > **Primary principle:** Clarify First · No Assumptions · Strict Compliance · Human Owns the Decision · TOML Byte-Identity.
 
 <div align="center">
@@ -75,14 +75,14 @@
 
 ## 🧭 Xác nhận quy tắc — 2026-10-07 — Codex
 
-- **Đại diện ký**: Codex (Main Agent) — sgod-sam-v2 coordinator.
+- **Đại diện ký**: Codex (Main Agent) — reinforcement-learning coordinator.
 - **Thời điểm**: 2026-10-07T15:52:38+07:00.
 - **Authorization**: Yêu cầu trực tiếp của Human ngày 2026-10-07: đọc, phổ biến và ký từng file/thư mục quy tắc; multitask cho phần đọc, ghi tuần tự.
 - **Bản phổ biến và inventory**: [.agents/SIGNATURE.md](../../.agents/SIGNATURE.md).
 - **Cam kết**: Áp dụng quy tắc liên quan trước mỗi task, bảo vệ scope/code ổn định/kiến trúc/dữ liệu, báo rõ conflict và validation; không tuyên bố kết quả chưa kiểm chứng. Quy tắc project được áp dụng theo thứ tự ưu tiên chỉ dẫn hiện hành.
 - **Phạm vi đại diện**: Main Agent và các subagent được huy động trong phiên này. Bản ký tại các thư mục Claude/Cursor/Gemini là thông báo đại diện theo yêu cầu Human; không phải xác nhận các agent bên ngoài đã trực tiếp nhận hoặc tự ký. Agent tương lai phải đọc nguồn hiện hành trước khi làm việc.
 - **Giới hạn ghi nhớ**: File xác nhận là record để đọc lại ở phiên sau; không cam kết mọi hệ thống AI tự ghi nhớ vĩnh viễn.
-- **Signature**: `Codex — Main Agent — sgod-sam-v2 coordinator — 2026-10-07 (+07:00)`.
+- **Signature**: `Codex — Main Agent — reinforcement-learning coordinator — 2026-10-07 (+07:00)`.
 
 <a id="manifest-thu-muc"></a>
 

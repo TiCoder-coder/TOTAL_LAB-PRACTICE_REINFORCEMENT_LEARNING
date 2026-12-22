@@ -37,7 +37,7 @@ env.bak/
 venv.bak/
 
 # ==========================================
-# Pipeline Datasets & Storage (Crucial for UAV)
+# Experiment Datasets & Storage (Reinforcement Learning)
 # ==========================================
 # Dung lượng lớn, nhãn raw và dữ liệu thử nghiệm
 .data/

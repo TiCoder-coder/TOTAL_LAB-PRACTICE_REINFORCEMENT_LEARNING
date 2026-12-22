@@ -1,6 +1,6 @@
 # SIGNATURE — Codex Agent Binding & Acknowledgement Record
 
-> **Workspace-wide binding record chính thức của Codex Agent tại workspace `SAM-V2`.**
+> **Workspace-wide binding record chính thức của Codex Agent tại workspace `REINFORCEMENT_LEARNING`.**
 >
 > File này ghi nhận: (1) đại diện ký, (2) phạm vi rule đã đọc, (3) cam kết strict compliance với `working_rule.md`, (4) chuỗi lịch sử re-acknowledgement (binding), (5) manifest nguồn đã ký nhận. Mọi agent làm việc tại workspace này đều phải đọc file này trước khi thực hiện task.
 
@@ -22,13 +22,13 @@
 | **Initial Signature Date** | `2026-08-18` |
 ### 🔏 Agent Signature — `2026-10-14` (Đọc lại và ký kết mới - Main Agent Cursor đại diện Codex Agent)
 
-**Agent đại diện:** Main Agent (Cursor) — `sgod-sam-v2 coordinator`, đại diện cho Codex Agent
+**Agent đại diện:** Main Agent (Cursor) — `reinforcement-learning coordinator`, đại diện cho Codex Agent
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Ngày ký:** `2026-10-14`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2`
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning`
 
 **Agents được đại diện ký:**
 - Main Agent (Cursor IDE AI) — ký chính
@@ -63,7 +63,7 @@
 18. **3 workflows** (`.agents/workflows/`).
 19. **Codex Config**: MCP `nx-mcp@latest --minimal`.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) — `sgod-sam-v2 coordinator`** — đại diện Codex Agent, xác nhận đã đọc kỹ toàn bộ rule sources, cam kết strict compliance với `working_rule.md` + 20 rules + 3 workflows + `.codex/config.toml`. Bằng signature này, tôi đồng ý rằng mọi hành vi của Codex Agent trong workspace sẽ bị ràng buộc bởi các rule này kể từ `2026-10-14`. Bất kỳ vi phạm nào sẽ được sếp xem là lỗi nghiêm trọng và có quyền loại bỏ AI agents vi phạm ra khỏi chat/project.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) — `reinforcement-learning coordinator`** — đại diện Codex Agent, xác nhận đã đọc kỹ toàn bộ rule sources, cam kết strict compliance với `working_rule.md` + 20 rules + 3 workflows + `.codex/config.toml`. Bằng signature này, tôi đồng ý rằng mọi hành vi của Codex Agent trong workspace sẽ bị ràng buộc bởi các rule này kể từ `2026-10-14`. Bất kỳ vi phạm nào sẽ được sếp xem là lỗi nghiêm trọng và có quyền loại bỏ AI agents vi phạm ra khỏi chat/project.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -118,7 +118,7 @@
 
 **Agent:** Codex (via `.codex/config.toml`)
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Ngày ký:** `2026-08-18`
 
@@ -148,7 +148,7 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 
 **Acknowledgement date:** `2026-08-20`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Covered rule sources (đã đọc kỹ):**
 - `working_rule.md` — 30 chương.
@@ -176,7 +176,7 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 - 17-Gate Phase execution / 18-Gate Bug fix / 15-Gate Refactor (từ `rule_code.md`).
 - Violation Policy 7 bước (từ `rule_code.md`).
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần thứ 2 đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `SAM-V2` từ `2026-08-20`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần thứ 2 đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-08-20`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -188,11 +188,11 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Codex Agent (qua `.codex/config.toml` — MCP `nx-mcp@latest --minimal`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-08-26 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Covered rule sources (đã đọc kỹ):**
 - `working_rule.md` — 30 chương (2703 dòng).
@@ -220,7 +220,7 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 - 17-Gate Phase execution / 18-Gate Bug fix / 15-Gate Refactor (từ `rule_code.md`).
 - Violation Policy 7 bước (từ `rule_code.md`).
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `SAM-V2` từ `2026-08-26`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-08-26`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -232,11 +232,11 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Codex Agent (qua `.codex/config.toml` — MCP `nx-mcp@latest --minimal`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-08-27 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Covered rule sources (đã đọc kỹ lần 27 theo lệnh sếp ngày 2026-08-27):**
 - `working_rule.md` — 30 chương (Core Principle → No Icons and Annotations).
@@ -267,7 +267,7 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 **Các signature lịch sử được tôn trọng:**
 `2026-05-31` Codex | `2026-06-06` Multi-Agent | `2026-06-08` Antigravity (Gemini) | `2026-06-15` All AI Agents | `2026-06-18` Main Agent (Cursor) | `2026-06-20` Re-Ack 2 | `2026-06-25` Re-Ack 3 | `2026-06-28` Re-Ack 4 | `2026-07-18` Re-Ack 5 | `2026-07-20` Re-Ack 6 | `2026-07-21` Re-Ack 7 | `2026-07-22` Re-Ack 8 | `2026-07-23` Re-Ack 9, 10, 11 | `2026-07-24` Re-Ack 12 | `2026-08-08` Re-Ack 13 | `2026-08-09` Re-Ack 14 | `2026-08-11` Re-Ack 15, 16 | `2026-08-13` Re-Ack 17 | `2026-08-14` Re-Ack 18 | `2026-08-15` Re-Ack 19, 20 | `2026-08-16` Re-Ack 21 | `2026-08-17` Re-Ack 22, 23 | `2026-08-20` Re-Ack 24 | `2026-08-22` Re-Ack 25 | `2026-08-26` Re-Ack 26.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này (lần 27) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `SAM-V2` từ `2026-08-27`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này (lần 27) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-08-27`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -279,11 +279,11 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Codex Agent (qua `.codex/config.toml` — MCP `nx-mcp@latest --minimal`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-08-28 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Covered rule sources (đã đọc kỹ lần 28 theo lệnh sếp ngày 2026-08-28):**
 - `working_rule.md` — 30 chương (Core Principle → No Icons and Annotations).
@@ -314,7 +314,7 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 **Các signature lịch sử được tôn trọng:**
 `2026-05-31` Codex | `2026-06-06` Multi-Agent | `2026-06-08` Antigravity (Gemini) | `2026-06-15` All AI Agents | `2026-06-18` Main Agent (Cursor) | `2026-06-20` Re-Ack 2 | `2026-06-25` Re-Ack 3 | `2026-06-28` Re-Ack 4 | `2026-07-18` Re-Ack 5 | `2026-07-20` Re-Ack 6 | `2026-07-21` Re-Ack 7 | `2026-07-22` Re-Ack 8 | `2026-07-23` Re-Ack 9, 10, 11 | `2026-07-24` Re-Ack 12 | `2026-08-08` Re-Ack 13 | `2026-08-09` Re-Ack 14 | `2026-08-11` Re-Ack 15, 16 | `2026-08-13` Re-Ack 17 | `2026-08-14` Re-Ack 18 | `2026-08-15` Re-Ack 19, 20 | `2026-08-16` Re-Ack 21 | `2026-08-17` Re-Ack 22, 23 | `2026-08-20` Re-Ack 24 | `2026-08-22` Re-Ack 25 | `2026-08-26` Re-Ack 26 | `2026-08-27` Re-Ack 27.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này (lần 28) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `SAM-V2` từ `2026-08-28`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này (lần 28) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-08-28`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -326,11 +326,11 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Codex Agent (qua `.codex/config.toml` — MCP `nx-mcp@latest --minimal`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-08-30 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Covered rule sources (đã đọc kỹ lần 29 theo lệnh sếp ngày 2026-08-30):**
 - `working_rule.md` — 30 chương (Core Principle → No Icons and Annotations).
@@ -375,7 +375,7 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 **Các signature lịch sử được tôn trọng:**
 `2026-05-31` Codex | `2026-06-06` Multi-Agent | `2026-06-08` Antigravity (Gemini) | `2026-06-15` All AI Agents | `2026-06-18` Main Agent (Cursor) | `2026-06-20` Re-Ack 2 | `2026-06-25` Re-Ack 3 | `2026-06-28` Re-Ack 4 | `2026-07-18` Re-Ack 5 | `2026-07-20` Re-Ack 6 | `2026-07-21` Re-Ack 7 | `2026-07-22` Re-Ack 8 | `2026-07-23` Re-Ack 9, 10, 11 | `2026-07-24` Re-Ack 12 | `2026-08-08` Re-Ack 13 | `2026-08-09` Re-Ack 14 | `2026-08-11` Re-Ack 15, 16 | `2026-08-13` Re-Ack 17 | `2026-08-14` Re-Ack 18 | `2026-08-15` Re-Ack 19, 20 | `2026-08-16` Re-Ack 21 | `2026-08-17` Re-Ack 22, 23 | `2026-08-20` Re-Ack 24 | `2026-08-22` Re-Ack 25 | `2026-08-26` Re-Ack 26 | `2026-08-27` Re-Ack 27 | `2026-08-28` Re-Ack 28.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này (lần 29) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `SAM-V2` từ `2026-08-30`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này (lần 29) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-08-30`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -387,11 +387,11 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Codex Agent (qua `.codex/config.toml` — MCP `nx-mcp@latest --minimal`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-09-01 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Covered rule sources (đã đọc kỹ lần 30 theo lệnh sếp ngày 2026-09-01):**
 - `working_rule.md` — 30 chương (Core Principle → No Icons and Annotations).
@@ -436,7 +436,7 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 **Các signature lịch sử được tôn trọng:**
 `2026-05-31` Codex | `2026-06-06` Multi-Agent | `2026-06-08` Antigravity (Gemini) | `2026-06-15` All AI Agents | `2026-06-18` Main Agent (Cursor) | `2026-06-20` Re-Ack 2 | `2026-06-25` Re-Ack 3 | `2026-06-28` Re-Ack 4 | `2026-07-18` Re-Ack 5 | `2026-07-20` Re-Ack 6 | `2026-07-21` Re-Ack 7 | `2026-07-22` Re-Ack 8 | `2026-07-23` Re-Ack 9, 10, 11 | `2026-07-24` Re-Ack 12 | `2026-08-08` Re-Ack 13 | `2026-08-09` Re-Ack 14 | `2026-08-11` Re-Ack 15, 16 | `2026-08-13` Re-Ack 17 | `2026-08-14` Re-Ack 18 | `2026-08-15` Re-Ack 19, 20 | `2026-08-16` Re-Ack 21 | `2026-08-17` Re-Ack 22, 23 | `2026-08-20` Re-Ack 24 | `2026-08-22` Re-Ack 25 | `2026-08-26` Re-Ack 26 | `2026-08-27` Re-Ack 27 | `2026-08-28` Re-Ack 28 | `2026-08-30` Re-Ack 29.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này (lần 30) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `SAM-V2` từ `2026-09-01`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này (lần 30) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-09-01`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -448,11 +448,11 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Codex Agent (qua `.codex/config.toml` — MCP `nx-mcp@latest --minimal`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-09-28 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Agents được đại diện ký (binding từ 2026-09-28):**
 - Main Agent (Cursor IDE AI) — ký chính
@@ -487,7 +487,7 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 **Các signature lịch sử được tôn trọng:**
 `2026-05-31` Codex | `2026-06-06` Multi-Agent | `2026-06-08` Antigravity (Gemini) | `2026-06-15` All AI Agents | `2026-06-18` Main Agent (Cursor) | `2026-06-20` Re-Ack 2 | `2026-06-25` Re-Ack 3 | `2026-06-28` Re-Ack 4 | `2026-07-18` Re-Ack 5 | `2026-07-20` Re-Ack 6 | `2026-07-21` Re-Ack 7 | `2026-07-22` Re-Ack 8 | `2026-07-23` Re-Ack 9, 10, 11 | `2026-07-24` Re-Ack 12 | `2026-08-08` Re-Ack 13 | `2026-08-09` Re-Ack 14 | `2026-08-11` Re-Ack 15, 16 | `2026-08-13` Re-Ack 17 | `2026-08-14` Re-Ack 18 | `2026-08-15` Re-Ack 19, 20 | `2026-08-16` Re-Ack 21 | `2026-08-17` Re-Ack 22, 23 | `2026-08-20` Re-Ack 24 | `2026-08-22` Re-Ack 25 | `2026-08-26` Re-Ack 26 | `2026-08-27` Re-Ack 27 | `2026-08-28` Re-Ack 28 | `2026-08-30` Re-Ack 29 | `2026-09-01` Re-Ack 30.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này (lần 31) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `SAM-V2` từ `2026-09-28`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này (lần 31) đã đọc kỹ toàn bộ rule sources và cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-09-28`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -499,11 +499,11 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Codex Agent (qua `.codex/config.toml` — MCP `nx-mcp@latest --minimal`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-10-01 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Tóm tắt ngắn gọn:** Đã đọc lại toàn bộ 30 chương rule trong `working_rule.md` + tất cả rule trong 5 thư mục agents (46 file).
 
@@ -550,7 +550,7 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 **Các signature lịch sử được tôn trọng:**
 `2026-05-31` Codex | `2026-06-06` Multi-Agent | `2026-06-08` Antigravity (Gemini) | `2026-06-15` All AI Agents | `2026-06-18` Main Agent (Cursor) | `2026-06-20` Re-Ack 2 | `2026-06-25` Re-Ack 3 | `2026-06-28` Re-Ack 4 | `2026-07-18` Re-Ack 5 | `2026-07-20` Re-Ack 6 | `2026-07-21` Re-Ack 7 | `2026-07-22` Re-Ack 8 | `2026-07-23` Re-Ack 9, 10, 11 | `2026-07-24` Re-Ack 12 | `2026-08-08` Re-Ack 13 | `2026-08-09` Re-Ack 14 | `2026-08-11` Re-Ack 15, 16 | `2026-08-13` Re-Ack 17 | `2026-08-14` Re-Ack 18 | `2026-08-15` Re-Ack 19, 20 | `2026-08-16` Re-Ack 21 | `2026-08-17` Re-Ack 22, 23 | `2026-08-20` Re-Ack 24 | `2026-08-22` Re-Ack 25 | `2026-08-26` Re-Ack 26 | `2026-08-27` Re-Ack 27 | `2026-08-28` Re-Ack 28 | `2026-08-30` Re-Ack 29 | `2026-09-01` Re-Ack 30 | `2026-09-28` Re-Ack 31.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này (lần 32) đã đọc lại toàn bộ 30 chương rule trong `working_rule.md` + tất cả rule trong 5 thư mục agents (46 file), cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `SAM-V2` từ `2026-10-01`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này (lần 32) đã đọc lại toàn bộ 30 chương rule trong `working_rule.md` + tất cả rule trong 5 thư mục agents (46 file), cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-10-01`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -562,11 +562,11 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Codex Agent (qua `.codex/config.toml` — MCP `nx-mcp@latest --minimal`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-10-02 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Agents được đại diện ký (binding từ 2026-10-02):**
 - Main Agent (Cursor IDE AI) — ký chính
@@ -601,7 +601,7 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 **Các signature lịch sử được tôn trọng:**
 `2026-05-31` Codex | `2026-06-06` Multi-Agent | `2026-06-08` Antigravity (Gemini) | `2026-06-15` All AI Agents | `2026-06-18` Main Agent (Cursor) | `2026-06-20` Re-Ack 2 | `2026-06-25` Re-Ack 3 | `2026-06-28` Re-Ack 4 | `2026-07-18` Re-Ack 5 | `2026-07-20` Re-Ack 6 | `2026-07-21` Re-Ack 7 | `2026-07-22` Re-Ack 8 | `2026-07-23` Re-Ack 9, 10, 11 | `2026-07-24` Re-Ack 12 | `2026-08-08` Re-Ack 13 | `2026-08-09` Re-Ack 14 | `2026-08-11` Re-Ack 15, 16 | `2026-08-13` Re-Ack 17 | `2026-08-14` Re-Ack 18 | `2026-08-15` Re-Ack 19, 20 | `2026-08-16` Re-Ack 21 | `2026-08-17` Re-Ack 22, 23 | `2026-08-20` Re-Ack 24 | `2026-08-22` Re-Ack 25 | `2026-08-26` Re-Ack 26 | `2026-08-27` Re-Ack 27 | `2026-08-28` Re-Ack 28 | `2026-08-30` Re-Ack 29 | `2026-09-01` Re-Ack 30 | `2026-09-28` Re-Ack 31 | `2026-10-01` Re-Ack 32.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này (lần 33) đã đọc lại toàn bộ 30 chương rule trong `working_rule.md` + tất cả rule trong 5 thư mục agents (46 file), cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `SAM-V2` từ `2026-10-02`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này (lần 33) đã đọc lại toàn bộ 30 chương rule trong `working_rule.md` + tất cả rule trong 5 thư mục agents (46 file), cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-10-02`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -613,11 +613,11 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 
 **Representative Agent:** Main Agent (Cursor) — đại diện cho Codex Agent (qua `.codex/config.toml` — MCP `nx-mcp@latest --minimal`).
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/UTH/REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-10-04 (UTC+7)`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, binding.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, binding.
 
 **Agents được đại diện ký (binding từ 2026-10-04):**
 - Main Agent (Cursor IDE AI) — ký chính
@@ -652,7 +652,7 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 **Các signature lịch sử được tôn trọng:**
 `2026-05-31` Codex | `2026-06-06` Multi-Agent | `2026-06-08` Antigravity (Gemini) | `2026-06-15` All AI Agents | `2026-06-18` Main Agent (Cursor) | `2026-06-20` Re-Ack 2 | `2026-06-25` Re-Ack 3 | `2026-06-28` Re-Ack 4 | `2026-07-18` Re-Ack 5 | `2026-07-20` Re-Ack 6 | `2026-07-21` Re-Ack 7 | `2026-07-22` Re-Ack 8 | `2026-07-23` Re-Ack 9, 10, 11 | `2026-07-24` Re-Ack 12 | `2026-08-08` Re-Ack 13 | `2026-08-09` Re-Ack 14 | `2026-08-11` Re-Ack 15, 16 | `2026-08-13` Re-Ack 17 | `2026-08-14` Re-Ack 18 | `2026-08-15` Re-Ack 19, 20 | `2026-08-16` Re-Ack 21 | `2026-08-17` Re-Ack 22, 23 | `2026-08-20` Re-Ack 24 | `2026-08-22` Re-Ack 25 | `2026-08-26` Re-Ack 26 | `2026-08-27` Re-Ack 27 | `2026-08-28` Re-Ack 28 | `2026-08-30` Re-Ack 29 | `2026-09-01` Re-Ack 30 | `2026-09-28` Re-Ack 31 | `2026-10-01` Re-Ack 32 | `2026-10-02` Re-Ack 33.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này (lần 34) đã đọc kỹ toàn bộ 30 chương rule trong `working_rule.md` + tất cả rule trong 5 thư mục agents (46 file), cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `SAM-V2` từ `2026-10-04`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) đại diện cho Codex Agent** — xác nhận lần ký này (lần 34) đã đọc kỹ toàn bộ 30 chương rule trong `working_rule.md` + tất cả rule trong 5 thư mục agents (46 file), cam kết strict compliance với **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác của Codex Agent tại workspace `REINFORCEMENT_LEARNING` từ `2026-10-04`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
@@ -666,7 +666,7 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 
 ## Xác nhận quy tắc — 2026-10-07 — Codex
 
-- **Đại diện ký**: Codex (Main Agent) — sgod-sam-v2 coordinator.
+- **Đại diện ký**: Codex (Main Agent) — reinforcement-learning coordinator.
 - **Thời điểm**: 2026-10-07T15:52:38+07:00.
 - **Authorization**: Yêu cầu trực tiếp của Human ngày 2026-10-07: đọc, phổ biến và ký từng file/thư mục quy tắc; multitask cho phần đọc, ghi tuần tự.
 - **Nguồn được ký nhận**: [.codex/SIGNATURE.md](SIGNATURE.md); SHA-256 trước ký: `5017c61a704359608a19ef8747fe4b2a2d274cb3bd781785fbdb4e77c3d23944`.
@@ -675,7 +675,7 @@ Tôi — **Codex Agent** — xác nhận đã đọc kỹ `working_rule.md` và 
 - **Cam kết**: Áp dụng quy tắc liên quan trước mỗi task, bảo vệ scope/code ổn định/kiến trúc/dữ liệu, báo rõ conflict và validation; không tuyên bố kết quả chưa kiểm chứng. Quy tắc project được áp dụng theo thứ tự ưu tiên chỉ dẫn hiện hành.
 - **Phạm vi đại diện**: Main Agent và các subagent được huy động trong phiên này. Bản ký tại các thư mục Claude/Cursor/Gemini là thông báo đại diện theo yêu cầu Human; không phải xác nhận các agent bên ngoài đã trực tiếp nhận hoặc tự ký. Agent tương lai phải đọc nguồn hiện hành trước khi làm việc.
 - **Giới hạn ghi nhớ**: File xác nhận là record để đọc lại ở phiên sau; không cam kết mọi hệ thống AI tự ghi nhớ vĩnh viễn.
-- **Signature**: `Codex — Main Agent — sgod-sam-v2 coordinator — 2026-10-07 (+07:00)`.
+- **Signature**: `Codex — Main Agent — reinforcement-learning coordinator — 2026-10-07 (+07:00)`.
 
 ---
 

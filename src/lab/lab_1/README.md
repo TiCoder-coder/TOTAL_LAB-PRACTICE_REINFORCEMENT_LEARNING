@@ -1,448 +1,375 @@
-# Lab 1 — Nền tảng Reinforcement Learning
+# Reinforcement Learning — Labs & Practices
 
-- **Động lực/Bối cảnh**: Lab 1 đi từ tương tác Agent–Environment và Random baseline đến việc xấp xỉ MDP hữu hạn và lập kế hoạch dựa trên mô hình. Tài liệu này ghi lại quá trình triển khai và bằng chứng đã lưu trong notebook mà không thay đổi mã thực nghiệm hoặc kết quả đầu ra.
-- **Mục đích**: Cung cấp báo cáo khoa học chính thức, tài liệu tham chiếu kiến trúc, hướng dẫn làm quen dự án, hướng dẫn tái lập, kết quả có bằng chứng hỗ trợ và bản đồ tài liệu cho Lab 1.
-- **Quy trình tổng quan**: Khảo sát môi trường → thiết lập Random baseline → rời rạc hóa CartPole → ước lượng Empirical MDP → giải bằng Value/Policy Iteration → so sánh các Policy thông qua rollout với cùng reset seed → phân tích hạn chế.
-- **Kế hoạch chi tiết**: Định danh dự án; bài toán/mục tiêu; kiến trúc/lý thuyết; cài đặt/thực thi/cấu hình/API; phương pháp/kết quả/hỏi đáp; kiểm thử/khả năng tái lập/hạn chế; mở rộng/bản đồ tài liệu/tài liệu tham khảo.
-- **Tài liệu tham khảo**: [`Kế hoạch tổng thể Lab 1`](../../../docs/plan/plan_overview/lab/lab1/plan_overview.md), [`notebook chính thức`](./notebook/lab1_reinforcement_learning_baseline.ipynb), tài liệu Gymnasium, NumPy, Matplotlib, Jupyter và Sutton–Barto tại §27.
-- **Ngày tạo**: 2026-12-10T15:34:29+07:00
-- **Cập nhật lần cuối**: 2026-12-10T15:49:15+07:00
+- **Motivation/Background**: Repository này tập hợp bài tập và phần triển khai Reinforcement Learning. Theo trạng thái đã kiểm tra, Lab 1 là khu vực duy nhất có source, config, notebook và tests; các thư mục cùng cấp còn lại là placeholder.
+- **Purpose**: Tạo điểm vào có căn cứ cho toàn repository, giải thích quy trình Lab 1 đang triển khai và dẫn người đọc tới mã nguồn cùng bằng chứng thí nghiệm đã lưu.
+- **Overview Pipeline**: Học vòng lặp Agent–Environment → xem trạng thái triển khai thực tế → học hoặc tái lập Lab 1 → phân biệt kết quả quan sát với lý thuyết và đề xuất tương lai.
+- **Detailed Plan**: Danh tính/tổng quan; kiến thức RL; kiến trúc và danh mục thực tế; cài đặt/chạy/cấu hình; bằng chứng thí nghiệm và QA; quản trị/tái lập; tiến độ, giới hạn, lộ trình và tham khảo.
+- **References**: [Lab 1 report](src/lab/lab_1/README.md); [Lab 1 notebook](src/lab/lab_1/notebook/lab1_reinforcement_learning_baseline.ipynb); [Rule Code](docs/rule_for_human%26AI/rule_code/rule_code.md); official software documentation listed in §32.
+- **Created**: 2026-12-10T16:22:15+07:00
+- **Last Updated**: 2026-12-13T10:25:00+07:00
 
 ---
 
-## 00 Phần tiêu đề và định danh dự án
-
-Định danh dự án là `REINFORCEMENT_LEARNING`; thư mục này là `src/lab/lab_1` thuộc repository có tên `LAB&PARACTICE_REINFORCEMENT_LEARNING`. Cách viết và ký tự `&` trong các định danh này là có chủ đích.
+<a id="top"></a>
 
 <div align="center">
-  <img src="./assets/lab1_banner.svg" alt="Banner Lab 1: Nền tảng Reinforcement Learning, vòng lặp Agent–Environment, trạng thái, hành động, phần thưởng và Dynamic Programming" width="100%">
-  <p><strong>TÍNH TOÁN KHOA HỌC · MODEL-BASED REINFORCEMENT LEARNING · TABULAR DYNAMIC PROGRAMMING</strong></p>
+  <img src="assets/rl_repository_banner.svg" alt="Reinforcement Learning Labs and Practices: an agent interacts with an environment through state, action and reward transitions" width="100%" />
+  <p><strong>THEORY · IMPLEMENTATION · EXPERIMENTATION · EVALUATION</strong></p>
+  <p>Học cách ra quyết định tuần tự qua bài tập có thể tái lập và triển khai dựa trên bằng chứng.</p>
+  <p>
+    <img src="https://img.shields.io/badge/Python-Lab%201%20source-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python is used by the Lab 1 implementation" />
+    <img src="https://img.shields.io/badge/Gymnasium-1.4.0-4B8BBE?style=for-the-badge" alt="Gymnasium 1.4.0 pinned for Lab 1" />
+    <img src="https://img.shields.io/badge/NumPy-2.5.5-013243?style=for-the-badge&amp;logo=numpy&amp;logoColor=white" alt="NumPy 2.5.5 pinned for Lab 1" />
+    <img src="https://img.shields.io/badge/Matplotlib-3.11.2-11557C?style=for-the-badge&amp;logo=matplotlib&amp;logoColor=white" alt="Matplotlib 3.11.2 pinned for Lab 1" />
+    <img src="https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&amp;logo=jupyter&amp;logoColor=white" alt="Jupyter Notebook is the Lab 1 experiment interface" />
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/REINFORCEMENT%20LEARNING-Academic%20Study-2563EB?style=flat-square" alt="Reinforcement Learning academic study" />
+    <img src="https://img.shields.io/badge/MDP-Dynamic%20Programming-22D3EE?style=flat-square&amp;logoColor=020617" alt="Markov Decision Processes and Dynamic Programming topics" />
+    <img src="https://img.shields.io/badge/Experiments-Saved%20Evidence-F5B942?style=flat-square" alt="Scientific experiments documented with saved evidence" />
+    <img src="https://img.shields.io/badge/Docs-Markdown%20%7C%20Mermaid-64748B?style=flat-square&amp;logo=markdown&amp;logoColor=white" alt="Markdown and Mermaid documentation" />
+  </p>
 </div>
 
-<div align="center">
-  <img src="https://img.shields.io/badge/Python-%3E%3D3.12-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Khuyến nghị Python 3.12 hoặc mới hơn">
-  <img src="https://img.shields.io/badge/Gymnasium-1.4.0-4B8BBE?style=for-the-badge" alt="Gymnasium cố định phiên bản 1.4.0">
-  <img src="https://img.shields.io/badge/NumPy-2.5.5-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy cố định phiên bản 2.5.5">
-  <img src="https://img.shields.io/badge/Matplotlib-3.11.2-11557C?style=for-the-badge" alt="Matplotlib cố định phiên bản 3.11.2">
-  <img src="https://img.shields.io/badge/Methods-Value%20%26%20Policy%20Iteration-F5B942?style=for-the-badge" alt="Phương pháp: Value Iteration và Policy Iteration">
-</div>
+> Các phiên bản dependency hiển thị ở đây chỉ áp dụng cho **Lab 1**. Repository không có pin phiên bản Python hay dependency manifest chung ở root. Đây là badge giới thiệu công nghệ, không phải trạng thái build, test, coverage, license hoặc mức độ hoàn thành.
 
-> Phiên bản Python không được cố định trong file requirements của Lab. Khuyến nghị Python ≥3.12 vì bản ghi lỗi cho biết NumPy 2.5.5 không khả dụng với Python 3.10; kết quả runtime N01 đã lưu và metadata của notebook kernel ghi nhận Python 3.14.8. Phần diễn giải gần đó trong notebook cũng ghi Python 3.12.15, vì vậy bằng chứng runtime được trình bày riêng biệt tại [§6](#06-công-nghệ-sử-dụng) và [§17](#17-kết-quả-thực-nghiệm).
+<p align="center">
+  <a href="#project-overview">Tổng quan</a> ·
+  <a href="#system-architecture">Kiến trúc</a> ·
+  <a href="#lab-catalog">Labs</a> ·
+  <a href="#algorithm-catalog">Thuật toán</a> ·
+  <a href="#installation">Cài đặt</a> ·
+  <a href="#experimental-results">Kết quả</a> ·
+  <a href="#documentation-system">Tài liệu</a> ·
+  <a href="#research-roadmap">Định hướng</a>
+</p>
 
-## Điều hướng nhanh
+---
 
-| Các mục | Chủ đề |
+## Mục lục
+
+| Nhóm phần | Nhóm phần |
 |---|---|
-| [00](#00-phần-tiêu-đề-và-định-danh-dự-án) | Định danh dự án/repository và chuỗi bài Lab |
-| [01–05](#01-tổng-quan-dự-án) | Tổng quan, bài toán, truy vết yêu cầu, nhóm và tính năng |
-| [06–10](#06-công-nghệ-sử-dụng) | Công nghệ, lý thuyết RL, kiến trúc, thực thi và cây thư mục repository |
-| [11–15](#11-cài-đặt-và-thiết-lập-môi-trường) | Cài đặt, chạy, cấu hình, API và ví dụ |
-| [16–20](#16-phương-pháp-thực-nghiệm) | Phương pháp, kết quả, câu trả lời học thuật, kiểm thử và khả năng tái lập |
-| [21–24](#21-xử-lý-sự-cố) | Xử lý sự cố, hạn chế, hướng phát triển và mở rộng |
-| [25–28](#25-bản-đồ-tài-liệu) | Bản đồ tài liệu, kết luận, tài liệu tham khảo và chân trang |
+| [00 Danh tính](#repository-identity) · [01 Tổng quan](#project-overview) · [02 Bài toán](#problem-statement) · [03 Mục tiêu](#project-objectives) · [04 Bản đồ kiến thức](#reinforcement-learning-knowledge-map) · [05 Tính năng](#main-features) · [06 Công nghệ](#technology-stack) | [07 Kiến trúc](#system-architecture) · [08 Cấu trúc](#repository-structure) · [09 Labs](#lab-catalog) · [10 Practices](#practice-catalog) · [11 Thuật toán](#algorithm-catalog) · [12 Lý thuyết](#theoretical-foundations) |
+| [13 Cài đặt](#installation) · [14 Cách chạy](#how-to-run) · [15 Cấu hình](#configuration-management) · [16 Ví dụ](#example-input-and-output) · [17 Phương pháp](#scientific-experimentation) · [18 Kết quả](#experimental-results) · [19 Kiểm thử](#testing-and-quality-assurance) | [20 Tài liệu](#documentation-system) · [21 Quy trình](#development-workflow) · [22 Tiêu chuẩn](#coding-standards-and-architecture-governance) · [23 Cộng tác](#human-and-ai-collaboration) · [24 Tái lập](#reproducibility) · [25 Sự cố](#troubleshooting) |
+| [26 Tiến độ](#implementation-progress) · [27 Giới hạn](#limitations) · [28 Cải tiến/lộ trình](#future-improvements) · [29 Mở rộng](#contribution-and-extension-guide) · [30 Đóng góp](#contributors-and-acknowledgements) | [31 Điều hướng](#documentation-navigation) · [32 Tham khảo](#references-and-academic-resources) · [33 License](#license-and-usage-notes) · [34 Kết luận](#conclusion-and-project-vision) · [35 Footer](#repository-footer) |
 
-## 01 Tổng quan dự án
+<a id="repository-identity"></a>
+## 00 · 🌐 Danh tính dự án
 
-Lab 1 là bài nghiên cứu nhập môn Single-Agent Reinforcement Learning sử dụng `CartPole-v1` và `MountainCar-v0` của Gymnasium. Bài thực hành bắt đầu với mô hình tương tác Agent–Environment và Random Agent chọn hành động đồng đều, sau đó áp dụng Model-based Dynamic Programming trên không gian trạng thái hữu hạn cho CartPole.
+Mã dự án là `REINFORCEMENT_LEARNING`; tên thư mục repository được viết `LAB&PARACTICE_REINFORCEMENT_LEARNING`. Cả hai đều được giữ nguyên. Đây là workspace học thuật và kỹ thuật để học Reinforcement Learning (RL), lưu lại thí nghiệm và tổ chức công việc triển khai.
 
-Bài thực hành kết nối sáu ý tưởng: (1) quan sát trạng thái và chọn hành động, (2) đo lường phần thưởng và observation tiếp theo, (3) mô tả quá trình dưới dạng MDP, (4) xấp xỉ các observation liên tục của CartPole bằng các bin, (5) ước lượng mô hình chuyển trạng thái/phần thưởng dạng thưa từ các mẫu và (6) lập kế hoạch bằng Value Iteration (VI) và Policy Iteration (PI), sau đó đánh giá các Policy cố định trong môi trường.
+**Giới hạn bằng chứng hiện tại:** Lab 1 có phần triển khai và notebook chứa kết quả đã lưu. Thư mục Lab 2–4 hiện chỉ có tài liệu placeholder. Không tìm thấy Practice implementation. README này mô tả checkout đã kiểm tra trong nhiệm vụ này; không tuyên bố toàn bộ khóa học đã hoàn tất hoặc đây là nền tảng RL production.
 
-Phần triển khai cung cấp các dataclass cấu hình có thể tái sử dụng, hàm khảo sát/khởi tạo môi trường, thực thi episode có seed, chẩn đoán mô hình thưa, metadata hội tụ của solver, chỉ số rollout và biểu đồ Matplotlib. [Notebook chính thức](./notebook/lab1_reinforcement_learning_baseline.ipynb) là nơi trình bày và điều phối thực nghiệm. Các output của notebook bao gồm những kết quả đo lường được báo cáo bên dưới; chúng không được tạo lại trong quá trình xây dựng tài liệu này.
+<a id="project-overview"></a>
+## 01 · 🌐 Tổng quan dự án
 
-**Đối tượng đọc:** sinh viên ôn tập bài Lab, giảng viên đánh giá các câu hỏi và lập trình viên tìm hiểu ranh giới module hoặc tái lập notebook đã lưu.
+RL nghiên cứu cách agent chọn hành động theo thời gian khi kết quả phụ thuộc vào trạng thái hiện tại và các quyết định trước đó. Repository hiện minh họa chủ đề này qua Lab 1: baseline Random Agent trong Gymnasium, xấp xỉ trạng thái hữu hạn cho CartPole, transition/reward model ước lượng từ dữ liệu, bộ giải Dynamic Programming và rollout trên environment.
 
-## 02 Phát biểu bài toán
+Repository còn có các khu vực cấp cao `coursework`, `presentation` và `libs/shared`. Các file hiện tại chỉ là README rỗng hoặc marker `.gitkeep`; đây là khung tổ chức, không phải bằng chứng về module đã hoàn thành. Phần triển khai, cấu hình, notebook và kiểm thử chi tiết của Lab 1 nằm trong [bộ tài liệu Lab 1](src/lab/lab_1/README.md).
 
-### Ra quyết định tuần tự
+<a id="problem-statement"></a>
+## 02 · 🎯 Bài toán
 
-Tại thời điểm `t`, Agent nhận observation `S_t`, chọn action `A_t`, và môi trường trả về reward `R_(t+1)`, observation tiếp theo `S_(t+1)` cùng các cờ kết thúc episode. Mục tiêu là lựa chọn hành động tạo ra return dài hạn tốt. Episode Runner bảo toàn `terminated` (kết thúc nhiệm vụ) và `truncated` (giới hạn thời gian bên ngoài) dưới dạng hai tín hiệu riêng biệt.
+Agent trong RL quan sát state/observation, chọn action rồi nhận reward và observation kế tiếp từ environment. Thách thức chính là chọn hành động giúp tăng return dài hạn khi kết quả transition có tính bất định.
 
-### Môi trường và baseline
+Lab 1 tập trung vào một trở ngại kỹ thuật cụ thể: CartPole có observation liên tục, còn Dynamic Programming dạng bảng cần state hữu hạn cùng transition/reward model. Lab rời rạc hóa observation space và ước lượng empirical model sparse từ các lượt tương tác được lấy mẫu. Vì vậy planner giải bài toán **xấp xỉ đã rời rạc hóa và lấy mẫu**; solver hội tụ không chứng minh policy tối ưu cho simulator liên tục ban đầu.
 
-CartPole giữ thăng bằng cho một cột bằng cách đẩy xe sang trái hoặc phải. MountainCar áp dụng gia tốc trái/phải hoặc không gia tốc để tích lũy động lượng tiến về đỉnh đồi. Random Agent cung cấp một Policy tham chiếu đơn giản, chọn đồng đều từ không gian hành động rời rạc và bỏ qua observation. Phân phối hành động cố định của nó không học qua các episode; trung bình trượt của mẫu là một đại lượng thống kê, không phải sự hội tụ của Policy.
+<a id="project-objectives"></a>
+## 03 · 📌 Mục tiêu dự án
 
-### Vì sao cần xấp xỉ CartPole để lập kế hoạch dạng bảng?
+### Mục tiêu học thuật
 
-Observation của CartPole có bốn chiều liên tục. Bảng giá trị/Policy cần một tập chỉ số hữu hạn, vì vậy Lab chia mỗi chiều thành 10 khoảng, tạo ra `10^4 = 10,000` trạng thái thông thường. Một bước của simulator trả về observation chứ không phải bảng chuyển trạng thái tương ứng với các bin được chọn. Do đó, Lab thu thập transition và ước lượng Empirical MDP dạng thưa trước khi thực hiện các Bellman backup kỳ vọng. Policy thu được được lập kế hoạch cho mô hình xấp xỉ đó; sự hội tụ không chứng minh tính tối ưu trên môi trường liên tục ban đầu.
+ - Giải thích tương tác Agent–Environment, Markov Decision Process (MDP), return và value function.
+ - Liên hệ phương trình Bellman expectation/optimality với Value Iteration và Policy Iteration.
+ - Phân biệt model-based planning với học trực tiếp từ tương tác.
 
-MountainCar được khảo sát và sử dụng để thu kết quả Random baseline. Mã nguồn không xây dựng discretizer hoặc thực hiện đánh giá VI/PI cho MountainCar.
+### Mục tiêu kỹ thuật
 
-## 03 Mục tiêu Lab và truy vết yêu cầu
+ - Tách cấu hình, xử lý environment, điều phối thí nghiệm, tiện ích MDP, planning, evaluation và plotting của Lab 1 thành các module riêng.
+ - Ghi seed, configuration fingerprint, convergence diagnostics và rollout summary trong kết quả thí nghiệm.
+ - Phân biệt rõ hành vi thể hiện trong source với kết quả notebook lịch sử.
 
-Ma trận liên kết phần triển khai hiện tại và bằng chứng notebook với các mã câu hỏi của Lab. `SOURCE_INSPECTED` và `NOTEBOOK_OUTPUT_INSPECTED` mô tả loại bằng chứng; chúng không có nghĩa là các bài kiểm thử đã được chạy trong nhiệm vụ này.
+### Trạng thái bằng chứng
 
-| Yêu cầu | Mục tiêu / câu hỏi | Bằng chứng triển khai và notebook | Trạng thái bằng chứng |
-|---|---|---|---|
-| Q01 | Kiểm tra thư viện/runtime cần thiết | [`inspection.py`](./src/environments/inspection.py), N01 | Đã kiểm tra output notebook; đã ghi nhận sai khác runtime |
-| Q02-0 | Khởi tạo và khảo sát cả hai môi trường | `make_environment`, `collect_environment_infos`, N02 | Đã kiểm tra bảng môi trường đã lưu |
-| Q02-a | Số chiều và thành phần observation của cả hai môi trường | `EnvironmentInfo`, N02 | Đã kiểm tra output đã lưu |
-| Q02-b | Không gian trạng thái liên tục/rời rạc | Không gian observation, câu trả lời N02/Q02 | Đã kiểm tra output đã lưu và phần giải thích |
-| Q02-c | Loại/số lượng hành động trong action space | `EnvironmentInfo`, N02 | Đã kiểm tra output đã lưu |
-| Q02-d | Ngữ nghĩa reward | `inspection.py`, N02 | Đã kiểm tra output đã lưu; phiên bản Gymnasium được cố định |
-| Q02-e | Termination, Truncation và các giới hạn | `EnvironmentInfo`, N02 | Đã kiểm tra output đã lưu |
-| Q03-0a | Random Agent chọn hành động đồng đều | [`random_agent.py`](./src/agents/random_agent.py), N03 | Đã kiểm tra mã nguồn |
-| Q03-0b | ≥100 episode cho mỗi môi trường | [`random_baseline.py`](./src/experiments/random_baseline.py), N03 | Output đã lưu ghi nhận 100 episode mỗi môi trường |
-| Q03-0c | Đường biểu diễn hiệu suất | [`baseline_plots.py`](./src/visualization/baseline_plots.py), N03 | Đã kiểm tra hai biểu đồ đã lưu |
-| Q03-a | Return trung bình | Tổng hợp N03 | Đã kiểm tra output đã lưu |
-| Q03-b | Xu hướng qua các episode | Biểu đồ và câu trả lời N03 | Đã kiểm tra diễn giải; Random Policy không có cập nhật học |
-| Q03-c | Random Agent có hội tụ không? | `RandomPolicy`, câu trả lời N03 | Đã kiểm tra mã nguồn và giải thích |
-| Q03-d | Vì sao sử dụng Policy có xét trạng thái? | Câu trả lời N03; so sánh N11 | Đã kiểm tra lý thuyết và kết quả so sánh đã lưu |
-| Q04A-0 | Mô hình hóa CartPole dưới dạng MDP | [`specification.py`](./src/mdp/specification.py), N04 | Đã kiểm tra mã nguồn và output đã lưu |
-| Q04A-a/b | Vì sao trạng thái liên tục không hữu hạn; vì sao Tabular DP trực tiếp cần xấp xỉ/mô hình | Câu trả lời N04 | Đã kiểm tra lý thuyết và phần triển khai |
-| Q04B-0 | Các bin, chỉ số trạng thái và terminal sentinel | [`discretization.py`](./src/mdp/discretization.py), N05 | Đã kiểm tra mã nguồn và output đã lưu |
-| Q04B-a/b | Sự tăng số lượng trạng thái và đánh đổi độ chính xác/chi phí | Câu trả lời/biểu đồ N05 | Đã kiểm tra output đã lưu và phân tích |
-| Q04C-0a | Thu thập transition và độ bao phủ | [`sampling.py`](./src/mdp/sampling.py), N06 | Đã kiểm tra output đã lưu |
-| Q04C-0b/c | Ước lượng xác suất chuyển trạng thái và reward kỳ vọng | [`empirical_model.py`](./src/mdp/empirical_model.py), N07 | Đã kiểm tra mã nguồn và output mô hình |
-| Q04C-a/b | Ngân sách mẫu và chẩn đoán mô hình | N06–N07 | Đã kiểm tra output độ bao phủ và validation |
-| Q04D-0a | Value Iteration | [`value_iteration.py`](./src/dynamic_programming/value_iteration.py), N08 | Đã kiểm tra mã nguồn và output đã lưu |
-| Q04D-0b | Policy Iteration | [`policy_iteration.py`](./src/dynamic_programming/policy_iteration.py), N09 | Đã kiểm tra mã nguồn và output đã lưu |
-| Q04D-a/b | Tốc độ solver và chi phí tài nguyên | [`metrics.py`](./src/evaluation/metrics.py), N10 | Đã kiểm tra bảng đã lưu; đã công bố sai khác thời gian trong diễn giải |
-| Q04E-0 | So sánh Policy đã lập kế hoạch với Random | [`evaluate_rollouts.py`](./src/evaluation/evaluate_rollouts.py), N11 | Đã kiểm tra quy trình và output |
-| Q04E-a | So sánh reward trung bình | Bảng N11 | Đã kiểm tra output đã lưu |
-| Q04E-b | Hội tụ trong lập kế hoạch so với hiệu suất rollout | N10–N11 | Đã kiểm tra output đã lưu và giải thích trong notebook |
-| Q04E-c | Độ ổn định/độ phân tán của return | Biểu đồ và bảng N11 | Đã kiểm tra output đã lưu; chỉ có một lần chạy đánh giá |
-| Q05-a/b | Sự cần thiết của mô hình; vì sao ước lượng transition | N12.1–N12.2 | Đã kiểm tra lý thuyết và mã nguồn/output |
-| Q05-c | Tính khả thi với 100,000 trạng thái | N12.3 | Phân biệt ước lượng lý thuyết với runtime đã đo |
-| Q05-d | Hạn chế của trạng thái liên tục | N12.4 | Đã kiểm tra lý thuyết và discretizer |
-| Q05-e | Ưu điểm/hạn chế của Model-based DP | N12.5 | Đã kiểm tra mã nguồn, độ bao phủ mô hình và rollout |
+Các mục tiêu trên mô tả phạm vi Lab 1 hiện có. Không suy diễn mục tiêu hoặc trạng thái hoàn thành của Lab 2–4 hay chương trình Practice từ thư mục rỗng.
 
-Tên các phần của notebook là N00–N13; bản đồ cell chính xác nằm trong [hướng dẫn notebook](./notebook/README.md). Các assertion kiểm thử được liệt kê trong [hướng dẫn kiểm thử Lab](./__tests__/README.md); không có bài kiểm thử nào được chạy trong nhiệm vụ xây dựng tài liệu này.
+<a id="reinforcement-learning-knowledge-map"></a>
+## 04 · 🧠 Bản đồ kiến thức Reinforcement Learning
 
-## 04 Tổ chức nhóm và trách nhiệm
-
-| Thành viên | Trách nhiệm | Bàn giao trong luồng triển khai |
-|---|---|---|
-| Thường | Thiết lập và khảo sát môi trường | Cấu hình/factory/inspection môi trường và Q01–Q02 cung cấp metadata và nền tảng runtime |
-| Viên | Random Agent và thực nghiệm baseline | Policy, Episode Runner và output baseline phục vụ so sánh baseline và sampling về sau |
-| Lạc | Mô hình hóa CartPole MDP và State Discretization | Đặc tả MDP và ánh xạ trạng thái rời rạc đã cố định cung cấp chỉ số cho việc ước lượng mô hình |
-| Minh | Empirical MDP, Value Iteration và Policy Iteration | Các mẫu/mô hình/solver cung cấp kết quả lập kế hoạch cho đánh giá |
-| Nhật | Policy Evaluation, phân tích so sánh và tích hợp notebook cuối cùng | Áp dụng Policy vào rollout, tổng hợp chỉ số và tích hợp phần hỏi đáp cuối cùng |
-
-Tên được giữ nguyên như đã cung cấp; không suy diễn họ tên đầy đủ hoặc định danh cá nhân. Tóm tắt bàn giao phản ánh [kế hoạch Lab](../../../docs/plan/plan_overview/lab/lab1/plan_overview.md) và bản đồ mã nguồn hiện tại.
-
-## 05 Các tính năng chính
-
-- **Quản lý môi trường:** ID/giới hạn bước/tùy chọn được cấu hình, khảo sát metadata ở chế độ headless, quy tắc reward, không gian action/observation và mô tả riêng về Termination/Truncation.
-- **Random baseline:** Policy chọn hành động đồng đều bằng NumPy RNG, reset seed/action seed theo từng episode, bản ghi episode, thống kê tổng hợp và trung bình trượt.
-- **Đặc tả MDP/rời rạc hóa:** bốn thành phần trạng thái của CartPole; các bin hữu hạn có thể cấu hình; flatten/unflatten theo C-order; chẩn đoán clipping đối với giá trị hữu hạn ngoài phạm vi; terminal sentinel riêng biệt.
-- **Hỗ trợ học/lập kế hoạch dựa trên mô hình:** Transition Sampling, các mốc kiểm tra độ bao phủ, `P_hat`/`R_hat` dạng thưa, kiểm định cấu trúc và chẩn đoán dự đoán với seed độc lập.
-- **Dynamic Programming:** các hàm tiện ích Bellman dạng thưa dùng chung, VI có giới hạn, Policy Evaluation/Improvement lặp có giới hạn trong PI, metadata về hội tụ/residual/chi phí.
-- **Policy Evaluation:** so sánh rollout CartPole của Random/VI/PI với cùng thứ tự reset seed, các luồng action RNG độc lập, thống kê mẫu, bộ đếm fallback và biểu đồ.
-- **Trực quan hóa khoa học:** đường biểu diễn baseline, lưới rời rạc hóa/số lượng trạng thái, so sánh residual/chi phí solver, trung bình/phân phối/đường biểu diễn return của Policy.
-
-Các tính năng đã triển khai được mô tả chi tiết trong [tài liệu lớp mã nguồn](./src/README.md). Mã nguồn Lab 1 này không bao gồm Q-Learning, SARSA, Function Approximation hoặc Deep RL.
-
-## 06 Công nghệ sử dụng
-
-| Công nghệ | Phiên bản yêu cầu/cố định | Phiên bản quan sát được | Trách nhiệm / bằng chứng |
-|---|---|---|---|
-| Python | Không cố định trong `requirements.txt`; sử dụng ≥3.12 để tương thích NumPy 2.5.5 | Output N01 đã lưu và kernelspec: 3.14.8. Diễn giải Q03 gần đó ghi 3.12.15; chưa giải quyết | Ngôn ngữ runtime; runtime chính xác đã lưu được báo cáo riêng |
-| Gymnasium | `1.4.0` | N01: `1.4.0` | Môi trường, API reset/step, wrapper |
-| NumPy | `2.5.5` | N01: `2.5.5` | Mảng, `Generator`, sampling, tính toán mô hình thưa và thống kê |
-| Matplotlib | `3.11.2` | N01: `3.11.2` | Biểu đồ tĩnh do các hàm vẽ trả về |
-| Jupyter / IPython | Không cố định trong requirements của Lab | Metadata notebook xác định Python kernel; phiên bản Jupyter riêng không được ghi nhận | Giao diện notebook và output hiển thị đã lưu |
-| pytest | Không cố định trong requirements của Lab | Các file kiểm thử import thư viện; không thực thi kiểm thử tại đây | Framework kiểm thử |
-
-Ba phiên bản package Python chính xác được cố định trong [`requirements.txt`](./requirements.txt). Output N01 đã lưu ghi nhận các phiên bản này khớp nhau. Kế hoạch môn học đề cập Python 3.12 cho một lần chạy trước đó, trong khi bản cập nhật kế hoạch sau này và runtime notebook hiện tại ghi Python 3.14.8; không gộp chúng thành một lần thực thi. Sự không tương thích của Python 3.10 với NumPy 2.5.5 được ghi trong [bản ghi lỗi](../../../docs/bugs/lab/lab1/bug_lab1_001_python_310_numpy_incompatibility.md).
-
-## 07 Cơ sở lý thuyết
-
-### 7.1 Các khái niệm RL và Return
-
-Một **Agent** lựa chọn hành động; một **Environment** tạo ra observation và reward. Một **Policy** `π(a|s)` ánh xạ trạng thái/observation thành phân phối hành động hoặc một lựa chọn hành động. Một **episode** diễn ra từ khi reset đến khi nhiệm vụ kết thúc hoặc đạt giới hạn thời gian bên ngoài. Return có chiết khấu là
-
-$$G_t=R_{t+1}+\gamma R_{t+2}+\gamma^2R_{t+3}+\cdots=\sum_{k=0}^{T-t-1}\gamma^kR_{t+k+1},\quad 0\le\gamma<1.$$
-
-Trong phần triển khai này, quá trình lập kế hoạch sử dụng return kỳ vọng có chiết khấu với `γ=0.99`; các rollout cuối cùng báo cáo return không chiết khấu của episode. Đây là hai mục tiêu khác nhau, được ghi rõ trong mô tả MDP của mã nguồn.
-
-### 7.2 Tương tác Agent–Environment
+Sơ đồ phân biệt các khái niệm được dùng trong triển khai Lab 1 với những nhánh rộng hơn hiện chưa được triển khai tại đây.
 
 ```mermaid
-sequenceDiagram
-  participant A as Agent / Policy
-  participant E as Môi trường Gymnasium
-  A->>E: Hành động A_t
-  E-->>A: observation S_(t+1), reward R_(t+1), terminated, truncated
-  Note over A,E: Reset cung cấp S_0; tương tác kết thúc khi terminated HOẶC truncated
+flowchart LR
+  RL["Reinforcement Learning"] --> F["Foundations"]
+  RL --> M["MDP and return"]
+  RL --> P["Planning"]
+  RL --> L["Learning from interaction"]
+  F --> AE["Agent · Environment · Reward"]
+  M --> VF["Value functions and Bellman equations"]
+  P --> DP["Dynamic Programming"]
+  DP --> VI["Value Iteration · implemented in Lab 1"]
+  DP --> PI["Policy Iteration · implemented in Lab 1"]
+  P --> MB["Model-based planning"]
+  MB --> DISC["Discretization and empirical model · Lab 1"]
+  L --> MC["Monte Carlo · not implemented"]
+  L --> TD["Temporal Difference · not implemented"]
+  TD --> QL["Q-Learning / SARSA · proposed study"]
+  RL --> DRL["Deep RL · not implemented"]
+  RL --> MARL["Multi-Agent RL · not implemented"]
 ```
 
-Output của step phân biệt việc nhiệm vụ kết thúc với giới hạn thời gian bên ngoài. Khi lấy mẫu mô hình, một natural termination ánh xạ trạng thái tiếp theo thành terminal sentinel; một truncation giữ observation tiếp theo đã rời rạc hóa dưới dạng trạng thái thông thường.
+Các nhánh Monte Carlo, Temporal Difference và Deep/Multi-Agent RL chỉ nhằm định hướng khái niệm; không được hiểu là tính năng đã triển khai hay công việc đã lên lịch.
 
-### 7.3 Markov Decision Process
+<a id="main-features"></a>
+## 05 · ⚡ Tính năng chính
 
-$$MDP=(S,A,P,R,\gamma)$$
+| Năng lực | Bằng chứng hiện có | Phạm vi |
+|---|---|---|
+| Khám phá environment và chạy episode | Source modules và output notebook Lab 1 đã lưu | CartPole-v1 và MountainCar-v0 |
+| Random baseline | Source implementation và output N03 đã lưu | Cả hai environment; một lượt 100 episode mỗi môi trường |
+| Biểu diễn state hữu hạn cho CartPole | Source và output N05 đã lưu | Bốn chiều observation, mười bins mỗi chiều |
+| MDP empirical sparse | Source và output N06–N07 đã lưu | Mẫu từ Random Agent, các hàng state-action quan sát được và diagnostics |
+| Planning dựa trên model | Source Value Iteration/Policy Iteration, output N08–N10 đã lưu | CartPole empirical model đã rời rạc hóa |
+| So sánh policy | Source rollout evaluation và output N11 đã lưu | Random/VI/PI dùng chung thứ tự reset seed trong một lượt được ghi nhận |
+| Hình khoa học | Plotting modules và output notebook nhúng | Hình tĩnh bằng Matplotlib |
 
-`S` là không gian trạng thái, `A` là không gian hành động, `P(s'|s,a)` là quy luật chuyển trạng thái, `R(s,a)` là reward tức thời kỳ vọng trong ký hiệu giản lược được sử dụng ở đây, và `γ` là hệ số chiết khấu. Simulator Gymnasium cung cấp observation liên tục của CartPole và tương tác chuyển trạng thái; nó không cung cấp bảng hữu hạn tương ứng với định nghĩa bin của Lab. Empirical Model xấp xỉ quá trình hữu hạn đó.
+Danh mục source và ranh giới module chi tiết nằm trong [hướng dẫn source Lab 1](src/lab/lab_1/src/README.md). Không tìm thấy Q-Learning, SARSA, function approximation, Deep RL, Practice framework hoặc bộ chạy chung cho nhiều Lab.
 
-Các thành phần trạng thái của CartPole gồm vị trí xe, vận tốc xe, góc cột và vận tốc góc cột. Các action đẩy xe sang trái/phải. Mô hình rời rạc trong mã nguồn chỉ sử dụng các hàng state-action đã quan sát và ghi nhận rõ những hàng chưa biết.
+<a id="technology-stack"></a>
+## 06 · 🛠️ Công nghệ sử dụng
 
-### 7.4 State Discretization
+| Công nghệ | Cách dùng trong repository | Phiên bản khai báo / phạm vi |
+|---|---|---|
+| Python | Source và notebook Lab 1 | Repository không pin phiên bản Python; chọn phiên bản tương thích dependency của Lab 1. |
+| Gymnasium | Environment Lab 1 và tương tác reset/step | `1.4.0` trong requirements của Lab 1 |
+| NumPy | RNG, arrays, dữ liệu model và metrics Lab 1 | `2.5.5` trong requirements của Lab 1 |
+| Matplotlib | Hình Lab 1 | `3.11.2` trong requirements của Lab 1 |
+| Jupyter | Giao diện notebook Lab 1 | Notebook sử dụng nhưng requirements Lab 1 không pin |
+| pytest | Test modules Lab 1 | Framework được các file test dùng nhưng không pin trong requirements Lab 1 |
+| Markdown / Mermaid | Tài liệu và sơ đồ repository | Định dạng tài liệu, không phải dependency ứng dụng |
+| Git | Quản lý phiên bản và review thay đổi | Repository hiện nằm trong Git checkout |
 
-Mỗi chiều trong bốn chiều liên tục được chia thành 10 bin. Với bộ chỉ số bin `(b0,b1,b2,b3)` và kích thước `(n0,n1,n2,n3)`, phép flatten theo C-order là
+Dependency manifest duy nhất tìm thấy là [`src/lab/lab_1/requirements.txt`](src/lab/lab_1/requirements.txt). Các pin và runtime output đã lưu chỉ áp dụng cho Lab 1. Metadata notebook và output N01 báo Python 3.14.8, trong khi phần diễn giải kế bên ghi Python 3.12/3.12.15; sai khác này chưa được giải quyết và được trình bày trong [báo cáo bằng chứng Lab 1](src/lab/lab_1/README.md#06-technology-stack).
 
-$$i=(((b_0n_1+b_1)n_2+b_2)n_3+b_3),\qquad N=\prod_{j=0}^{3}n_j=10{,}000.$$
+<a id="system-architecture"></a>
+## 07 · 🏗️ Kiến trúc hệ thống
 
-Chỉ số terminal sentinel là `N`, tách biệt với các chỉ số thông thường `0…N−1`; do đó vùng lưu trữ giá trị có 10,001 phần tử. Ví dụ được báo cáo ánh xạ `(4,2,7,1)` thành `4271`. Observation hữu hạn nằm ngoài phạm vi đã chọn được clipping và đếm; các giá trị không hữu hạn và shape sai bị từ chối. Binning là hình thức gộp trạng thái: lưới mịn hơn làm giảm sai số lượng tử hóa nhưng tăng số trạng thái và độ thưa dữ liệu. Với `k` bin ở mỗi chiều trong bốn chiều, `N=k⁴` (625, 10,000, 160,000 tương ứng với `k=5,10,20`).
+### D03 · Cấu trúc repository thực tế
 
-### 7.5 Mô hình môi trường thực nghiệm
-
-Đối với cặp `(s,a)` đã quan sát có `N(s,a)>0`, các ước lượng thực nghiệm là
-
-$$\hat P(s'|s,a)=\frac{N(s,a,s')}{N(s,a)},\qquad \hat R(s,a)=\frac{\sum_{i=1}^{N(s,a)}r_i}{N(s,a)}.$$
-
-Mô hình thưa lưu các trạng thái kế tiếp/xác suất đã quan sát theo từng hàng. Các cặp chưa quan sát có known-action mask bằng false và reward bằng `NaN`, thay vì một transition có reward bằng 0 được tạo giả. Những trạng thái chưa biết sử dụng giá trị biên lập kế hoạch cố định bằng 0 trong phần triển khai hiện tại; giá trị biên này là một lựa chọn và hạn chế của mô hình hóa, không phải ước lượng giá trị thực của chúng.
-
-### 7.6 Phương trình Bellman
-
-Đối với một Policy, phương trình Bellman Expectation là
-
-$$V^\pi(s)=\sum_a\pi(a|s)\left[R(s,a)+\gamma\sum_{s'}P(s'|s,a)V^\pi(s')\right].$$
-
-Phương trình Bellman Optimality là
-
-$$V^*(s)=\max_a\left[R(s,a)+\gamma\sum_{s'}P(s'|s,a)V^*(s')\right].$$
-
-Các empirical backup được triển khai giới hạn phép lấy cực đại trong những action được mô hình hỗ trợ tại trạng thái đó. Terminal sentinel và các trạng thái không được hỗ trợ nhận giá trị biên bằng 0. Một terminal transition bao gồm reward tức thời của nó trong hàng được lấy mẫu; continuation value tại sentinel bằng 0. Truncation không được chuyển thành terminal sentinel.
-
-### 7.7 Value Iteration
-
-VI lặp lại optimality backup `V_(k+1)=T*V_k`, ghi nhận residual cập nhật lớn nhất và dừng theo tolerance, ngân sách sweep hoặc giới hạn thời gian thực thi đã cấu hình. Thuật toán trích xuất Greedy Policy và tính riêng final optimality residual. Chi phí của một sparse sweep xấp xỉ `O(NA+E)` với `N` trạng thái thông thường, `A` action và `E` cạnh nối tới trạng thái kế tiếp được lưu; `K` sweep có chi phí xấp xỉ `O(K(NA+E))` theo cách triển khai vector hóa hiện tại.
-
-### 7.8 Policy Iteration
-
-PI khởi tạo mỗi trạng thái được hỗ trợ bằng action được hỗ trợ đầu tiên. Thuật toán đánh giá lặp Policy cố định đó, cải thiện action theo Greedy, giữ nguyên action hiện tại khi nằm trong tie tolerance và dừng khi Policy ổn định với residual thỏa tiêu chí đã cấu hình hoặc khi vòng lặp có giới hạn dừng vì lý do khác. Khối lượng tính toán phụ thuộc vào các vòng cải thiện bên ngoài và tổng số sweep đánh giá bên trong; chỉ số vòng lặp ngoài không thể so sánh trực tiếp với số sweep VI.
-
-### 7.9 Policy Evaluation và thống kê tổng hợp
-
-Policy Evaluation cuối cùng chạy các Policy cố định trong môi trường; đây không phải sự hội tụ của quá trình học. Lab báo cáo trung bình, độ lệch chuẩn mẫu (`ddof=1`), trung vị, giá trị nhỏ nhất, lớn nhất, độ dài episode trung bình, số lần Termination/Truncation và tần suất fallback. Chỉ riêng độ lệch chuẩn thấp không có nghĩa là Policy tốt hơn. Thời gian lập kế hoạch VI/PI được đo riêng với lấy mẫu dữ liệu, ước lượng mô hình và rollout.
-
-## 08 Kiến trúc hệ thống
-
-### 8.1 Bản đồ thành phần thực tế
-
-Lớp cấu hình cung cấp các input bất biến. Các module mã nguồn triển khai khởi tạo/khảo sát môi trường, cơ chế Policy/episode, biểu diễn MDP, solver, đánh giá và vẽ biểu đồ. Notebook điều phối các API đó và trình bày diễn giải khoa học. Khu vực kiểm thử tập trung chứa các bài kiểm thử hiện tại; các thư mục kiểm thử lồng trong config/source là placeholder.
+Đây là sơ đồ theo cấu trúc filesystem, không phải tuyên bố về kiến trúc plugin dùng chung. Hiện chỉ Lab 1 có implementation modules.
 
 ```mermaid
 flowchart TB
-  CFG["Dataclass cấu hình"] --> ENV["Environment Factory + khảo sát"]
-  CONTRACT["Hợp đồng dữ liệu dùng chung"] --> RUN["RandomPolicy + Episode Runner"]
-  ENV --> RUN
-  RUN --> BASE["Random baseline + chỉ số"]
-  RUN --> SAMPLE["Transition Sampling"]
-  DISC["CartPole discretizer"] --> SAMPLE
-  SAMPLE --> MODEL["EmpiricalMDP dạng thưa"]
-  MODEL --> BELL["Các hàm Bellman dùng chung"]
-  BELL --> VI["Value Iteration"]
-  BELL --> PI["Policy Iteration"]
-  VI --> ADAPT["Adapter cho Policy rời rạc"]
-  PI --> ADAPT
-  ENV --> EVAL["Đánh giá rollout có seed"]
-  ADAPT --> EVAL
-  BASE --> PLOT["Các hàm trực quan hóa"]
-  DISC --> PLOT
-  VI --> PLOT
-  PI --> PLOT
-  EVAL --> PLOT
-  NB["Điều phối notebook"] --> CFG
-  NB --> ENV
-  NB --> RUN
-  NB --> DISC
-  NB --> MODEL
-  NB --> VI
-  NB --> PI
-  NB --> EVAL
-  NB --> PLOT
+  ROOT["Repository root"] --> SRC["src/"]
+  ROOT --> LIBS["libs/"]
+  ROOT --> TESTS["tests/"]
+  ROOT --> DOCS["docs/"]
+  SRC --> LABS["lab/"]
+  SRC --> COURSE["coursework/ · placeholders"]
+  SRC --> PRESENT["presentation/ · placeholders"]
+  SRC --> SRCTEST["tests/ · placeholder"]
+  LABS --> L1["lab_1/ · implemented"]
+  LABS --> L2["lab_2/ · placeholder"]
+  LABS --> L3["lab_3/ · placeholder"]
+  LABS --> L4["lab_4/ · placeholder"]
+  L1 --> CFG["config/"]
+  L1 --> CODE["src/"]
+  L1 --> NB["notebook/"]
+  L1 --> LT["__tests__/"]
+  DOCS --> PLANS["plan/"]
+  DOCS --> RULES["rule_for_human&AI/"]
+  DOCS --> BUGS["bugs/"]
 ```
 
-### 8.2 Trách nhiệm, input và output
-
-| Thành phần | Input | Output | Thành phần sử dụng chính |
-|---|---|---|---|
-| Cấu hình | ID, seed, tham số bin/solver/đánh giá | Dataclass cấu hình và fingerprint | Factory, thực nghiệm, MDP, DP, đánh giá |
-| Môi trường | ID/cấu hình môi trường | Gymnasium `Env`; `EnvironmentInfo`; `RuntimeReport` | Episode Runner, notebook |
-| Thực nghiệm | Env, Policy, seed | `EpisodeResult`/`RawTransition`; `BaselineResult` | Baseline, sampler, đánh giá |
-| MDP | Metadata môi trường, observation/transition | `MDPSpecification`, discretizer, `SamplingResult`, `EmpiricalMDP` | Solver, adapter, notebook |
-| Dynamic Programming | Empirical Model + `DPConfig` | `DPResult`, `PlanningComparison` | Đánh giá, biểu đồ, notebook |
-| Đánh giá | Mô hình, Policy của solver, reset seed chung | `ComparisonResult` và chỉ số | Biểu đồ, báo cáo |
-| Trực quan hóa | Đối tượng kết quả/báo cáo | Biểu đồ Matplotlib | Output notebook |
-
-### 8.3 Chiều phụ thuộc và hợp đồng dữ liệu
-
-`contracts.py` cung cấp các cấu trúc kết quả/dữ liệu dùng chung; các module cụ thể sử dụng những hợp đồng này. API môi trường và cấu hình được import bởi các module thực nghiệm. MDP Sampling tái sử dụng Random Agent và Episode Runner. VI và PI dùng chung các hàm Bellman. Quá trình đánh giá kiểm tra fingerprint của mô hình/đặc tả trước khi áp dụng Policy. Notebook import các API này từ đường dẫn package của repository; không có thuật toán runtime nào được định nghĩa tại đó.
-
-Sự phân tách này giúp các giá trị cấu hình, phép tính, điều phối và kiểm thử có thể được đọc độc lập. Đây là mô tả ranh giới mã nguồn hiện tại, không phải tuyên bố rằng repository triển khai một framework Clean Architecture chính thức riêng biệt.
-
-### 8.4 Hợp đồng dữ liệu
-
-Các kiểu dữ liệu chính bao gồm `EnvironmentInfo`, `RuntimeReport`, `EpisodeSeeds`, `SeedSchedule`, `EpisodeResult`, `BaselineResult`, `TransitionRecord`, `CoverageDiagnostics`, `SamplingResult`, `EmpiricalMDP`, `ModelValidationReport`, `ModelPredictionReport`, `DPResult`, `PlanningComparison`, `EvaluationResult` và `ComparisonResult`. Xem [tài liệu tham chiếu `contracts.py`](./src/contracts.py) và [README mã nguồn](./src/README.md) để biết các trường và mối quan hệ.
-
-## 09 Luồng thực thi từ đầu đến cuối
+### D04 · Luồng triển khai Lab 1
 
 ```mermaid
-flowchart TD
-  A["Chọn kernel / báo cáo runtime N01"] --> B["Khởi tạo và khảo sát CartPole + MountainCar"]
-  B --> C["Các episode Random baseline cho cả hai môi trường"]
-  B --> D["Mô tả CartPole MDP"]
-  D --> E["Xây dựng discretizer 4D và báo cáo số trạng thái"]
-  E --> F["Thu thập transition từ Random Agent"]
-  F --> G["Ước lượng P-hat / R-hat dạng thưa"]
-  G --> H["Kiểm định cấu trúc và chẩn đoán dự đoán với seed độc lập"]
-  H --> I["Value Iteration"]
-  H --> J["Policy Iteration"]
-  I --> K["So sánh residual / khối lượng tính toán / thời gian solver"]
-  J --> K
-  I --> L["Rollout Policy với cùng reset seed"]
-  J --> L
-  G --> L
-  L --> M["Chỉ số và biểu đồ"]
-  M --> N["Diễn giải Q01-Q05 và hạn chế"]
+flowchart LR
+  ENV["Environment configuration and inspection"] --> BASE["Random policy and episode baseline"]
+  ENV --> SPEC["CartPole MDP specification"]
+  SPEC --> DISC["State discretization"]
+  DISC --> SAMPLE["Transition sampling"]
+  SAMPLE --> MODEL["Empirical sparse MDP"]
+  MODEL --> VI["Value Iteration"]
+  MODEL --> PI["Policy Iteration"]
+  VI --> EVAL["Fixed-policy rollout comparison"]
+  PI --> EVAL
+  BASE --> EVAL
+  EVAL --> METRICS["Metrics and figures"]
 ```
 
-N01 kiểm soát việc chạy các cell tiếp theo dựa trên sự phù hợp của dependency. N02 và N03 hoạt động trên cả hai môi trường. Rời rạc hóa MDP, Empirical Model và VI/PI chỉ dành cho CartPole. Kiểm định dự đoán sử dụng luồng seed `validation` thứ hai trong notebook. So sánh Q04E cuối cùng sử dụng cùng thứ tự reset seed cho ba Policy và các luồng action seed riêng biệt.
+Trong source, các module được nhóm thành `environments`, `experiments`, `mdp`, `dynamic_programming`, `evaluation` và `visualization`, cùng data contracts dùng chung và các config dataclass riêng. Sơ đồ tóm tắt luồng Lab 1, không hàm ý các Lab khác có triển khai tương đương. Xem [hướng dẫn kiến trúc source](src/lab/lab_1/src/README.md).
 
-## 10 Cấu trúc thư mục
+### Ghi chú phụ thuộc và phạm vi
 
-Cây tài liệu/triển khai hiện tại (lược bỏ cache và nội dung môi trường ảo):
+- Notebook Lab 1 điều phối source APIs và giải thích kết quả; thuật toán canonical nằm trong các Python module.
+- CartPole có luồng discretize → sample → plan → evaluate. MountainCar được khám phá và đưa vào Random baseline, nhưng source hiện tại không chạy VI/PI policy evaluation cho môi trường này.
+- Tại baseline đã kiểm tra, các thư mục cấp repository `coursework`, `presentation`, `libs/shared` và `tests` chưa có implementation.
+- Tài liệu kiến trúc trong [`docs/architecture/`](docs/architecture/README.md) đã được chuyển sang Reinforcement Learning và nhất quán với `architecture_rule.md` của repository này.
+
+<a id="repository-structure"></a>
+## 08 · 📂 Cấu trúc repository
+
+| Vị trí | Vai trò quan sát được trong checkout | Trạng thái / điểm vào |
+|---|---|---|
+| [`src/lab/`](src/lab/README.md) | Nhóm các Lab | Lab 1 đã triển khai; Lab 2–4 là placeholder |
+| [`src/lab/lab_1/config/`](src/lab/lab_1/config/README.md) | Cấu hình environment, baseline, rời rạc hóa, DP và đánh giá | Config Lab 1 đã triển khai |
+| [`src/lab/lab_1/src/`](src/lab/lab_1/src/README.md) | Contracts, environments, thí nghiệm, MDP, planning, đánh giá và biểu đồ | Source Lab 1 đã triển khai (kèm [`environment_step_plots.py`](src/visualization/environment_step_plots.py), [`html_report.py`](src/visualization/html_report.py)) |
+| [`src/lab/lab_1/notebook/`](src/lab/lab_1/notebook/README.md) | Diễn giải thí nghiệm và outputs đã lưu | Một notebook Lab 1 chính thức |
+| [`src/lab/lab_1/reports/lab1_report.html`](reports/lab1_report.html) | Báo cáo HTML tự chứa (nhúng sẵn 23 biểu đồ PNG & 3 GIF động) | Đã xuất bản đầy đủ |
+| [`src/lab/lab_1/__tests__/`](src/lab/lab_1/__tests__/README.md) | Các module test tập trung của Lab 1 | Bốn file test Python (`13` test cases) |
+| [`src/coursework/`](src/coursework/README.md) | Khu vực coursework dự phòng | README placeholder rỗng |
+| [`src/presentation/`](src/presentation/README.md) | Khu vực presentation dự phòng | README placeholder rỗng |
+| [`libs/shared/`](libs/shared/README.md) | Khu vực thư viện dùng chung dự phòng | Không tìm thấy phần triển khai thư viện |
+| [`tests/`](tests/README.md) | Thư mục test cấp repository | Chỉ có README placeholder |
+| [`docs/plan/`](docs/plan/) | Các plan hiện tại và placeholder lập kế hoạch | Có plan Lab 1 và plan README gốc |
+| [`docs/bugs/`](docs/bugs/) | Hồ sơ lỗi | Ghi nhận tương thích Python/NumPy của Lab 1 |
+| [`docs/rule_for_human&AI/`](docs/rule_for_human%26AI/rule_code/rule_code.md) | Quy trình làm việc và quy tắc mã cho người/agent | Có cổng duyệt pre-process; xem §20–23 |
+
+Tên thư mục được giữ nguyên như filesystem, bao gồm cách viết `PARACTICE`. Bảng liên kết đến điểm vào thực tế và nêu rõ placeholder để tránh khiến cấu trúc thư mục bị hiểu nhầm là triển khai hoàn chỉnh.
+
+<a id="lab-catalog"></a>
+## 09 · 🧪 Danh mục Lab
+
+| Lab | Trạng thái hiện tại | Nội dung đã xác minh | Điều hướng |
+|---|---|---|---|
+| Lab 1 — Foundations of Reinforcement Learning | **Đã triển khai; đã xem source và có output notebook đã lưu** | Khám phá CartPole/MountainCar và Random baseline; discretization CartPole, empirical model, Value/Policy Iteration và rollout evaluation | [Báo cáo đầy đủ](src/lab/lab_1/README.md) · [HTML Report](reports/lab1_report.html) · [Hướng dẫn notebook](src/lab/lab_1/notebook/README.md) · [Notebook](src/lab/lab_1/notebook/lab1_reinforcement_learning_baseline.ipynb) |
+| Lab 2 | **Chỉ có scaffold; chưa tìm thấy implementation** | README placeholder rỗng; không tìm thấy source, config, notebook, tests hay dependency manifest | [Mục thư mục](src/lab/lab_2/README.md) |
+| Lab 3 | **Chỉ có scaffold; chưa tìm thấy implementation** | README placeholder rỗng; không tìm thấy source, config, notebook, tests hay dependency manifest | [Mục thư mục](src/lab/lab_3/README.md) |
+| Lab 4 | **Chỉ có scaffold; chưa tìm thấy implementation** | README placeholder rỗng; không tìm thấy source, config, notebook, tests hay dependency manifest | [Mục thư mục](src/lab/lab_4/README.md) |
+
+Tên và mục tiêu học thuật của Lab 2–4 **không có trong implementation hoặc tài liệu đã kiểm tra**. Số thứ tự thư mục không chứng minh Lab đã hoàn thành hay có chủ đề cụ thể.
+
+<a id="practice-catalog"></a>
+## 10 · 💻 Danh mục Practice
+
+Không tìm thấy Practice implementation riêng hoặc thư mục Practice trong repository đã kiểm tra. Khu vực `src/coursework/` chỉ có README placeholder rỗng nên không được trình bày như danh mục Practice hoàn chỉnh. Trạng thái Practice: **KHÔNG TÌM THẤY TRONG CHECKOUT HIỆN TẠI**.
+
+<a id="algorithm-catalog"></a>
+## 11 · 🤖 Danh mục thuật toán
+
+| Phương pháp | Phân loại | Hành vi triển khai hiện tại | Bằng chứng |
+|---|---|---|---|
+| Chính sách Random đều | Đã triển khai | Chọn đều một action rời rạc và bỏ qua observation; dùng làm baseline và lấy mẫu transition. | [Random agent source](src/lab/lab_1/src/README.md#1-trách-nhiệm-và-cấu-trúc) |
+| Rời rạc hóa state | Phương pháp biểu diễn đã triển khai | Ánh xạ bốn giá trị CartPole liên tục thành chỉ số hữu hạn theo thứ tự C và dành một sentinel cho trạng thái kết thúc. | [Lab report §7.4](src/lab/lab_1/README.md#07-theoretical-foundation) |
+| Mô hình transition/reward thực nghiệm | Ước lượng mô hình đã triển khai | Tạo các hàng sparse từ transition mẫu, ghi nhận cặp state-action chưa được hỗ trợ và báo cáo chẩn đoán cấu trúc/dự đoán. | [Lab source guide](src/lab/lab_1/src/README.md) |
+| Value Iteration | Hoạch định dựa trên mô hình đã triển khai | Thực hiện Bellman optimality backup có giới hạn trên các hàng action đã quan sát trong mô hình thực nghiệm. | [Lab report §17](src/lab/lab_1/README.md#17-experimental-results) |
+| Policy Iteration | Hoạch định dựa trên mô hình đã triển khai | Luân phiên đánh giá policy lặp có giới hạn và cải thiện greedy trên các action được hỗ trợ. | [Lab report §17](src/lab/lab_1/README.md#17-experimental-results) |
+| Đánh giá rollout với policy cố định | Phương pháp đánh giá đã triển khai | So sánh policy Random, VI và PI bằng reset seed chung theo thứ tự và seed action riêng cho policy. | [Notebook guide](src/lab/lab_1/notebook/README.md) |
+| Q-Learning, SARSA, xấp xỉ hàm, Deep RL, Multi-Agent RL | Chưa triển khai; một số chỉ được nêu như hướng so sánh tương lai | Không tìm thấy phần triển khai. | [Lab 1 future work](src/lab/lab_1/README.md#23-future-improvements-proposed-only) |
+
+“Đã triển khai” nghĩa là có source trong Lab 1. Điều đó không có nghĩa đã chạy test trong nhiệm vụ này, sẵn sàng production hoặc có mặt ở mọi Lab.
+
+<a id="theoretical-foundations"></a>
+## 12 · 📖 Nền tảng lý thuyết
+
+### Tương tác Agent–Environment · D01
+
+```mermaid
+sequenceDiagram
+  participant A as Agent / policy
+  participant E as Environment
+  E-->>A: observation S_t
+  A->>E: action A_t
+  E-->>A: reward R_(t+1), next observation S_(t+1), ending flags
+```
+
+Ở bước `t`, agent dùng observation hiện tại để chọn action. Environment trả về reward, observation kế tiếp và cờ kết thúc. Tương tác lặp lại cho đến khi episode terminated hoặc truncated.
+
+### Markov Decision Process và return
+
+MDP thường được viết `(S, A, P, R, γ)`: state, action, transition law, reward và discount factor. Return tại thời điểm `t` là tổng reward tương lai có chiết khấu:
 
 ```text
-src/lab/lab_1/
-├── README.md
-├── requirements.txt
-├── assets/
-│   └── lab1_banner.svg
-├── config/
-│   ├── README.md
-│   ├── baseline_config.py
-│   ├── discretization_config.py
-│   ├── dynamic_programming_config.py
-│   ├── environment_config.py
-│   ├── evaluation_config.py
-│   └── __tests__/
-│       ├── .gitkeep
-│       └── README.md
-├── notebook/
-│   ├── README.md
-│   ├── lab1_reinforcement_learning_baseline.ipynb
-│   └── __tests__/.gitkeep
-├── __tests__/
-│   ├── README.md
-│   ├── test_discretization.py
-│   └── test_dynamic_programming.py
-└── src/
-    ├── README.md
-    ├── contracts.py
-    ├── agents/random_agent.py
-    ├── environments/{factory,inspection}.py
-    ├── experiments/{episode_runner,random_baseline}.py
-    ├── mdp/{specification,discretization,sampling,empirical_model}.py
-    ├── dynamic_programming/{bellman,value_iteration,policy_iteration}.py
-    ├── evaluation/{metrics,policy_adapter,evaluate_rollouts}.py
-    ├── visualization/{baseline_plots,discretization_plots,dp_plots,comparison_plots}.py
-    └── __tests__/
-        ├── .gitkeep
-        └── README.md
+G_t = R_(t+1) + γ R_(t+2) + γ² R_(t+3) + ...
 ```
 
-Ký hiệu dấu ngoặc nhọn nhóm các module thực tế trong những thư mục được nêu tên. `notebook/__tests__/` chứa placeholder nhưng không có README; đây không phải vị trí được phê duyệt để ghi tài liệu. Trách nhiệm riêng của từng thư mục được mô tả tại [Mã nguồn](./src/README.md), [Cấu hình](./config/README.md), [Notebook](./notebook/README.md) và [Kiểm thử](./__tests__/README.md).
+Policy chọn action dựa trên state/observation. Value function ước lượng return kỳ vọng dưới một policy; action-value function ước lượng giá trị khi chọn một action cụ thể trước tiên.
 
-## 11 Cài đặt và thiết lập môi trường
+### Phương trình Bellman và planning
 
-### Yêu cầu hệ thống/runtime
+```text
+V^π(s) = Σ_a π(a|s) [ R(s,a) + γ Σ_s' P(s'|s,a) V^π(s') ]
+V*(s)  = max_a       [ R(s,a) + γ Σ_s' P(s'|s,a) V*(s') ]
+```
 
-- Khuyến nghị **Python ≥3.12** cho NumPy 2.5.5; bằng chứng notebook đã lưu là Python 3.14.8. Không suy diễn rằng giá trị Python 3.12.15 trong phần diễn giải thuộc cùng lần chạy đã lưu.
-- Cài đặt đúng các package từ [`requirements.txt`](./requirements.txt): `gymnasium==1.4.0`, `numpy==2.5.5`, `matplotlib==3.11.2`.
-- Cần cài đặt Jupyter và `ipykernel` để sử dụng giao diện notebook, nhưng phiên bản của chúng không được cố định trong requirements runtime của Lab.
-- Các lệnh bên dưới sử dụng cú pháp shell của macOS/Linux. Windows chưa được xác minh cho bài Lab này.
+Value Iteration lặp optimality backup. Policy Iteration luân phiên đánh giá policy cố định và cải thiện policy. Trong Lab 1, cả hai đều cần model; model được ước lượng từ samples sau bước discretization. Phần lý thuyết không đồng nghĩa Monte Carlo, Temporal Difference hoặc model-free learning đã được triển khai.
 
-### Tạo môi trường biệt lập (macOS/Linux)
+<a id="installation"></a>
+## 13 · 📦 Cài đặt
 
-Từ thư mục gốc của repository, trước tiên kiểm tra xem thư mục đích đã tồn tại hay chưa. Không tạo lại môi trường đè lên công việc hiện có; chọn tên thư mục mới khác nếu cần.
+Repository không có installer chung hoặc dependency file ở root. Các lệnh dưới đây chỉ chuẩn bị **Lab 1**, dùng [requirements đã pin](src/lab/lab_1/requirements.txt). Bug record lịch sử khuyến nghị Python 3.12 trở lên để tương thích pin NumPy 2.5.5; file requirements không pin Python. Kernel metadata và runtime output của notebook báo Python 3.14.8, trong khi phần diễn giải gần đó ghi khác.
 
-```sh
-python3.14 --version
-python3.14 -m venv .venv-lab1
-source .venv-lab1/bin/activate
-python --version
+Chạy từ repository root:
+
+```bash
+python3 --version
+python3 -m venv .venv
+```
+
+Kích hoạt môi trường theo shell đang dùng:
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+```
+
+Cài runtime dependencies của Lab 1:
+
+```bash
+python -m pip install --upgrade pip
 python -m pip install -r src/lab/lab_1/requirements.txt
 ```
 
-Nếu Python 3.14 không khả dụng, chọn một phiên bản Python ≥3.12 khác đã cài đặt và sử dụng nhất quán executable đó. Notebook đã lưu hướng dẫn thiết lập kernel bằng `ipykernel`, tách biệt với các phiên bản runtime được cố định:
+Jupyter và pytest không có trong requirements file đó. Nếu chưa có trong environment đã chọn, có thể cài riêng để dùng notebook/tests:
 
-```sh
-python -m pip install ipykernel
-python -m ipykernel install --user --name rl-lab1 --display-name "RL Lab 1"
+```bash
+python -m pip install jupyter ipykernel pytest
 ```
 
-Để xác minh phiên bản package mà không chạy thực nghiệm Lab:
+Lệnh tooling tùy chọn này là hướng dẫn sử dụng, không phải dependency set được repository pin. Không suy diễn rằng các Lab placeholder cần cùng dependencies.
 
-```sh
-python -m pip show gymnasium numpy matplotlib
+<a id="how-to-run"></a>
+## 14 · ▶️ Cách chạy
+
+### Chạy notebook Lab 1
+
+1. Mở checkout trong Jupyter và chọn interpreter đã cài dependencies của Lab 1.
+2. Đặt working directory tại repository root để các import thuộc `src.lab.lab_1` được phân giải.
+3. Mở [`lab1_reinforcement_learning_baseline.ipynb`](src/lab/lab_1/notebook/lab1_reinforcement_learning_baseline.ipynb), restart kernel rồi chạy cells theo thứ tự.
+4. Kiểm tra runtime report ở N01 trước khi tiếp tục. Đọc outputs kèm ghi chú provenance trong [hướng dẫn notebook](src/lab/lab_1/notebook/README.md).
+
+Chạy notebook sẽ tương tác với environment, lấy mẫu, planning và rollout policy. Đây là các thí nghiệm do người dùng chạy; chúng không được thực thi để chuẩn bị README này.
+
+### Dùng source modules
+
+Lab 1 có các Python API dùng lại được, mô tả trong [hướng dẫn source](src/lab/lab_1/src/README.md). Không tìm thấy CLI chung hoặc console entry point đã cài. Dùng notebook cho workflow end-to-end đã tài liệu hóa, hoặc import module Lab 1 từ Python session khởi chạy tại repository root.
+
+### Chạy tests của Lab 1
+
+Khi đã có pytest và runtime dependencies của Lab 1, chạy lệnh sau từ repository root:
+
+```bash
+python -m pytest src/lab/lab_1/__tests__/ -v
 ```
 
-Việc kiểm tra phiên bản package không xác minh output thực nghiệm; N01 còn báo cáo interpreter và so sánh các package đã cài đặt với phiên bản chính xác trong requirements.
+Test suite được mô tả trong [hướng dẫn tests Lab 1](src/lab/lab_1/__tests__/README.md). Đây chỉ là lệnh hướng dẫn; tests **KHÔNG ĐƯỢC CHẠY** trong nhiệm vụ tài liệu này.
 
-## 12 Cách chạy Lab
+<a id="configuration-management"></a>
+## 15 · ⚙️ Quản lý cấu hình
 
-1. Mở bản checkout của repository và kích hoạt môi trường tương thích.
-2. Cài đặt các dependency runtime từ `src/lab/lab_1/requirements.txt` và bảo đảm Jupyter kernel sử dụng interpreter đó.
-3. Khởi động Jupyter từ thư mục gốc repository; mở [`notebook/lab1_reinforcement_learning_baseline.ipynb`](./notebook/lab1_reinforcement_learning_baseline.ipynb).
-4. Nếu thư mục làm việc của kernel là thư mục notebook, chuyển về thư mục gốc repository (`%cd ../../../..` từ thư mục đó); nếu không, giữ nguyên tại thư mục gốc.
-5. Chọn kernel của Lab, khởi động lại, sau đó chọn **Run All** từ trên xuống dưới.
-6. Giải quyết mọi sai khác phiên bản tại N01 trước khi tiếp tục. Xem lại output N02–N13 và đối chiếu các cell với ghi chú bằng chứng trong [README Notebook](./notebook/README.md).
+Lab 1 dùng immutable configuration dataclass trong [`src/lab/lab_1/config/`](src/lab/lab_1/config/README.md) cho environment, baseline, discretization, Dynamic Programming và evaluation. Giá trị mặc định gồm CartPole-v1, MountainCar-v0, master seed 42, mười bins mỗi chiều CartPole, `γ=0.99`, sampling hard cap 200.000 transitions và 100 evaluation episodes mỗi policy.
 
-Nhiệm vụ này không chạy notebook, không chạy thực nghiệm và không gọi mã của notebook. Không có điểm truy cập CLI độc lập trong mã nguồn Lab. Lệnh khởi động Jupyter phụ thuộc vào cách cài đặt Jupyter do người dùng/workspace quản lý.
+Giá trị cấu hình ảnh hưởng fingerprints và khả năng so sánh bằng chứng. Đổi horizon/options làm đổi semantics environment; đổi bins làm mất tương thích state specification và model đã fit; đổi sampling seeds/budgets làm đổi empirical model; đổi solver settings làm đổi kết quả planning; đổi evaluation seeds/count làm đổi comparison protocol. Xem [hướng dẫn cấu hình](src/lab/lab_1/config/README.md) để biết field và invalidation cụ thể.
 
-## 13 Hướng dẫn cấu hình
+<a id="example-input-and-output"></a>
+## 16 · 🔄 Ví dụ đầu vào và đầu ra
 
-Không có trình phân tích file cấu hình riêng biệt; mã nguồn sử dụng các dataclass Python bất biến. Bảng đầy đủ các trường và cơ chế validation nằm trong [README cấu hình](./config/README.md).
-
-| Cấu hình | Các giá trị mặc định hiện tại cần biết | Thành phần sử dụng |
-|---|---|---|
-| `EnvironmentConfig` | ID CartPole-v1/MountainCar-v0; master seed 42; giới hạn 500/200; MountainCar `goal_velocity=0.0`; headless | factory, inspection, thực nghiệm |
-| `BaselineConfig` | 100 episode/môi trường; cửa sổ trượt 10; luồng `baseline`; Policy `random` | Random baseline |
-| `DiscretizationConfig` | bốn chiều × 10 bin; các phạm vi hữu hạn được chọn; C-order; clipping/báo cáo | CartPole discretizer |
-| `DPConfig` | γ=.99; tolerance và ngân sách VI/PI; giới hạn 200,000 mẫu; tên luồng sampling/validation riêng biệt | sampler, solver |
-| `EvaluationConfig` | CartPole; 100 episode/Policy; luồng reset chung; namespace action seed riêng theo Policy; fallback đồng đều | So sánh Policy |
-
-Thay đổi phạm vi bin/số lượng trạng thái/ngữ nghĩa chỉ số làm mất hiệu lực fingerprint của đặc tả và tất cả artifact mô hình/solver/Policy được suy ra. Thay đổi mẫu hoặc sampling seed làm thay đổi Empirical Model. Thay đổi `gamma`/tolerance của solver làm thay đổi output lập kế hoạch; thay đổi seed/số lượng đánh giá làm thay đổi quy trình so sánh. Giữ nguyên các giá trị mặc định để đối chiếu với output đã lưu.
-
-## 14 Hướng dẫn module và API công khai
-
-| API | Mục đích | Kết quả chính / ràng buộc |
-|---|---|---|
-| `make_environment(env_id, config)` | Xây dựng môi trường Gymnasium theo cấu hình | Từ chối ID chưa cấu hình, thiếu giới hạn bước và tùy chọn quản lý bị trùng |
-| `get_runtime_report()` | Đọc các phiên bản package cố định và phiên bản quan sát được | Trả về `RuntimeReport`; không thực thi thực nghiệm |
-| `inspect_environment(env_id, config)` / `collect_environment_infos(config)` | Đọc metadata môi trường | Hỗ trợ metadata cho CartPole-v1 và MountainCar-v0 |
-| `make_random_policy(action_count, policy_id="random")` | Policy chọn hành động đồng đều | Callable nhận observation và NumPy RNG tường minh |
-| `run_episode(env, policy, seeds, episode_index, transition_sink=None)` | Chạy một episode | Trả về `EpisodeResult`; kiểm tra action/reward và giữ cả hai cờ kết thúc |
-| `run_episodes(env_id, policy, environment_config, seeds, transition_sink=None)` | Chạy theo lịch seed | Trả về tuple các bản ghi episode; đóng môi trường |
-| `run_random_baseline(environment_config, config)` | Baseline trên các môi trường đã cấu hình | Trả về `BaselineResult` kèm metadata và thống kê tổng hợp |
-| `describe_cartpole_mdp(info, gamma)` | Mô tả CartPole MDP | Yêu cầu observation bốn chiều và `0≤gamma<1` |
-| `build_discretizer(config)`, `describe_discretization(discretizer)` | Xây dựng ánh xạ hữu hạn cho CartPole | 10,000 chỉ số thông thường + terminal sentinel với cấu hình mặc định |
-| `collect_transitions(environment_config, discretizer, config, env_id=None, episodes_per_environment=100)` | Lấy mẫu các bản ghi transition | Trả về `SamplingResult`; giới hạn mẫu và metadata seed được biểu diễn rõ ràng |
-| `estimate_empirical_mdp(samples, discretizer)`, `validate_empirical_mdp(model)`, `assess_model_predictions(model, heldout_samples)` | Xây dựng/kiểm tra MDP dạng thưa | Các hàng chưa biết vẫn không được hỗ trợ; chẩn đoán không chứng minh động lực học thực |
-| `action_value`, `optimality_backup`, `policy_backup`, `optimality_residual` | Tính toán Bellman dạng thưa | Yêu cầu ngữ nghĩa mô hình/giá trị/Policy phù hợp |
-| `value_iteration(model, config)`, `policy_iteration(model, config)` | Lập kế hoạch trong Empirical MDP | Trả về `DPResult`, được giới hạn bởi cấu hình solver |
-| `make_dp_policy(...)`, `compare_policies(...)` | Chuyển đổi và đánh giá Policy đã lập kế hoạch | So sánh hiện tại chỉ cho phép CartPole-v1; fallback ngẫu nhiên đồng đều |
-| `summarize_episodes`, `rolling_mean`, `compare_planning_results` | Thống kê tổng hợp/chỉ số so sánh | Độ lệch chuẩn mẫu sử dụng `ddof=1`; chỉ so sánh solver có fingerprint/gamma phù hợp |
-| `plot_random_baseline`, `plot_discretization`, `plot_planning_convergence`, `plot_policy_comparison` | Trả về biểu đồ Matplotlib tĩnh | Hàm vẽ sử dụng các đối tượng kết quả; không chạy thực nghiệm |
-
-Các import, tham số, exception và module sử dụng thực tế được mô tả chi tiết trong [README mã nguồn](./src/README.md). Các ví dụ bên dưới sử dụng đường dẫn import tồn tại trong notebook/mã nguồn.
-
-## 15 Ví dụ input và output
-
-Bảng sau phân biệt các kết quả đo lường đã lưu với hợp đồng kiểu dữ liệu/API.
-
-| Ví dụ | Phân loại | Giá trị |
-|---|---|---|
-| `CartPole-v1` observation shape `(4,)`, action space `Discrete(2)` | `NOTEBOOK_OUTPUT_INSPECTED` | Output N02 đã lưu |
-| `MountainCar-v0` observation shape `(2,)`, action space `Discrete(3)` | `NOTEBOOK_OUTPUT_INSPECTED` | Output N02 đã lưu |
-| 10,000 trạng thái thông thường; `(4,2,7,1) → 4271` | `NOTEBOOK_OUTPUT_INSPECTED` | Output N05 đã lưu |
-| `EpisodeResult(env_id, policy_id, episode_index, reset_seed, action_seed, episode_return, episode_length, terminated, truncated, fallback_steps)` | `DOCUMENTED_CONTRACT` | Danh sách trường từ `contracts.py`; không phải episode mới được đo |
-| Fixture unit test Bellman: một trạng thái, các action có reward 2→terminal và reward 1→self-loop, `gamma=.9`, giá trị tối ưu 10/action 1 | `TEST_FIXTURE_INSPECTED` | Fixture kiểm thử xác định, không phải thực nghiệm môi trường |
-| Q04E return trung bình Random 20.79, VI 210.57, PI 181.13 | `NOTEBOOK_OUTPUT_INSPECTED` | Output so sánh N11 đã lưu; chi tiết tại §17 |
-
-Ví dụ gọi hàm, phù hợp với API mã nguồn thực tế:
+Ví dụ dùng metadata inspection API thực tế của Lab 1, chạy từ repository root:
 
 ```python
 from src.lab.lab_1.config.environment_config import EnvironmentConfig
@@ -453,213 +380,282 @@ for info in infos:
     print(info.env_id, info.observation_shape, info.action_count)
 ```
 
-Đây là ví dụ sử dụng, không phải tuyên bố rằng lệnh đã được chạy trong quá trình xây dựng tài liệu. Không có bảng chuyển trạng thái bịa đặt hoặc reward thực nghiệm tổng hợp nào được trình bày như output quan sát được.
+Interface được mô tả trong source; nhiệm vụ README này không chạy đoạn ví dụ. Space trong notebook output đã lưu gồm CartPole observation `(4,)` với hai discrete actions và MountainCar observation `(2,)` với ba discrete actions.
 
-## 16 Phương pháp thực nghiệm
+| Ví dụ | Giá trị | Bằng chứng |
+|---|---|---|
+| Discretized tuple | `(4, 2, 7, 1) → 4271` | Saved N05 notebook output |
+| Ordinary state count | `10,000`; terminal sentinel `10,000` | Saved N05 notebook output |
+| Comparison means | Random `20.79`, VI `210.57`, PI `181.13` | Saved N11 notebook output; details and limits in §18 |
 
-1. **Thiết lập/khảo sát môi trường:** sử dụng các ID, giới hạn và tùy chọn đã cấu hình; N01 kiểm tra phiên bản package chính xác; khảo sát môi trường ở chế độ headless.
-2. **Random baseline:** 100 episode mỗi môi trường trong output N03 đã lưu, master seed 42, luồng seed `baseline` riêng theo môi trường, reset seed/action seed riêng biệt; cửa sổ trượt 10.
-3. **Biểu diễn CartPole hữu hạn:** bốn phạm vi đã cấu hình, 10 bin mỗi chiều, C-order, 10,000 trạng thái thông thường cộng terminal sentinel.
-4. **Lấy mẫu mô hình:** Random Policy đồng đều thu thập tối đa 200,000 transition CartPole; độ bao phủ được tổng hợp tại các mốc đã cấu hình. Termination và Truncation sử dụng ngữ nghĩa trạng thái kế tiếp khác nhau.
-5. **Ước lượng/chẩn đoán mô hình:** ước lượng xác suất chuyển trạng thái dạng thưa và reward trung bình; kiểm tra các bất biến về shape/chuẩn hóa/số đếm; thu thập transition validation bằng luồng seed `validation` riêng để chẩn đoán khả năng hỗ trợ dự đoán/reward.
-6. **Lập kế hoạch:** VI và PI dùng cùng fingerprint Empirical Model, hệ số chiết khấu `gamma=.99`, unknown-action mask và các giá trị biên terminal/trạng thái chưa biết. Thời gian được báo cáo riêng với sampling/xây dựng mô hình/đánh giá.
-7. **So sánh rollout:** Random, VI và PI được đánh giá qua 100 episode CartPole mỗi Policy với cùng thứ tự reset seed; action RNG seed khác nhau theo Policy. Mô hình/discretizer/Policy được giữ cố định trong quá trình đánh giá.
-8. **Chỉ số:** trung bình và độ lệch chuẩn mẫu, trung vị/phạm vi, độ dài trung bình, số lần Termination/Truncation, tần suất fallback; biểu đồ thể hiện phân phối/đường biểu diễn. Một lần chạy đánh giá đã lưu cho mỗi Policy không đủ để khẳng định ý nghĩa thống kê.
+<a id="scientific-experimentation"></a>
+## 17 · 🔬 Quy trình thực nghiệm khoa học
 
-Mã nguồn và output notebook xác lập quy trình này. Không có thực nghiệm mới nào được thực thi để xây dựng tài liệu.
+Workflow Lab 1 được ghi nhận như sau:
 
-## 17 Kết quả thực nghiệm
+1. Kiểm tra package versions đã pin và hai Gymnasium environments được cấu hình.
+2. Chạy Random policy baseline đồng đều trên CartPole và MountainCar.
+3. Đặc tả MDP CartPole và rời rạc hóa bốn chiều observation liên tục thành mười bins mỗi chiều.
+4. Lấy transition samples bằng Random policy, ước lượng empirical transition/reward model sparse, kiểm tra coverage và validation diagnostics.
+5. Planning trên cùng empirical model bằng Value Iteration và Policy Iteration.
+6. So sánh policy Random/VI/PI cố định qua CartPole rollouts với reset seeds chung theo thứ tự và action-randomness stream tách riêng.
+7. Tổng hợp returns, episode lengths, termination/truncation và model-fallback counts, sau đó diễn giải giới hạn.
 
-### 17.1 Khảo sát môi trường (N02)
+Seed streams được đặt tên riêng cho baseline, sampling, validation và evaluation. Reset seeds chung tạo điều kiện episode ghép cặp; chúng không biến một evaluation run thành nhiều lượt thí nghiệm độc lập. [Hướng dẫn notebook](src/lab/lab_1/notebook/README.md) ánh xạ các phần N00–N13 sang source APIs và outputs đã lưu.
 
-| Môi trường | Observation / loại | Action | Reward | Termination | Truncation |
-|---|---|---|---|---|---|
-| CartPole-v1 | 4 thành phần liên tục: vị trí, vận tốc, góc cột, vận tốc góc | 2 action rời rạc: đẩy trái/phải | +1 mỗi bước, kể cả bước terminal | `|cart position| > 2.4 m` hoặc `|pole angle| > 12°` | TimeLimit tại 500 bước |
-| MountainCar-v0 | 2 thành phần liên tục: vị trí và vận tốc xe | 3 action rời rạc: trái, không gia tốc, phải | −1 mỗi bước, kể cả bước terminal | vị trí ≥0.5 và vận tốc ≥0.0 | TimeLimit tại 200 bước |
+<a id="experimental-results"></a>
+## 18 · 📊 Kết quả thực nghiệm
 
-Đây là các output N02 đã lưu từ lần chạy Gymnasium với phiên bản cố định và metadata môi trường của phần triển khai.
+Đây là **notebook outputs lịch sử đã lưu**, không phải kết quả chạy mới cho README này. Các bảng đầy đủ và sai khác được ghi trong [báo cáo Lab 1](src/lab/lab_1/README.md#17-experimental-results).
 
-### 17.2 Random Agent baseline (N03)
+| Thí nghiệm/output | Một số số đo đã lưu | Giới hạn diễn giải |
+|---|---|---|
+| Baseline Random, N03 | 100 episode mỗi environment. CartPole: return trung bình `21.2`, SD mẫu `9.3041`, median `19`, khoảng `8–70`. MountainCar: trung bình `−200`, SD `0`, cả 100 episode dài `200` bước. | Một output baseline đã lưu; policy Random không học qua các episode. |
+| Mô hình thực nghiệm, N06–N07 | 200.000 transition; quan sát 648 state thường; 1.103 cặp state-action được hỗ trợ; 4.214 cạnh successor; 93,52% state thường không có hàng action được quan sát. | Xấp xỉ sparse từ mẫu hữu hạn, không khôi phục đầy đủ luật transition của simulator. |
+| Value Iteration, N08 | Hội tụ sau 1.376 sweep; residual `9.8634e-7`; thời gian đã lưu `0.3253 s`. | Hội tụ chỉ áp dụng cho backup trên mô hình thực nghiệm đã cấu hình. |
+| Policy Iteration, N09 | Hội tụ sau 8 vòng ngoài / 14.672 sweep trong; residual `9.8843e-9`; thời gian đã lưu `1.5595 s`. | Không thể so trực tiếp số vòng ngoài với số sweep của VI. |
+| So sánh rollout, N11 | 100 episode mỗi policy; return trung bình Random `20.79`, VI `210.57`, PI `181.13`; SD mẫu tương ứng `9.3887`, `72.4412`, `67.6337`. | Một lượt đánh giá; không có kiểm định ý nghĩa thống kê hay kết luận ổn định đa seed. |
 
-| Môi trường | Episode | Return trung bình | Độ lệch chuẩn mẫu | Trung vị | Min–max | Độ dài episode trung bình | Kết thúc quan sát được trong diễn giải đã lưu |
-|---|---:|---:|---:|---:|---:|---:|---|
-| CartPole-v1 | 100 | 21.20 | 9.3041 | 19 | 8–70 | 21.20 | Diễn giải ghi nhận cả 100 episode đều terminated |
-| MountainCar-v0 | 100 | −200.00 | 0.0000 | −200 | −200–−200 | 200.00 | Diễn giải ghi nhận cả 100 episode đều truncated |
+### Sai khác bằng chứng và cách diễn giải
 
-Đối tượng thống kê tổng hợp được lưu trong output N03. Số lượng theo từng loại kết thúc xuất hiện trong phần diễn giải Markdown N03 thay vì `EpisodeSummary` được hiển thị, vì vậy bảng ghi rõ nguồn gốc của chúng. Policy không phụ thuộc trạng thái; return MountainCar không đổi ở −200 có nghĩa là các episode đạt giới hạn bước trong lần chạy đã lưu đó, không phải Policy đã học.
+- **Runtime:** notebook metadata và N01/N03 metadata đã lưu báo Python 3.14.8; phần văn bản gần đó ghi Python 3.12/3.12.15. Requirements của Lab không pin Python. Provenance giữa các ghi nhận chưa được giải quyết nên không gộp chúng thành cùng một lần chạy.
+- **Solver timings:** code output N08/N09 đã lưu báo `0.3253 s` và `1.5595 s`; phần diễn giải Q04D gần đó ghi `0.357 s` và `1.668 s`. README dùng cặp code output đã lưu và giữ nguyên sai khác trong báo cáo Lab.
+- **VI/PI agreement:** output N10 đã lưu báo maximum value difference `9.7646e-5`, 15 policy differences và `agreed_within_tolerance=False` tại `1e-6`. Notebook có nhắc một lượt chạy tolerance chặt hơn nhưng không có code output tương ứng; nhận định đó vẫn chưa xác minh.
+- **Evaluation:** sample standard deviations mô tả biến thiên giữa các episode trong một lượt chạy; chúng không ước lượng biến thiên giữa các lượt độc lập. Không suy ra thuật toán nào luôn vượt trội.
 
-### 17.3 State Discretization (N05)
+<a id="testing-and-quality-assurance"></a>
+## 19 · 🧩 Kiểm thử và đảm bảo chất lượng
 
-Các bin mặc định là `(10,10,10,10)`, tạo ra `N=10,000` trạng thái thông thường và terminal sentinel `10,000`. Notebook xác minh ví dụ flatten/unflatten `4271 ↔ (4,2,7,1)`. Số lượng trạng thái được trình bày là 625 (`5⁴`), 10,000 (`10⁴`) và 160,000 (`20⁴`). Tại thời điểm đọc độ bao phủ với 200,000 mẫu, số lần clipping theo từng chiều là `(0,6,0,0)`; đây là chẩn đoán sampling, không phải giới hạn áp dụng cho mọi observation có thể xảy ra.
+Test source duy nhất tìm thấy là hai module tập trung của Lab 1: ba test cho discretization/config/plot và năm test cho Dynamic Programming/model. Các thư mục test lồng trong config/source ở nơi khác chỉ là placeholder. Hướng dẫn test ghi rõ sampling/model test tương tác với CartPole và predictive assessment dùng chính sample set đã fit model; output N07 của notebook dùng validation seed stream riêng.
 
-### 17.4 Kết quả Empirical MDP (N06–N07)
+Không tìm thấy test suite chung toàn repository, CI test result hay coverage report. Lệnh chạy test được ghi ở §14. Tests **KHÔNG ĐƯỢC CHẠY** trong nhiệm vụ tài liệu này; README không tuyên bố “all tests passed”.
 
-| Chỉ số | Giá trị đã lưu |
-|---|---:|
-| Transition đã thu thập | 200,000 (đạt giới hạn mẫu) |
-| Trạng thái thông thường duy nhất | 648 / 10,000 |
-| Cặp state-action đã biết / cạnh tới trạng thái kế tiếp | 1,103 / 4,214 |
-| Trạng thái thông thường không được hỗ trợ | 93.52% |
-| Số lượt ghé thăm mỗi cặp đã biết, trung vị / lớn nhất | 5 / 4,697 |
-| Natural Termination / Truncation | 8,973 / 0 |
-| Kiểm định cấu trúc mô hình | `is_valid=True`; 1,103 hàng đã biết, 18,897 hàng chưa biết |
-| Sai số tổng xác suất hàng transition lớn nhất | `2.220446049250313e-16`; sai số bảo toàn số đếm 0 |
-| Transition validation / cặp được bao phủ | 200,000 / 199,734 (tỷ lệ 0.99867) |
-| Số lần successor nằm trong tập hỗ trợ / tỷ lệ | 198,879 / 0.995719 |
-| Xác suất được gán trung bình / sai số tuyệt đối reward | 0.359025 / 0.0 |
+<a id="documentation-system"></a>
+## 20 · 📚 Hệ thống tài liệu
 
-Quá trình thu thập mẫu dự đoán sử dụng luồng seed `validation` khác trong mã N07 đã lưu. Các chỉ số này là chẩn đoán trên mẫu hữu hạn theo phân phối đó; chúng không chứng minh động lực học chuyển trạng thái chính xác hoặc độ bao phủ rộng của lưới 10,000 trạng thái.
+### D05 · Sơ đồ tài liệu
 
-### 17.5 Value Iteration (N08/N10)
-
-Output đã lưu: `converged=True`, lý do dừng `TOLERANCE_REACHED`, 1,376 sweep, final optimality residual `9.8634256e-7`, thời gian lập kế hoạch thực tế `0.3253 s`. Các bộ đếm so sánh ghi nhận 1,517,728 phép tính backup và 5,798,464 lượt đánh giá cạnh tới trạng thái kế tiếp.
-
-### 17.6 Policy Iteration (N09/N10)
-
-Output đã lưu: `converged=True`, lý do dừng `POLICY_STABLE`, 8 vòng lặp ngoài, tổng cộng 14,672 sweep đánh giá bên trong, final residual `9.8843316e-9`, thời gian lập kế hoạch thực tế `1.5595 s`. Các bộ đếm so sánh ghi nhận 9,507,456 phép tính backup và 61,827,808 lượt đánh giá cạnh tới trạng thái kế tiếp.
-
-### 17.7 So sánh Policy cuối cùng (N11)
-
-Tất cả Policy đều có 100 episode; Random được chạy lại trên các seed đánh giá cuối cùng thay vì tái sử dụng mẫu baseline Q03.
-
-| Chỉ số | Random Agent | Value Iteration | Policy Iteration |
-|---|---:|---:|---:|
-| Return trung bình | 20.79 | **210.57** | 181.13 |
-| Độ lệch chuẩn mẫu (`ddof=1`) | 9.3887 | 72.4412 | 67.6337 |
-| Return trung vị | 20 | 200 | 163 |
-| Return nhỏ nhất / lớn nhất | 8 / 52 | 101 / 500 | 101 / 500 |
-| Độ dài episode trung bình | 20.79 | 210.57 | 181.13 |
-| Số lần Termination | 100 | 98 | 98 |
-| Số lần Truncation | 0 | 2 | 2 |
-| Tần suất fallback | N/A | 0.0000 | 0.0000 |
-| Thời gian lập kế hoạch | N/A | 0.3253 s | 1.5595 s |
-| Hội tụ lập kế hoạch | N/A | True | True |
-
-Output N10 đã lưu cũng ghi nhận chênh lệch giá trị lớn nhất `9.7645822e-5`, 15 khác biệt action và `agreed_within_tolerance=False` tại tolerance `1e-6`. Không mô tả VI và PI là đồng nhất trong tolerance đó. Cả hai cờ `converged` của solver sử dụng điều kiện dừng/residual riêng của chúng.
-
-### 17.8 Diễn giải khoa học và giới hạn nguồn gốc bằng chứng
-
-Trong một lần so sánh đã lưu này, cả hai DP Policy phụ thuộc trạng thái đều có return trung bình cao hơn Random. VI vượt PI 29.44 về return trung bình; chênh lệch này mang tính mô tả, không phải kết quả kiểm định ý nghĩa thống kê. Độ phân tán return của DP lớn hơn và cả hai Policy đều chạm giới hạn Truncation 500 bước hai lần. Random có độ phân tán thấp hơn nhưng return thấp hơn nhiều. Mô hình được hỗ trợ bao phủ 648 trong 10,000 trạng thái thông thường, tuy nhiên không có fallback nào xảy ra trong các rollout đánh giá DP cụ thể này.
-
-Cần thận trọng với thời gian lập kế hoạch: output mã N08/N09 đã lưu và bảng so sánh do N10 tạo ra ghi nhận **0.3253 s / 1.5595 s**, trong khi phần diễn giải Markdown Q04D sau đó ghi **0.357 s / 1.668 s**. README sử dụng cặp giá trị output mã đã lưu và ghi nhận các giá trị diễn giải mâu thuẫn tại đây; notebook không được chạy lại. Phần diễn giải Q04D cũng tuyên bố rằng một lần chạy lại VI với tolerance chặt hơn tạo ra chênh lệch giá trị nhỏ hơn, nhưng không có output mã đã lưu tương ứng, vì vậy tuyên bố đó vẫn là **UNVERIFIED** trong báo cáo này.
-
-Các biểu đồ đã lưu bao gồm đường biểu diễn baseline, trực quan hóa rời rạc hóa, chẩn đoán solver và trung bình/phân phối/đường biểu diễn return của Policy được nhúng trong output notebook. Chúng không được trích xuất thành các asset bổ sung; xem [notebook chính thức](./notebook/lab1_reinforcement_learning_baseline.ipynb).
-
-## 18 Các câu hỏi và câu trả lời học thuật
-
-- **Q03a–d:** Return trung bình của baseline đã lưu là 21.2 đối với CartPole và −200 đối với MountainCar. Random Policy có xác suất hành động cố định; xu hướng của trung bình mẫu không phải sự hội tụ của quá trình học. Policy có xét trạng thái có thể đưa ra quyết định dựa trên observation, nhưng lợi ích của chúng phải được kiểm tra trong các rollout có điều kiện tương ứng.
-- **Q04A-a/b:** Bốn biến observation của CartPole là liên tục, vì vậy Tabular DP không thể trực tiếp liệt kê không gian trạng thái ban đầu. Lab này tạo ra mô hình xấp xỉ hữu hạn và Empirical Model để thực hiện backup kỳ vọng.
-- **Q04B-a/b:** Nhiều bin hơn làm số lượng trạng thái tăng theo tích (`k⁴`); biểu diễn mịn hơn có thể giảm sai số do gộp trạng thái nhưng làm tăng nhu cầu tính toán/dữ liệu và nguy cơ độ bao phủ thưa.
-- **Q04C-a/b:** Không có số lượng mẫu chung cho mọi bài toán. Ở đây, 200,000 transition chỉ hỗ trợ 648 trạng thái thông thường và 1,103 cặp state-action. Tính hợp lệ về cấu trúc và tỷ lệ hỗ trợ validation cao không chứng minh động lực học chính xác hoặc độ bao phủ trạng thái hoàn chỉnh.
-- **Q04D-a/b:** Theo output mã đã lưu, VI nhanh hơn về thời gian thực thi và sử dụng ít backup/lượt đánh giá cạnh được ghi nhận hơn PI trong lần chạy này. Một sweep VI và một vòng lặp ngoài PI là hai đơn vị khác nhau. PI đạt final residual nhỏ hơn; hai kết quả không đáp ứng tolerance đồng nhất giá trị đã chỉ định trong phép so sánh đã lưu.
-- **Q04E-a/b/c:** Cả hai DP Policy vượt Random về return trung bình trong lần so sánh duy nhất này. Random biến động ít nhất nhưng hiệu suất thấp nhất; PI có độ lệch chuẩn mẫu thấp hơn VI một chút. Hội tụ lập kế hoạch khác với hiệu suất rollout của Policy cố định. Không có bằng chứng hỗ trợ tuyên bố về ý nghĩa thống kê hoặc độ ổn định qua nhiều lần chạy.
-- **Q05-a:** Các backup kỳ vọng VI/PI này cần mô hình môi trường hoặc cơ chế tính kỳ vọng tương đương; Lab này sử dụng `EmpiricalMDP`.
-- **Q05-b:** Simulator không cung cấp bảng chuyển trạng thái hữu hạn cho cách rời rạc hóa được chọn, vì vậy Lab ước lượng `P_hat`/`R_hat` từ các transition. Nếu đã biết một mô hình chính xác phù hợp, việc ước lượng từ mẫu sẽ không cần thiết.
-- **Q05-c:** 100,000 trạng thái không phải hoàn toàn bất khả thi. Một probability tensor dense float64 với 2 action cần `N×A×N×8 = 160,000,000,000` byte (160 GB, khoảng 149 GiB), chưa tính overhead; tính khả thi của biểu diễn thưa phụ thuộc vào số cạnh, độ bao phủ action, số sweep và phần cứng. Đây là ước lượng lý thuyết, không phải bộ nhớ đã đo.
-- **Q05-d:** Các phương pháp dạng bảng cần trạng thái và hàng mô hình có thể liệt kê; một không gian liên tục không thể được biểu diễn trực tiếp bằng bảng hữu hạn. State Discretization là phép xấp xỉ và chịu ảnh hưởng của việc gộp trạng thái và sự tăng số chiều.
-- **Q05-e:** Model-based DP hỗ trợ lập kế hoạch có hệ thống và có thể tái sử dụng mà không cần tương tác môi trường mới tại mỗi Bellman backup. Chất lượng Policy phụ thuộc vào độ bao phủ/độ chính xác của mô hình và biểu diễn trạng thái; hội tụ trên mô hình xấp xỉ không chứng minh tính tối ưu trên CartPole liên tục.
-
-## 19 Kiểm thử và đảm bảo chất lượng
-
-Lab có hai module kiểm thử hiện tại dưới [`__tests__/`](./__tests__/README.md): `test_discretization.py` (3 hàm) và `test_dynamic_programming.py` (5 hàm). Chúng kiểm tra validation/fingerprint cấu hình, metadata MDP, rời rạc hóa/indexing/clipping, phép tính trên fixture Bellman, kết quả fixture VI/PI, so sánh/biểu đồ lập kế hoạch và các bất biến của Empirical Model được lấy mẫu. [`config/__tests__/`](./config/__tests__/README.md) và [`src/__tests__/`](./src/__tests__/README.md) chỉ chứa placeholder.
-
-Để chạy bộ kiểm thử hiện tại từ thư mục gốc repository trong môi trường đã cài pytest:
-
-```sh
-python -m pytest src/lab/lab_1/__tests__/ -v
+```mermaid
+flowchart TB
+  ROOT["Root README · repository entry point"] --> LAB["Lab catalog"]
+  LAB --> L1["Lab 1 report"]
+  L1 --> SRC["Source guide"]
+  L1 --> CFG["Configuration guide"]
+  L1 --> NB["Notebook guide and saved outputs"]
+  L1 --> TEST["Test inventory and commands"]
+  DOCS["docs/"] --> PLAN["Plans and approvals"]
+  DOCS --> BUG["Bug records"]
+  GOV["Governance rules"] --> PLAN
+  GOV --> ROOT
 ```
 
-Phiên bản `pytest` không được cố định trong requirements runtime của Lab. Nhiệm vụ xây dựng tài liệu này không thực thi kiểm thử: **`NOT_RUN_IN_CURRENT_TASK`**. Không tuyên bố kết quả pass/fail hoặc tỷ lệ coverage.
+Sơ đồ phân cấp mang tính mô tả, không khẳng định mọi thư mục đều có nội dung. Tài liệu Lab 1 chi tiết được liên kết tại [điều hướng tài liệu](#documentation-navigation). README placeholder rỗng của Lab/Practice không được xem như hướng dẫn có nội dung. Tài liệu kiến trúc hiện tại mô tả chính repository RL này.
 
-## 20 Khả năng tái lập
+### Vòng đời tài liệu
 
-- Sử dụng các phiên bản package cố định chính xác và phiên bản Python tương thích với NumPy 2.5.5; output runtime đã lưu là Python 3.14.8.
-- Giữ thư mục làm việc tại thư mục gốc repository và chọn interpreter Jupyter tương ứng.
-- Giữ nguyên master seed 42 và các luồng được đặt tên riêng cho `baseline`, `sampling`, `validation` và `evaluation`.
-- Khởi động lại kernel và chạy các cell tuần tự; kiểm tra N01 trước các cell môi trường hoặc thực nghiệm.
-- Giữ nguyên các giá trị mặc định của môi trường, rời rạc hóa, solver và đánh giá khi so sánh với output đã lưu.
-- Diễn giải fingerprint cấu hình/mô hình như các phép kiểm tra định danh. `source_revision` là `None` trong metadata đã lưu và các bản ghi này không bảo đảm kết quả giống nhau từng bit trên mọi nền tảng.
+[Rule Code](docs/rule_for_human%26AI/rule_code/rule_code.md) yêu cầu pre-process plan và owner approval riêng cho các phần implementation thuộc phạm vi. Rule 011 trỏ tới `COURSE_WORK/docs/plan-doc/plan_before_process/`, đường dẫn không có trong checkout này. Riêng nhiệm vụ root README, owner đã duyệt dùng vị trí hiện hữu [`docs/plan/plan_before_process/`](docs/plan/plan_before_process/); xử lý riêng này không sửa governance rule và không tự động áp dụng cho nhiệm vụ khác.
 
-## 21 Xử lý sự cố
+<a id="development-workflow"></a>
+## 21 · 🔁 Quy trình phát triển
 
-| Vấn đề | Triệu chứng quan sát được | Nguyên nhân có thể | Cách xử lý | Trạng thái bằng chứng |
-|---|---|---|---|---|
-| Python 3.10 với NumPy 2.5.5 | pip không tìm thấy bản phân phối NumPy tương thích | Interpreter thấp hơn yêu cầu tương thích của package | Sử dụng Python ≥3.12; xem [bản ghi lỗi](../../../docs/bugs/lab/lab1/bug_lab1_001_python_310_numpy_incompatibility.md) | Sự cố trong quá khứ được ghi nhận RESOLVED |
-| Lệnh/đường dẫn kích hoạt sai | Interpreter khác với venv dự kiến | Cú pháp kích hoạt không phù hợp shell/nền tảng | Kích hoạt script dành riêng cho nền tảng của môi trường và xác nhận `python --version` | Hướng dẫn xử lý sự cố có thể xảy ra |
-| Import notebook thất bại | `ModuleNotFoundError: src...` | cwd của kernel không phải thư mục gốc repository | Chuyển cwd về thư mục gốc checkout, khởi động lại và chạy tất cả | Hướng dẫn thiết lập notebook |
-| N01 báo sai khác | Output package “Thiếu”/“Lệch” hoặc phát sinh `RuntimeError` | Sai kernel hoặc các phiên bản cố định chưa được cài trong interpreter đã chọn | Chọn đúng kernel/cài đúng phiên bản cố định, chạy lại N01 | Hành vi từ mã nguồn/notebook |
-| N01 chứa tên repo cũ | Đường dẫn fallback ghi tên `TOTAL_LAB-PRACTICE_REINFORCEMENT_LEARNING` | Đường dẫn Markdown notebook không khớp định danh repo thực tế | Sử dụng thư mục gốc checkout thực tế; bản thân notebook được bảo vệ | Đã quan sát sai khác mã nguồn |
-| Thời gian solver trong diễn giải và output khác nhau | Văn bản Q04D và số liệu N08–N10 mâu thuẫn | Nội dung notebook dường như chứa các kết quả đo khác nhau | Sử dụng output đã lưu theo từng cell và giữ nguyên sai khác; không chạy lại để xây dựng tài liệu | Đã quan sát sai khác |
+### D06 · Vòng đời phê duyệt và bàn giao
 
-## 22 Hạn chế
+```mermaid
+flowchart LR
+  REQ["Requirement"] --> AUDIT["Context and evidence audit"]
+  AUDIT --> PLAN["Pre-process plan"]
+  PLAN --> REVIEW["Owner review and approval"]
+  REVIEW -->|"approved scope only"| EXEC["Sequential implementation"]
+  EXEC --> VERIFY["Static / authorized verification"]
+  VERIFY --> HANDOFF["Evidence-based handoff"]
+  REVIEW -->|"changes requested"| PLAN
+```
 
-- **Lấy mẫu hữu hạn:** 93.52% lưới trạng thái thông thường đã cấu hình không có hàng action được hỗ trợ trong mô hình đã lưu.
-- **Xấp xỉ mô hình:** các ước lượng chuyển trạng thái/reward phụ thuộc vào mẫu Random Agent hữu hạn và phân phối validation.
-- **Gộp trạng thái/clipping:** observation liên tục được gộp thành các bin; các phạm vi vận tốc đã cấu hình là hữu hạn mặc dù giới hạn observation của Gymnasium không bị chặn đối với các thành phần vận tốc.
-- **Giá trị biên trạng thái chưa biết:** giá trị lập kế hoạch bằng 0 cho các trạng thái không được hỗ trợ là một giản lược tường minh.
-- **Khác biệt mục tiêu lập kế hoạch/đánh giá:** solver tối ưu return có chiết khấu trên mô hình xấp xỉ; rollout báo cáo return môi trường không chiết khấu.
-- **Một lần chạy so sánh:** không có khoảng tin cậy, kiểm định ý nghĩa thống kê theo cặp hoặc lần chạy đánh giá độc lập lặp lại nào được báo cáo.
-- **So sánh solver:** kết quả đã lưu có 15 khác biệt Policy và chênh lệch giá trị vượt `1e-6`; phần diễn giải mô tả một lần chạy bổ sung với tolerance chặt hơn mà không có bằng chứng output mã đã lưu.
-- **Nguồn gốc runtime:** metadata kernel/N01 hiển thị Python 3.14.8 trong khi diễn giải Q03 gần đó ghi Python 3.12.15; các chỉ số môi trường và solver đã lưu không được âm thầm gộp giữa các lần chạy.
-- **Nền tảng/phiên bản mã nguồn:** metadata đã lưu không ghi `source_revision`; khả năng tái lập giống nhau từng bit trên nhiều nền tảng chưa được xác lập.
+Quy trình này phản ánh approval gate của repository và plan được owner duyệt cho README này. Nó không có nghĩa mọi nhiệm vụ đều được tự động phép chạy tests, experiments, commit hoặc merge.
 
-Đây là các giới hạn về xấp xỉ/bằng chứng, không phải khẳng định rằng phần triển khai có lỗi.
+<a id="coding-standards-and-architecture-governance"></a>
+## 22 · 🛡️ Tiêu chuẩn mã nguồn và quản trị kiến trúc
 
-## 23 Hướng cải tiến trong tương lai (chỉ đề xuất)
+- Tuân thủ [Rule Code](docs/rule_for_human%26AI/rule_code/rule_code.md) áp dụng cho phạm vi, plan, approval và verification gate.
+- [Working Rule](docs/rule_for_human%26AI/working_rule_between_human%26Agent/working_rule.md) cung cấp hướng dẫn cộng tác và kiểm soát thay đổi.
+- [Markdown Convention](.agents/rules/MD_CONVENTION.md) quy định metadata, timestamp và cross-reference link cho Markdown.
+- Tài liệu kiến trúc đặc thù RL nằm trong `docs/architecture/` và `docs/rule_for_human&AI/architecture_rule/`, được dùng làm quy tắc kiến trúc RL.
+- README chỉ ghi nhận ranh giới module quan sát được ở Lab 1. Nó không tuyên bố repository có Clean Architecture, dependency-injection system hoặc framework dùng chung.
 
-Những hướng nghiên cứu tiếp theo có thể thực hiện—**chưa được triển khai trong Lab 1**—bao gồm đánh giá với nhiều seed kèm khoảng bất định, các chiến lược mở rộng/thích ứng độ bao phủ, hiệu chuẩn mô hình và phân tích bất định, so sánh độ nhạy đối với tolerance một cách có hệ thống, tối ưu hóa lập kế hoạch dạng thưa, rời rạc hóa thích ứng hoặc Value Function Approximation và một phép so sánh có phạm vi riêng với các phương pháp Model-free như Q-Learning/SARSA hoặc Deep RL. Công việc tương lai cần xác định quy trình đánh giá và phạm vi phê duyệt trước khi thay đổi phần triển khai.
+<a id="human-and-ai-collaboration"></a>
+## 23 · 🤝 Cộng tác giữa con người và AI
 
-## 24 Hướng dẫn mở rộng dự án
+Với công việc chịu governance, trước tiên khôi phục trạng thái repository và bằng chứng; xác định write-set chính xác trong plan; chờ owner approval khi được yêu cầu; thực hiện tuần tự; giữ nguyên thay đổi không liên quan và báo cáo đúng phần đã kiểm tra. Approval chỉ áp dụng cho task và file được nêu. Không xem approval của một Lab trước đó hay yêu cầu dự án rộng là quyền sửa source, notebook, dependencies hoặc tests đang được bảo vệ.
 
-- Đặt các thiết lập môi trường/baseline/rời rạc hóa/DP/đánh giá vào các dataclass tương ứng dưới [`config/`](./config/README.md).
-- Đặt các hợp đồng dữ liệu/kết quả có thể tái sử dụng vào [`src/contracts.py`](./src/contracts.py), để các thành phần sử dụng import kiểu dữ liệu dùng chung thay vì tự tạo schema cục bộ trong notebook.
-- Bổ sung phần triển khai thuật toán vào package phù hợp dưới [`src/`](./src/README.md); bảo toàn ranh giới trách nhiệm môi trường/thực nghiệm/MDP/đánh giá.
-- Bổ sung chỉ số vào [`src/evaluation/`](./src/evaluation/) và biểu đồ vào [`src/visualization/`](./src/visualization/).
-- Chỉ đặt các bài kiểm thử tương lai tại vị trí được quy tắc quản lý kiểm thử repository và kế hoạch đã phê duyệt cho phép.
-- Sử dụng cell notebook để điều phối, giải thích, vẽ biểu đồ và diễn giải; không đặt các vòng lặp thuật toán chính thức trong mã notebook.
-- Cập nhật README chuyên biệt cho trách nhiệm được thay đổi, sau đó cập nhật báo cáo này khi hành vi liên quan nhiều thành phần hoặc bằng chứng thay đổi.
+Nhiệm vụ root README này đã theo quy trình trên: plan được tạo dưới thư mục plan hiện hữu cấp repository; owner duyệt nội dung cùng một SVG ở root; phần triển khai giữ trong write-set đã duyệt.
 
-## 25 Bản đồ tài liệu
+<a id="reproducibility"></a>
+## 24 · 🔬 Tái lập kết quả
 
-| Tài liệu | Mục đích | Đối tượng đọc | Liên kết |
+- Dùng đúng các pin trong [requirements của Lab 1](src/lab/lab_1/requirements.txt) và Python tương thích; repository không pin phiên bản Python.
+- Chạy notebook từ repository root bằng kernel dự kiến và thực thi cells theo thứ tự. Hướng dẫn notebook ghi lại kernel metadata và phần runtime prose đang mâu thuẫn.
+- Giữ master seed 42 và các seed stream riêng cho baseline/sampling/validation/evaluation khi tái lập protocol đã mô tả.
+- Giữ nguyên environment settings, discretization, solver tolerances và evaluation seeds/count khi đối chiếu với output đã lưu.
+- Xem fingerprints là kiểm tra identity cấu hình/model. Run metadata đã lưu không ghi source revision; một lần chạy không chứng minh bitwise reproducibility giữa các nền tảng.
+- Kết quả ở §18 là output lịch sử; nhiệm vụ README này không chạy notebook hay experiment.
+
+<a id="troubleshooting"></a>
+## 25 · 🧰 Xử lý sự cố
+
+| Hiện tượng | Nguyên nhân có thể | Cách xử lý |
+|---|---|---|
+| Không cài được pin NumPy | Python quá cũ với distribution NumPy 2.5.5 của Lab 1 | Dùng Python 3.12+ tương thích; xem [bug record Python/NumPy](docs/bugs/lab/lab1/bug_lab1_001_python_310_numpy_incompatibility.md). |
+| `ModuleNotFoundError: src...` | Working directory của notebook kernel không phải repository root | Đổi working directory về root checkout, restart kernel và chạy toàn bộ cells. |
+| N01 báo thiếu/sai package | Jupyter chọn interpreter khác với môi trường đã cài dependencies Lab | Chọn kernel tương ứng và kiểm tra N01 trước khi chạy tiếp. |
+| Notebook output không nhất quán | Cells chạy sai thứ tự hoặc còn output cũ | Restart kernel rồi chạy tuần tự; phân biệt evidence đã lưu với provenance của lần chạy mới. |
+| Không thấy code Lab 2–4 hoặc root CLI | Các khu vực đó là placeholder trong checkout đã kiểm tra | Không tìm thấy implementation hay CLI chung; không suy diễn từ tên thư mục. |
+
+<a id="implementation-progress"></a>
+## 26 · 🧭 Tiến độ triển khai
+
+| Khu vực | Trạng thái quan sát được | Giới hạn bằng chứng |
+|---|---|---|
+| Lab 1 | Có source/config/tests; một notebook với outputs đã lưu | Đã xem source; có output notebook lịch sử; nhiệm vụ này không chạy tests |
+| Labs 2–4 | Thư mục scaffold và README placeholder rỗng | Không tìm thấy implementation trong checkout hiện tại |
+| Practices | Không tìm thấy Practice implementation | Không tạo mục danh mục giả |
+| Shared libraries / coursework / presentation | Chỉ có tài liệu placeholder và markers | Không tìm thấy implementation |
+| Setup, CLI, license toàn repository | Không tìm thấy manifest chung, CLI hay license | Không tuyên bố có thể cài toàn repo, command interface hoặc license |
+
+Không báo phần trăm hoàn thành tổng thể: chưa có căn cứ cho thấy yêu cầu và khối lượng của từng Lab là các đơn vị có thể so sánh.
+
+<a id="limitations"></a>
+## 27 · ⚠️ Giới hạn
+
+- Phạm vi implementation hiện tập trung tại Lab 1; các Lab còn lại là placeholder trong cây thư mục đã kiểm tra.
+- Empirical model dựa trên số lượng hữu hạn Random-agent samples. Trong lượt chạy đã lưu, phần lớn ordinary discretized states không có action row được hỗ trợ.
+- Discretization và clipping xấp xỉ observation space liên tục; planning cho state không được hỗ trợ dùng zero boundary cố định.
+- Planning tối ưu discounted return trên model xấp xỉ; rollout evaluation báo undiscounted environment return.
+- VI/PI comparison đã lưu không đạt value-agreement tolerance cấu hình; phần diễn giải có sai khác runtime/timing chưa giải quyết.
+- Policy evaluation có một lượt comparison được ghi nhận, không có significance test hay ước lượng bất định giữa các lượt chạy độc lập.
+- Không tìm thấy dependency strategy chung, installation entry point, CLI, license, Practice implementation hay quy tắc kiến trúc RL cho toàn repository.
+- Kiểm tra tài liệu tĩnh không chứng minh các lần chạy tương lai đúng, hiển thị giống nhau trên mọi nền tảng hay được GitHub render thực tế.
+
+Các ranh giới này mô tả phạm vi bằng chứng; không có nghĩa source đã được xác minh lại bằng cách chạy trong nhiệm vụ này.
+
+<a id="future-improvements"></a>
+## 28 · 🚀 Cải tiến và định hướng nghiên cứu
+
+Các hướng có thể xem xét, tùy yêu cầu môn học và approval riêng:
+
+- Xác định mục tiêu dự kiến và bằng chứng nghiệm thu cho Lab 2–4 trước khi triển khai.
+- Bổ sung policy evaluation nhiều seed, uncertainty interval và paired analysis để củng cố kết luận thực nghiệm.
+- Nghiên cứu coverage, model calibration và uncertainty ở các vùng state-action ít mẫu.
+- So sánh discretization và solver tolerances theo protocol xác định trước.
+- Chỉ xem Q-Learning hoặc SARSA như implementation tương lai; hiện chưa có các phương pháp này.
+- Thông qua governance có owner duyệt để quyết định repository có cần dependency manifest, package entry point hoặc license ở root không.
+
+<a id="research-roadmap"></a>
+### Hướng nghiên cứu đề xuất
+
+### D07 · Trạng thái theo bằng chứng và hướng khả thi
+
+```mermaid
+flowchart LR
+  L1["Current: Lab 1 source and saved evidence"] --> NEXT["Possible: define Lab 2–4 objectives"]
+  NEXT -. "proposed, not scheduled" .-> RESEARCH["Multi-seed and uncertainty analysis"]
+  NEXT -. "proposed, not implemented" .-> MODEL["Model coverage and calibration study"]
+  NEXT -. "proposed learning topics" .-> MFRL["Q-Learning / SARSA study"]
+  PLACE["Labs 2–4 placeholders"] --> NEXT
+  NO["No Practice implementation found"]
+```
+
+Các mũi tên từ trạng thái hiện tại tới hướng đề xuất không phải lịch đã duyệt, cam kết của owner hay milestone hoàn thành. Không có ngày phát hành hoặc phần trăm tiến độ được xác minh.
+
+<a id="contribution-and-extension-guide"></a>
+## 29 · 🧩 Hướng dẫn đóng góp và mở rộng
+
+Với công việc tương lai đã được owner duyệt:
+
+1. Xác định mục tiêu Lab/Practice thực tế và kiểm tra evidence hiện có trước khi thêm module.
+2. Đề xuất ownership file, interfaces, cấu hình và chiến lược test trong plan phù hợp.
+3. Giữ algorithm code dùng lại bên ngoài notebook orchestration; chỉ áp dụng ranh giới module Lab 1 khi phù hợp với task tiếp theo.
+4. Ghi seeds, cấu hình, thiết lập environment và định nghĩa metrics cho thí nghiệm.
+5. Chỉ cập nhật entry point tài liệu liên quan và danh mục root khi trạng thái source/evidence thay đổi.
+6. Trong handoff, phân biệt công việc dự kiến, source hiện hữu, tests đã chạy và runtime evidence.
+
+Đây là khuyến nghị đóng góp, không phải quyền thêm implementation hoặc tests trong nhiệm vụ này.
+
+<a id="contributors-and-acknowledgements"></a>
+## 30 · 👥 Người đóng góp và ghi nhận
+
+Plan/notebook Lab 1 phân công các workstream dưới đây. Tên được ghi nhận chỉ cho Lab 1; không khẳng định họ đóng góp cho mọi khu vực repository.
+
+| Tên được ghi nhận | Workstream Lab 1 |
+|---|---|
+| Thường | Environment setup and exploration |
+| Viên | Random Agent and baseline experiments |
+| Lạc | CartPole MDP formulation and discretization |
+| Minh | Empirical MDP, Value Iteration and Policy Iteration |
+| Nhật | Policy evaluation, comparison and notebook integration |
+
+Không suy diễn họ tên đầy đủ, mã số, đơn vị, thông tin liên hệ hoặc tài khoản GitHub.
+
+<a id="documentation-navigation"></a>
+## 31 · 📚 Điều hướng tài liệu
+
+| Tài liệu | Mục đích | Phạm vi / trạng thái | Liên kết |
 |---|---|---|---|
-| Báo cáo chính Lab 1 | Dự án, khoa học, kiến trúc, kết quả và hướng dẫn làm quen | Sinh viên, giảng viên, lập trình viên | Tài liệu này |
-| Lớp mã nguồn | Trách nhiệm module/API/dependency | Lập trình viên | [src/README.md](./src/README.md) |
-| Cấu hình | Các class cấu hình, giá trị mặc định, validation/mất hiệu lực | Người xây dựng thực nghiệm | [config/README.md](./config/README.md) |
-| Notebook | Kernel, bản đồ N00–N13, bằng chứng và hướng dẫn chạy | Người dùng/người đánh giá notebook | [notebook/README.md](./notebook/README.md) |
-| Kiểm thử cấp Lab | Danh mục kiểm thử và lệnh | Người đóng góp/người đánh giá | [__tests__/README.md](./__tests__/README.md) |
-| Thư mục kiểm thử cấu hình | Trạng thái placeholder hiện tại | Người đóng góp | [config/__tests__/README.md](./config/__tests__/README.md) |
-| Thư mục kiểm thử mã nguồn | Trạng thái placeholder hiện tại và chỉ dẫn tới kiểm thử tập trung | Người đóng góp | [src/__tests__/README.md](./src/__tests__/README.md) |
-| Notebook chính thức | Giải thích, lời gọi mã, output và biểu đồ đã lưu | Sinh viên/người đánh giá | [lab1_reinforcement_learning_baseline.ipynb](./notebook/lab1_reinforcement_learning_baseline.ipynb) |
-| Kế hoạch tổng thể Lab | Yêu cầu/phân công quyền sở hữu và lịch sử triển khai | Người đánh giá dự án | [plan_overview.md](../../../docs/plan/plan_overview/lab/lab1/plan_overview.md) |
+| Root README | Central entry point | This document | [README](README.md) |
+| Lab 1 report | Technical/scientific explanation and results | Implemented Lab | [Lab 1](src/lab/lab_1/README.md) |
+| Lab 1 source guide | Module and API responsibilities | Source documentation | [Source guide](src/lab/lab_1/src/README.md) |
+| Lab 1 configuration guide | Defaults, validation and invalidation | Configuration documentation | [Config guide](src/lab/lab_1/config/README.md) |
+| Lab 1 notebook guide | Cell map, evidence and run procedure | Notebook documentation | [Notebook guide](src/lab/lab_1/notebook/README.md) |
+| Lab 1 official notebook | Experiment narrative and saved outputs | Single notebook found | [Notebook](src/lab/lab_1/notebook/lab1_reinforcement_learning_baseline.ipynb) |
+| Lab 1 test guide | Test inventory and commands | No execution claim | [Test guide](src/lab/lab_1/__tests__/README.md) |
+| Lab 2–4 README placeholders | Current folder state | No implementation found | [Lab 2](src/lab/lab_2/README.md) · [Lab 3](src/lab/lab_3/README.md) · [Lab 4](src/lab/lab_4/README.md) |
+| Lab 1 plan overview | Historical objectives/workstream plan | Planning evidence, not implementation evidence by itself | [Plan overview](docs/plan/plan_overview/lab/lab1/plan_overview.md) |
+| Current root README plan | Approved task scope and evidence record | Governance path exception is task-specific | [Pre-process plan](docs/plan/plan_before_process/pre_process_rl_root_master_readme_documentation.md) |
+| Python/NumPy compatibility record | Historical package compatibility issue | Lab 1 bug record | [Bug record](docs/bugs/lab/lab1/bug_lab1_001_python_310_numpy_incompatibility.md) |
+| Repository Rule Code | Approval and change workflow | Current governance source | [Rule Code](docs/rule_for_human%26AI/rule_code/rule_code.md) |
+| Human–Agent Working Rule | Collaboration principles | Current governance source | [Working Rule](docs/rule_for_human%26AI/working_rule_between_human%26Agent/working_rule.md) |
+| Markdown convention | Metadata and links | Agent documentation convention | [Markdown Convention](.agents/rules/MD_CONVENTION.md) |
 
-## 26 Kết luận
+Các trang `docs/architecture/` đã được chuyển sang Reinforcement Learning. ADR index hiện không trỏ tới file ADR nào chưa tồn tại.
 
-Lab 1 triển khai một bài thực hành lập kế hoạch dựa trên mô hình từ đầu đến cuối: Random baseline có seed, biểu diễn trạng thái CartPole hữu hạn, Empirical Model dạng thưa, VI/PI dựa trên Bellman và đánh giá rollout với cùng reset seed. Trong lần đánh giá đã lưu, cả hai DP Policy vượt return trung bình của Random; VI có trung bình cao nhất trong lần chạy đó. Độ bao phủ thưa, xấp xỉ trạng thái liên tục, một lần chạy đánh giá duy nhất và phép so sánh solver không đạt tolerance đồng nhất giá trị làm giới hạn các kết luận khoa học.
+<a id="references-and-academic-resources"></a>
+## 32 · 📖 Tài liệu tham khảo
 
-Mã nguồn và notebook thiết lập quy trình học tập đồng thời giữ phần triển khai, cấu hình, điều phối thực nghiệm, đánh giá và trực quan hóa trong các module riêng biệt. Các output được trình bày là bằng chứng notebook đã lưu; nhiệm vụ xây dựng tài liệu này không chạy mã nguồn, kiểm thử hoặc thực nghiệm.
+### Tài liệu học thuật
 
-## 27 Tài liệu tham khảo và lời cảm ơn
+- Richard S. Sutton and Andrew G. Barto, *Reinforcement Learning: An Introduction*, 2nd edition, MIT Press, 2018. [Publisher page](https://mitpress.ublish.com/book/reinforcement-learning-an-introduction-2).
+- Không tìm thấy trong checkout các PDF môn học được nhắc trong plan/notebook Lab 1 (`NOT_AVAILABLE` tại máy này); README không phân phối lại tài liệu môn học.
 
-### Môn học và lý thuyết
+### Tài liệu phần mềm chính thức
 
-- `Lab1.pdf`, `Chapter1.pdf`, `Chapter2.pdf` và `Chapter3 (1).pdf` được nêu tên là tài liệu môn học trong kế hoạch dự án/tài liệu tham chiếu notebook, nhưng các PDF đó không được tìm thấy trong bản checkout này (`NOT_AVAILABLE` cục bộ).
-- Richard S. Sutton và Andrew G. Barto, *Reinforcement Learning: An Introduction*, ấn bản thứ 2, MIT Press, 2018, đặc biệt là MDP hữu hạn và Dynamic Programming. [Trang ấn bản MIT Press](https://mitpress.ublish.com/book/reinforcement-learning-an-introduction-2).
+- [Gymnasium basic usage](https://gymnasium.farama.org/v1.2.3/introduction/basic_usage/) và [CartPole](https://gymnasium.farama.org/v1.2.3/environments/classic_control/cart_pole/) về tương tác environment và ngữ cảnh bài toán.
+- [NumPy random Generator](https://numpy.org/doc/stable/reference/random/generator.html) về random-number stream có seed.
+- [Matplotlib Figure API](https://matplotlib.org/stable/api/figure_api.html) về đối tượng hình do Lab 1 helper trả về.
+- [Jupyter Notebook documentation](https://jupyter-notebook.readthedocs.io/en/stable/notebook.html) về cách dùng notebook.
+- [Hướng dẫn logo Python](https://www.python.org/community/logos/) về sử dụng nhận diện Python.
+- [Shields.io static badge documentation](https://shields.io/docs/static-badges) về badge tĩnh đang dùng ở đầu README.
 
-### Tài liệu phần mềm
+Các trích dẫn là tài liệu tham khảo lý thuyết/phần mềm; không hàm ý repository đã tạo công bố học thuật hay benchmark bên ngoài.
 
-- Tài liệu tham chiếu môi trường [Gymnasium CartPole](https://gymnasium.farama.org/environments/classic_control/cart_pole/) và [MountainCar](https://gymnasium.farama.org/environments/classic_control/mountain_car/).
-- [API môi trường Gymnasium](https://gymnasium.farama.org/api/env/) cho giao diện reset/step và các cờ episode.
-- [NumPy `Generator`](https://numpy.org/doc/stable/reference/random/generator.html) cho các luồng số ngẫu nhiên tường minh.
-- [Matplotlib Figure API](https://matplotlib.org/stable/api/figure_api.html) cho các đối tượng trả về của hàm vẽ.
-- [Hướng dẫn sử dụng Jupyter Notebook](https://jupyter-notebook.readthedocs.io/en/stable/notebook.html) cho giao diện thực thi notebook.
+<a id="license-and-usage-notes"></a>
+## 33 · 📄 Giấy phép và lưu ý sử dụng
 
-### Lời cảm ơn
+Không tìm thấy file `LICENSE` ở root hoặc khai báo license rõ ràng trong cây thư mục đã kiểm tra. README không hiển thị license badge, cũng không suy diễn quyền phân phối tài liệu môn học hay asset bên thứ ba. Khi cần điều khoản sử dụng để phân phối lại nội dung repository, hãy xác nhận với owner.
 
-Cảm ơn Thường, Viên, Lạc, Minh và Nhật vì các phần việc được phân công, ghi nhận trong kế hoạch Lab và notebook. Tên được giữ nguyên như đã cung cấp. Không suy diễn giấy phép, chủ sở hữu bản quyền hoặc thông tin người đóng góp bên ngoài tại đây.
+<a id="conclusion-and-project-vision"></a>
+## 34 · 🧭 Kết luận và định hướng dự án
 
-## 28 Chân trang tài liệu
+Repository hiện cung cấp lộ trình Lab 1 đã được tài liệu hóa, từ nền tảng RL tới empirical model và tabular planning, cùng source modules và bằng chứng đã lưu trong một notebook. Cấu trúc vẫn dành chỗ cho coursework sau này, nhưng Lab 2–4 và Practices không được xem là hoàn thành cho tới khi có implementation và evidence.
 
-**REINFORCEMENT_LEARNING · LAB 1 · NỀN TẢNG REINFORCEMENT LEARNING**
+Định hướng thực tế là giữ mối liên hệ rõ ràng giữa lý thuyết, code, cấu hình, thí nghiệm, báo cáo và bằng chứng. Có thể mở rộng thuật toán/thí nghiệm sau khi xác định yêu cầu và approval. Kết quả hiện tại vẫn bị giới hạn bởi model coverage hữu hạn, một lượt policy comparison đã lưu và sai khác provenance trong notebook chưa giải quyết.
 
-[Quay lại đầu trang](#lab-1--nền-tảng-reinforcement-learning) · [Bản đồ tài liệu Lab](#25-bản-đồ-tài-liệu) · [Notebook chính thức](./notebook/lab1_reinforcement_learning_baseline.ipynb)
+<a id="repository-footer"></a>
+## 35 · ✦ Reinforcement Learning · Labs & Practices
+
+<div align="center">
+  <strong>HỌC MÔ HÌNH · TRIỂN KHAI PHƯƠNG PHÁP · ĐO LƯỜNG KẾT QUẢ</strong>
+  <br />
+  <a href="#top">Về đầu trang</a> ·
+  <a href="#lab-catalog">Labs</a> ·
+  <a href="#documentation-navigation">Tài liệu</a> ·
+  <a href="#research-roadmap">Định hướng sau này</a>
+</div>

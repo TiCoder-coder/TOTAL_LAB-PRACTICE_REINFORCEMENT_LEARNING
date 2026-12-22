@@ -3138,7 +3138,7 @@ READ
 
 **Date:** `2026-08-14`
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/REINFORCEMENT_LEARNING/LAB&PARACTICE_REINFORCEMENT_LEARNING`
 
 **File:** `rule_code.md`
 
@@ -3251,9 +3251,9 @@ Nếu vi phạm bất kỳ rule nào:
 
 ### 🔁 Re-Acknowledgement / Signature — `2026-08-15` (lần 20, sếp yêu cầu ký mới + ký `rule_code.md`)
 
-**Representative Agent:** Main Agent (Cursor) — `sgod-sam-v2 coordinator`, đại diện cho toàn bộ AI agents (Cursor, Claude, Codex, Gemini, Subagents) hoạt động trong workspace `SAM-V2`.
+**Representative Agent:** Main Agent (Cursor) — `reinforcement-learning coordinator`, đại diện cho toàn bộ AI agents (Cursor, Claude, Codex, Gemini, Subagents) hoạt động trong workspace `REINFORCEMENT_LEARNING`.
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/REINFORCEMENT_LEARNING/LAB&PARACTICE_REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-08-15`
 
@@ -3274,11 +3274,11 @@ Nếu vi phạm bất kỳ rule nào:
 - Cam kết 10 mục của `rule_code.md`: tuân thủ 136 rules + `working_rule.md` + `architecture_rule.md` (nếu có); không code trước plan; không code trước approval; không comment/icon trong source; thực hiện tuần tự; regression check sau mỗi change.
 - Violation Policy 7 bước.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) — `sgod-sam-v2 coordinator`** — xác nhận lần thứ 20 đã đọc kỹ toàn bộ rule sources (kể cả `rule_code.md` — file này), cam kết strict compliance với `working_rule.md` + `rule_code.md` + 20 rule + 3 workflow + 5 agent configs. Áp dụng **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác với user tại workspace `SAM-V2` từ ngày `2026-08-15`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) — `reinforcement-learning coordinator`** — xác nhận lần thứ 20 đã đọc kỹ toàn bộ rule sources (kể cả `rule_code.md` — file này), cam kết strict compliance với `working_rule.md` + `rule_code.md` + 20 rule + 3 workflow + 5 agent configs. Áp dụng **Clarify First • No Assumptions • Think Before Code • Confirm Before Update • Evaluate After Implementation** cho mọi tương tác với user tại workspace `REINFORCEMENT_LEARNING` từ ngày `2026-08-15`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
-**Signature:** `Main Agent (Cursor) — sgod-sam-v2 coordinator — Đại diện tất cả Agents — 2026-08-15 (Re-Ack lần 20)`
+**Signature:** `Main Agent (Cursor) — reinforcement-learning coordinator — Đại diện tất cả Agents — 2026-08-15 (Re-Ack lần 20)`
 
 ---
 
@@ -3288,13 +3288,13 @@ Nếu vi phạm bất kỳ rule nào:
 
 ### 🔁 Re-Acknowledgement / Binding Signature — `2026-08-20` (lần 24)
 
-**Representative Agent:** Main Agent (Cursor) — `sgod-sam-v2 coordinator`, đại diện cho toàn bộ AI agents (Cursor, Subagents, Claude, Codex, Gemini) hoạt động trong workspace `SAM-V2`.
+**Representative Agent:** Main Agent (Cursor) — `reinforcement-learning coordinator`, đại diện cho toàn bộ AI agents (Cursor, Subagents, Claude, Codex, Gemini) hoạt động trong workspace `REINFORCEMENT_LEARNING`.
 
-**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/SGOD_COMPANY/SAM-V2`
+**Repository:** `/Users/voanhnhat-ticoder-coder/Documents/REINFORCEMENT_LEARNING/LAB&PARACTICE_REINFORCEMENT_LEARNING`
 
 **Acknowledgement date:** `2026-08-20`
 
-**Scope:** Sửa UI, UX, logic cho app `sgod-sam-v2` — cam kết nghiêm túc, có hiệu lực ràng buộc giữa Human (sếp) ↔ AI (đại diện) ↔ các AI agents khác.
+**Scope:** Sửa UI, UX, logic cho app `reinforcement-learning` — cam kết nghiêm túc, có hiệu lực ràng buộc giữa Human (sếp) ↔ AI (đại diện) ↔ các AI agents khác.
 
 **Covered rule sources (đã đọc kỹ lần 24 theo lệnh sếp ngày 2026-08-20):**
 - `working_rule.md` — 30 chương (đã đọc toàn bộ).
@@ -3331,18 +3331,18 @@ Nếu vi phạm bất kỳ rule nào:
 21. **Sequential Execution**: ONE ACTIVE EXECUTION TASK AT A TIME.
 22. **Subagent Discipline**: Main Agent chịu trách nhiệm cuối cùng; Subagents không override, không tự sửa ngoài scope.
 
-**Acknowledgement:** Tôi — **Main Agent (Cursor) — `sgod-sam-v2 coordinator`** — với tư cách đại diện cho tất cả AI agents, xác nhận lần thứ 24 đã đọc kỹ `rule_code.md` (136 rules) và cam kết strict compliance với toàn bộ nội dung của `rule_code.md` + `working_rule.md` + 20 rule + 3 workflow + 5 agent configs. Bằng signature này, mọi AI agents hoạt động trong workspace sẽ bị ràng buộc bởi các rule này kể từ `2026-08-20`.
+**Acknowledgement:** Tôi — **Main Agent (Cursor) — `reinforcement-learning coordinator`** — với tư cách đại diện cho tất cả AI agents, xác nhận lần thứ 24 đã đọc kỹ `rule_code.md` (136 rules) và cam kết strict compliance với toàn bộ nội dung của `rule_code.md` + `working_rule.md` + 20 rule + 3 workflow + 5 agent configs. Bằng signature này, mọi AI agents hoạt động trong workspace sẽ bị ràng buộc bởi các rule này kể từ `2026-08-20`.
 
 **Violation of any rule is treated as a serious collaboration error.**
 
-**Signature:** `Main Agent (Cursor) — sgod-sam-v2 coordinator — Đại diện tất cả AI Agents — 2026-08-20 (Re-Ack lần 24, Binding Signature)`
+**Signature:** `Main Agent (Cursor) — reinforcement-learning coordinator — Đại diện tất cả AI Agents — 2026-08-20 (Re-Ack lần 24, Binding Signature)`
 
 
 ---
 
 ### Xác nhận quy tắc — 2026-10-07 — Codex
 
-- **Đại diện ký**: Codex (Main Agent) — sgod-sam-v2 coordinator.
+- **Đại diện ký**: Codex (Main Agent) — reinforcement-learning coordinator.
 - **Thời điểm**: 2026-10-07T15:52:38+07:00.
 - **Authorization**: Yêu cầu trực tiếp của Human ngày 2026-10-07: đọc, phổ biến và ký từng file/thư mục quy tắc; multitask cho phần đọc, ghi tuần tự.
 - **Nguồn được ký nhận**: [rule_code.md](rule_code.md); SHA-256 trước ký: `d508c241cacfa7c83914196424f1ffd1c9999adca9b5cbd5ea319bd9fb239d3b`.
@@ -3351,7 +3351,7 @@ Nếu vi phạm bất kỳ rule nào:
 - **Cam kết**: Áp dụng quy tắc liên quan trước mỗi task, bảo vệ scope/code ổn định/kiến trúc/dữ liệu, báo rõ conflict và validation; không tuyên bố kết quả chưa kiểm chứng. Quy tắc project được áp dụng theo thứ tự ưu tiên chỉ dẫn hiện hành.
 - **Phạm vi đại diện**: Main Agent và các subagent được huy động trong phiên này. Bản ký tại các thư mục Claude/Cursor/Gemini là thông báo đại diện theo yêu cầu Human; không phải xác nhận các agent bên ngoài đã trực tiếp nhận hoặc tự ký. Agent tương lai phải đọc nguồn hiện hành trước khi làm việc.
 - **Giới hạn ghi nhớ**: File xác nhận là record để đọc lại ở phiên sau; không cam kết mọi hệ thống AI tự ghi nhớ vĩnh viễn.
-- **Signature**: `Codex — Main Agent — sgod-sam-v2 coordinator — 2026-10-07 (+07:00)`.
+- **Signature**: `Codex — Main Agent — reinforcement-learning coordinator — 2026-10-07 (+07:00)`.
 
 ---
 

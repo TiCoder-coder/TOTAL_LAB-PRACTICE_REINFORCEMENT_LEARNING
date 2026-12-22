@@ -18,6 +18,7 @@ from ..contracts import (
     EpisodeSeeds,
     SeedSchedule,
 )
+from ..environments.factory import make_environment
 from ..environments.inspection import get_runtime_report
 from ..experiments.episode_runner import run_episodes
 from .metrics import assemble_comparison, summarize_evaluation
@@ -183,7 +184,13 @@ def compare_policies(
     _validate_dp_result(vi_result, model, "value_iteration")
     _validate_dp_result(pi_result, model, "policy_iteration")
 
-    action_count = model.num_actions
+    env = make_environment(evaluation_config.env_id, environment_config)
+    try:
+        action_count = int(env.action_space.n)
+    finally:
+        env.close()
+    if model.num_actions > action_count:
+        raise ValueError("model num_actions exceeds environment action space")
     random_policy_id, vi_policy_id, pi_policy_id = evaluation_config.policy_ids
     random_policy = make_random_policy(action_count, policy_id=random_policy_id)
     vi_policy: DiscretePolicyAdapter = make_dp_policy(
@@ -215,12 +222,10 @@ def compare_policies(
     evaluations = []
     for policy in policies:
         if policy.policy_id == random_policy_id:
-            fallback_decisions: int | None = None
             policy_fp = hashlib.sha256(
                 f"random:{action_count}".encode("utf-8")
             ).hexdigest()
         else:
-            fallback_decisions = int(policy.fallback_steps)
             policy_fp = policy_fingerprint(policy.result)
         schedule = schedules[policy.policy_id]
         episodes: tuple[EpisodeResult, ...] = run_episodes(
@@ -229,6 +234,12 @@ def compare_policies(
             environment_config,
             schedule,
         )
+        if policy.policy_id == random_policy_id:
+            fallback_decisions: int | None = None
+        else:
+            fallback_decisions = sum(int(episode.fallback_steps or 0) for episode in episodes)
+            if fallback_decisions != int(policy.fallback_steps):
+                raise ValueError("fallback step count mismatch between EpisodeResult and adapter")
         for episode in episodes:
             environments.add(episode.env_id)
         environment_fingerprint = hashlib.sha256(
