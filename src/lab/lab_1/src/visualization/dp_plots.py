@@ -6,7 +6,25 @@ from ..contracts import PlanningComparison
 
 
 def plot_planning_convergence(comparison: PlanningComparison) -> Figure:
-    vi = comparison.vi_result
+    """Vẽ hai biểu đồ đối chiếu tốc độ hội tụ và chi phí của Value Iteration so với Policy Iteration.
+
+    Args:
+        comparison: PlanningComparison — chứa vi_result và pi_result: DPResult.
+
+    Workflow:
+        1. Trích vi, pi từ comparison và tạo figure 2 panel ngang.
+        2. Panel trái: vẽ residual_history của Value Iteration và Policy Iteration
+           trên trục log theo số iteration nếu mảng tương ứng không rỗng; gán
+           nhãn trục, tiêu đề, legend và grid để thấy rõ residual cuối tiến về 0.
+        3. Panel phải: vẽ bar chart song song [backup_count,
+           edge_evaluation_count] của Value Iteration và Policy Iteration để so
+           sánh tổng khối lượng tính toán thực tế thay vì chỉ đếm vòng lặp ngoài.
+        4. Gọi tight_layout() rồi trả Figure cho notebook N10 hiển thị.
+
+    Returns:
+        matplotlib.figure.Figure — gồm residual convergence (log scale) và
+            computation cost comparison.
+    """
     pi = comparison.pi_result
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.2))
 

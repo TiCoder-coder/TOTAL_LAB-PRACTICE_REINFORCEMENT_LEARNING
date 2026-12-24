@@ -15,7 +15,36 @@ def compute_coverage(
     num_actions: int,
     config: DPConfig,
 ) -> CoverageDiagnostics:
-    """Summarize how much of the state-action space the sample explored."""
+    """Đo mức độ bao phủ của mẫu trên không gian state-action rời rạc và báo clipping.
+
+    Args:
+        records: tuple[TransitionRecord, ...] — transition đã encode.
+        discretizer: StateDiscretizer — cung cấp num_states, terminal_index và
+            bộ đếm clipping tích lũy trong quá trình encode.
+        num_actions: int — số action |A| của môi trường.
+        config: DPConfig — danh sách sampling_checkpoints cần báo cáo.
+
+    Workflow:
+        1. Trích ba mảng int64 states, actions, next_states từ records; tạo mã row
+           pair_ids = s * A + a và mã cạnh edge_ids = pair_ids * (N + 1) + s'.
+        2. Dùng np.unique(pair_ids, return_counts=True) để vừa lấy số cặp (s,a)
+           khác nhau vừa có số lần thăm từng cặp, từ đó tính min/median/max visits.
+        3. Tính số ordinary state được hỗ trợ = số row khác nhau chia A, rồi suy
+           unsupported_state_percentage = 100 * (N - supported) / N trên toàn grid;
+           không đồng nhất toàn bộ bin với tập state reachable được.
+        4. Với từng checkpoint trong config, cắt tiền tố records[:min(checkpoint,
+           len(records))] và đếm riêng số unique ordinary states, unique pairs,
+           unique edges để thấy độ phủ tăng dần theo ngân sách mẫu.
+        5. Đếm natural_terminations (terminated=True) và truncations
+           (truncated=True nhưng terminated=False), lấy clipped_per_dimension
+           và clipping_rate_per_dimension từ discretizer.get_clipping_diagnostics().
+        6. Đóng gói toàn bộ số liệu thành CoverageDiagnostics để notebook N06 hiển thị.
+
+    Returns:
+        CoverageDiagnostics — tổng số transition, unique ordinary states/pairs/
+            edges, thống kê visits, termination/truncation counts, clipping theo
+            từng chiều, tỉ lệ state unsupported và checkpoint_coverage.
+    """
     num_states = discretizer.num_states
     terminal_index = discretizer.terminal_index
     states = np.fromiter((record.state_index for record in records), dtype=np.int64, count=len(records))

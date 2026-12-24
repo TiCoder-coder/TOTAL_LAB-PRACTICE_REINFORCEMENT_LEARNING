@@ -5,7 +5,44 @@ import json
 
 @dataclass(frozen=True)
 class DPConfig:
-    gamma: float = 0.99
+    """Cấu hình bất biến cho sampling, kiểm chứng empirical model và hai solver Value Iteration/Policy Iteration.
+
+    Args:
+        gamma: float = 0.99 — hệ số chiết khấu trong Bellman backup.
+        vi_tolerance: float = 1e-6 — ngưỡng dừng sweep của Value Iteration.
+        pi_evaluation_tolerance: float = 1e-8 — ngưỡng dừng iterative policy evaluation.
+        optimality_residual_tolerance: float = 1e-6 — ngưỡng xác nhận hội tụ cuối.
+        vi_max_sweeps: int = 5000 — số sweep tối đa của Value Iteration.
+        pi_max_outer_iterations: int = 100 — số vòng cải tiến policy tối đa của Policy Iteration.
+        pi_max_inner_sweeps: int = 5000 — số sweep tối đa mỗi lần đánh giá policy.
+        sampling_checkpoints: tuple[int, ...] = (10_000, 50_000, 100_000) — các mốc báo coverage.
+        sampling_hard_cap: int = 200_000 — số transition tối đa được thu.
+        validation_budget: int = 10_000 — ngân sách mẫu held-out.
+        planning_wall_time_cap_seconds: float = 120.0 — giới hạn thời gian mỗi solver.
+        sampling_seed_stream_name: str = "sampling" — tên stream seed cho collection.
+        validation_seed_stream_name: str = "validation" — tên stream seed cho held-out.
+        tie_break: str = "lowest_valid_action_index" — quy tắc chọn action khi Q bằng nhau.
+        unknown_action_strategy: str = "mask" — loại action chưa thăm khỏi maximization.
+        unknown_state_strategy: str = "fixed_zero_planning_boundary" — V(s)=0 ở state không hỗ trợ.
+        terminal_strategy: str = "separate_absorbing_sentinel" — sentinel N riêng, V(N)=0.
+
+    Workflow:
+        1. Lưu toàn bộ tham số làm field của frozen dataclass để mọi artifact dùng cùng một bản config.
+        2. Kiểm tra gamma nằm trong [0, 1); nếu không, raise ValueError.
+        3. Kiểm tra ba tolerance đều dương; kiểm tra năm budget (vi_max_sweeps,
+           pi_max_outer_iterations, pi_max_inner_sweeps, sampling_hard_cap,
+           validation_budget) đều là int dương; sai thì raise ValueError.
+        4. Kiểm tra sampling_checkpoints không rỗng, tăng nghiêm ngặt và checkpoint
+           lớn nhất không vượt sampling_hard_cap; kiểm tra wall-time cap dương.
+        5. Kiểm tra sáu chuỗi chiến lược/stream đều là str không rỗng, tránh
+           tên stream rỗng làm trùng seed giữa sampling và validation.
+        6. Hàm fingerprint() serialize toàn bộ field bằng asdict với sort_keys,
+           băm SHA-256 để gắn vào SamplingResult và DPResult phục vụ truy vết.
+
+    Returns:
+        DPConfig — instance đã validate; gọi fingerprint() trả về str (hex SHA-256)
+            làm định danh cấu hình cho mọi kết quả downstream.
+    """
     vi_tolerance: float = 1e-6
     pi_evaluation_tolerance: float = 1e-8
     optimality_residual_tolerance: float = 1e-6

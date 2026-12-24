@@ -19,10 +19,36 @@ def _invalid(row_count: int, issues: list[str]) -> ModelValidationReport:
 
 
 def validate_empirical_mdp(model: EmpiricalMDP) -> ModelValidationReport:
-    """Check shapes, CSR consistency, probability rows and reward support.
+    """Kiểm chứng cấu trúc CSR, chuẩn hóa xác suất, bảo toàn counts và reward support.
+
+    Args:
+        model: EmpiricalMDP — model cần kiểm tra trước khi đưa vào Value Iteration
+            và Policy Iteration.
+
+    Workflow:
+        1. Từ chối num_states hoặc num_actions không dương; khởi tạo danh sách
+           issues để gom mọi vi phạm thay vì dừng ở lỗi đầu tiên.
+        2. Kiểm tra terminal_index == num_states, shape row_offsets == (N*A+1,),
+           ba mảng edge có cùng shape, row_offsets[0] = 0,
+           row_offsets[-1] = số edge, không giảm, successor ∈ [0, N], và shape
+           của visit_counts / expected_rewards / known_action_mask == (N, A).
+           Nếu vi phạm cấu trúc thì trả báo cáo invalid sớm để không đánh giá
+           mảng sai shape.
+        3. Kiểm tra known_action_mask khớp chính xác (visit_counts > 0).
+        4. Dùng np.add.reduceat theo row_offsets để cộng transition_counts trên
+           từng row và so với visit_counts (count conservation), đồng thời kiểm
+           tra row_offsets phủ đúng mọi edge một lần.
+        5. Kiểm tra probabilities hữu hạn, không âm và mỗi row đã biết có
+           |sum(P) - 1| <= 1e-9; lưu max_row_sum_error lớn nhất.
+        6. Kiểm tra expected_rewards hữu hạn tại mọi cặp known_action_mask=True
+           và không có giá trị hữu hạn nào ở cặp chưa biết.
+        7. Đóng gói is_valid = (issues rỗng) cùng các chỉ số lỗi và danh sách
+           issues thành ModelValidationReport.
 
     Returns:
-        A report listing every violated invariant in ``issues``.
+        ModelValidationReport — is_valid: bool, known_row_count: int,
+            unknown_row_count: int, max_row_sum_error: float,
+            count_conservation_error: int, issues: tuple[str, ...].
     """
     issues: list[str] = []
     if model.num_states <= 0 or model.num_actions <= 0:

@@ -14,10 +14,42 @@ from .operators import greedy_policy_from_values, optimality_backup, optimality_
 
 
 def value_iteration(model: EmpiricalMDP, config: DPConfig) -> DPResult:
-    """Solve ``V* = T V*`` and return values, greedy policy and diagnostics.
+    """Giải V* = T V* bằng các Bellman optimality sweep đồng bộ (Value Iteration, Q04D).
 
-    Raises:
-        ValueError: If the empirical model fails structural validation.
+    Args:
+        model: EmpiricalMDP — model đã ước lượng từ samples.
+        config: DPConfig — gamma, vi_tolerance, vi_max_sweeps,
+            optimality_residual_tolerance, planning_wall_time_cap_seconds.
+
+    Workflow:
+        1. Gọi validate_empirical_mdp(model); nếu is_valid = False thì raise
+           ValueError kèm danh sách issues, không chạy planning trên model hỏng.
+        2. Vào measure_planning(), khởi tạo values = zeros(N+1), residuals rỗng,
+           stop_reason mặc định "MAX_SWEEPS_REACHED", đếm known_pairs và
+           total_edges để quy đổi số backup và edge evaluation.
+        3. Lặp tối đa vi_max_sweeps:
+           - optimality_backup(model, values, gamma) tạo giá trị mới từ values
+             cũ (synchronous), cộng biết số backup/edge;
+           - delta = max|backup - values| được ghi vào residual_history;
+           - cập nhật values = backup; dừng "TOLERANCE_REACHED" nếu
+             delta <= vi_tolerance, hoặc "WALL_TIME_CAP" nếu vượt giới hạn thời gian.
+        4. Sau vòng lặp trích greedy_policy_from_values(model, values, gamma),
+           cộng thêm counters cho bước trích policy và bước kiểm chứng, rồi tính
+           final_optimality_residual = optimality_residual(model, values, gamma).
+        5. converged chỉ bật True khi final residual <= optimality_residual_tolerance,
+           tách biệt với stop_reason; không dựa duy nhất vào delta nhỏ hay policy ổn định.
+        6. Đóng gói values, policy, diagnostics, counters, timing/CPU/peak RAM và
+           các fingerprint thành DPResult (các field riêng Policy Iteration để None).
+
+    Returns:
+        DPResult — algorithm_id="value_iteration", values: NDArray[np.float64]
+            (N+1,), policy: NDArray[np.int64] (N+1,), converged: bool,
+            stop_reason: str, residual_history: NDArray[np.float64],
+            final_optimality_residual: float, vi_sweeps: int,
+            backup_count: int, edge_evaluation_count: int,
+            planning_time_seconds: float, cpu_time_seconds: float,
+            peak_memory_bytes: int, model_fingerprint/spec_fingerprint/
+            configuration_fingerprint: str, gamma: float.
     """
     validation = validate_empirical_mdp(model)
     if not validation.is_valid:

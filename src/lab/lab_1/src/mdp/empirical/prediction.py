@@ -11,10 +11,35 @@ def assess_model_predictions(
     model: EmpiricalMDP,
     heldout_samples: SamplingResult,
 ) -> ModelPredictionReport:
-    """Measure how well the model explains transitions it was not fit on.
+    """Đánh giá khả năng dự đoán của model trên transition held-out (seed stream riêng).
 
-    Raises:
-        ValueError: If fingerprints disagree or the held-out sample is empty.
+    Args:
+        model: EmpiricalMDP — model đã ước lượng từ mẫu sampling.
+        heldout_samples: SamplingResult — mẫu độc lập lấy từ stream `validation`,
+            không được dùng để fit P_hat / R_hat.
+
+    Workflow:
+        1. Kiểm tra heldout_samples.spec_fingerprint == model.spec_fingerprint
+           và heldout không rỗng; sai thì raise ValueError.
+        2. Duyệt từng TransitionRecord held-out:
+           - Nếu (s,a) ngoài bounds hoặc known_action_mask[s,a] = False thì ghi
+             vào unsupported_observations và bỏ qua, không tính vào covered_pairs.
+           - Nếu cặp được hỗ trợ, tăng covered_pairs, lấy slice CSR của
+             row = s * A + a và tìm next_state_index thật trong successor_indices:
+               + Có mặt → tăng successor_hits và ghi xác suất model gán cho nó;
+               + Vắng mặt → ghi xác suất 0 và thêm vào unsupported_observations.
+           - Tính sai số phần thưởng |R_hat(s,a) - reward_quan_sát| và đưa vào
+             danh sách reward_errors.
+        3. Chia covered_pairs / tổng held-out, successor_hits / covered_pairs,
+           lấy trung bình assigned_probabilities và reward_errors; trả về báo cáo
+           kèm danh sách các quan sát không được hỗ trợ (không bỏ qua để làm đẹp số).
+
+    Returns:
+        ModelPredictionReport — heldout_transitions: int, covered_pairs: int,
+            covered_pair_rate: float, successor_support_hits: int,
+            successor_support_rate: float, mean_assigned_probability: float,
+            mean_reward_absolute_error: float,
+            unsupported_observations: tuple[str, ...].
     """
     if heldout_samples.spec_fingerprint != model.spec_fingerprint:
         raise ValueError("heldout_samples spec_fingerprint does not match model spec_fingerprint")

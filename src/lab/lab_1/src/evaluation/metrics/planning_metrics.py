@@ -13,11 +13,35 @@ def compare_planning_results(
     pi_result: DPResult,
     tolerance: float = 1e-6,
 ) -> PlanningComparison:
-    """Check that both solvers agree and tabulate their resource usage.
+    """Đối chiếu kết quả Value Iteration và Policy Iteration trên cùng model và lập bảng chi phí tính toán.
 
-    Raises:
-        ValueError: If the results come from different models, specs, gammas
-            or have mismatched array shapes.
+    Args:
+        vi_result: DPResult — kết quả value_iteration (Value Iteration).
+        pi_result: DPResult — kết quả policy_iteration (Policy Iteration).
+        tolerance: float = 1e-6 — ngưỡng chấp nhận khác biệt giá trị tối ưu.
+
+    Workflow:
+        1. Kiểm tra hai result có cùng model_fingerprint, spec_fingerprint,
+           gamma và cùng shape của values/policy; khác thì raise ValueError để
+           không so sánh hai bài toán khác nhau.
+        2. Tính max_value_difference = max|vi_result.values - pi_result.values| và
+           policy_difference_count = số phần tử policy khác nhau; suy
+           agreed_within_tolerance = difference <= tolerance (cho phép hai
+           policy khác nhau tại action hòa nhưng value vẫn khớp).
+        3. Xác định faster_algorithm bằng cách so planning_time_seconds, không
+           suy từ số outer iteration hay số sweep vì đơn vị không tương đương.
+        4. Định dạng CPU time và peak RAM (KiB) qua format_metric, rồi dựng
+           metrics_table gồm outer iterations, Value Iteration sweeps, inner
+           evaluation sweeps, backup computations, successor edge evaluations,
+           final optimality residual, wall/CPU time, peak RAM, convergence flag,
+           stop reason; mục không áp dụng ghi "NOT_APPLICABLE" thay vì 0.
+        5. Đóng gói thành PlanningComparison kèm nguyên hai DPResult gốc.
+
+    Returns:
+        PlanningComparison — vi_result: DPResult, pi_result: DPResult,
+            max_value_difference: float, policy_difference_count: int,
+            agreed_within_tolerance: bool, faster_algorithm: str,
+            metrics_table: tuple[tuple[str, str, str], ...].
     """
     if vi_result.model_fingerprint != pi_result.model_fingerprint:
         raise ValueError("planning results must share the same model fingerprint")
