@@ -43,6 +43,7 @@ class DPConfig:
         DPConfig — instance đã validate; gọi fingerprint() trả về str (hex SHA-256)
             làm định danh cấu hình cho mọi kết quả downstream.
     """
+    gamma: float = 0.99
     vi_tolerance: float = 1e-6
     pi_evaluation_tolerance: float = 1e-8
     optimality_residual_tolerance: float = 1e-6

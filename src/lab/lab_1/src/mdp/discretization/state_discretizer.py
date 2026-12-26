@@ -8,10 +8,20 @@ from .spec import ClippingDiagnostics, DiscretizationSpec
 
 
 class StateDiscretizer:
-    """Encode 4-dimensional observations into a flat state index.
+    """Bộ mã hóa và giải mã observation 4 chiều liên tục sang chỉ số trạng thái rời rạc.
 
-    The state index is ``flatten(bin_indices)`` in row-major order, with
-    ``terminal_index == num_states`` reserved for absorbing terminal states.
+    Args:
+        spec: DiscretizationSpec — đặc tả lưới gồm edges, bins, num_states, terminal_index và fingerprint.
+
+    Workflow:
+        1. Lưu biên thấp/cao từng chiều từ spec.edges và khởi tạo bộ đếm clipping.
+        2. Hỗ trợ mã hóa observation thành tuple 4 chỉ số bin (encode_tuple) hoặc chỉ số phẳng
+           C-order trong [0, num_states) (encode / encode_readonly).
+        3. Cung cấp flatten() / unflatten() chuyển đổi hai chiều giữa tuple bin và state_index,
+           cùng get_clipping_diagnostics() báo cáo tỷ lệ cắt biên.
+
+    Returns:
+        StateDiscretizer — thực thể rời rạc hóa trạng thái với terminal_index == num_states.
     """
 
     def __init__(self, spec: DiscretizationSpec) -> None:
@@ -74,7 +84,19 @@ class StateDiscretizer:
         return (indices[0], indices[1], indices[2], indices[3])
 
     def encode_readonly(self, observation: np.ndarray) -> int:
-        """Encode without recording clipping statistics."""
+        """Mã hóa observation sang chỉ số trạng thái phẳng mà không cập nhật bộ đếm clipping.
+
+        Args:
+            observation: np.ndarray — vector trạng thái 4 chiều hữu hạn.
+
+        Workflow:
+            1. Chuyển observation sang mảng float64 và kiểm tra shape == (4,), toàn bộ hữu hạn.
+            2. Tìm chỉ số bin cho từng chiều với clip_counts=None để không làm thay đổi trạng thái nội bộ.
+            3. Nén tuple 4 chỉ số bin thành chỉ số phẳng C-order bằng flatten().
+
+        Returns:
+            int — chỉ số trạng thái thường trong [0, num_states).
+        """
         arr = np.asarray(observation, dtype=np.float64)
         if arr.shape != (4,):
             raise ValueError(f"Expected observation shape (4,), got {arr.shape}")
@@ -83,12 +105,37 @@ class StateDiscretizer:
         return self.flatten(self._bin_indices(arr, clip_counts=None))
 
     def encode_tuple(self, observation: np.ndarray) -> tuple[int, int, int, int]:
-        """Encode to bin indices, recording clipping statistics."""
+        """Mã hóa observation thành bộ 4 chỉ số bin và ghi nhận thống kê clipping.
+
+        Args:
+            observation: np.ndarray — vector trạng thái 4 chiều hữu hạn.
+
+        Workflow:
+            1. Kiểm tra shape (4,) và tính hữu hạn bằng _validate_observation().
+            2. Tăng bộ đếm _total_encoded lên 1.
+            3. Clip từng chiều vào [low, high], cập nhật _clipped_counts khi vượt biên,
+               và tra chỉ số bin bằng np.searchsorted().
+
+        Returns:
+            tuple[int, int, int, int] — bộ 4 chỉ số bin hợp lệ ứng với 4 chiều trạng thái.
+        """
         arr = self._validate_observation(observation)
         self._total_encoded += 1
         return self._bin_indices(arr, clip_counts=self._clipped_counts)
 
     def flatten(self, bin_indices: tuple[int, ...]) -> int:
+        """Nén bộ 4 chỉ số bin thành một chỉ số trạng thái phẳng duy nhất theo C-order.
+
+        Args:
+            bin_indices: tuple[int, ...] — bộ 4 chỉ số bin (b0, b1, b2, b3).
+
+        Workflow:
+            1. Kiểm tra độ dài bằng 4 và từng chỉ số nằm trong [0, n_bins).
+            2. Tích lũy theo công thức row-major: flat = flat * n_bins + idx.
+
+        Returns:
+            int — chỉ số trạng thái phẳng thuộc [0, num_states).
+        """
         if len(bin_indices) != 4:
             raise ValueError("bin_indices must have length 4")
         flat = 0
@@ -99,6 +146,18 @@ class StateDiscretizer:
         return flat
 
     def unflatten(self, state_index: int) -> tuple[int, int, int, int]:
+        """Giải nén chỉ số trạng thái phẳng C-order về lại bộ 4 chỉ số bin (b0, b1, b2, b3).
+
+        Args:
+            state_index: int — chỉ số trạng thái thường nằm trong [0, num_states).
+
+        Workflow:
+            1. Kiểm tra state_index thuộc [0, num_states); ngoài biên thì raise ValueError.
+            2. Lần lượt chia lấy dư và chia nguyên theo kích thước bin từ chiều cuối về chiều đầu.
+
+        Returns:
+            tuple[int, int, int, int] — bộ 4 chỉ số bin tương ứng với state_index.
+        """
         if state_index < 0 or state_index >= self._spec.num_states:
             raise ValueError("state_index out of ordinary bounds")
         rem = state_index
@@ -111,9 +170,34 @@ class StateDiscretizer:
         return (b0, b1, b2, b3)
 
     def encode(self, observation: np.ndarray) -> int:
+        """Mã hóa observation 4 chiều thành chỉ số trạng thái phẳng có ghi nhận clipping.
+
+        Args:
+            observation: np.ndarray — vector trạng thái 4 chiều hữu hạn.
+
+        Workflow:
+            1. Gọi encode_tuple(observation) để lượng tử hóa và cập nhật bộ đếm clipping.
+            2. Gọi flatten() để chuyển sang chỉ số nguyên duy nhất trong [0, num_states).
+
+        Returns:
+            int — chỉ số trạng thái phẳng thuộc [0, num_states).
+        """
         return self.flatten(self.encode_tuple(observation))
 
     def get_clipping_diagnostics(self) -> ClippingDiagnostics:
+        """Trả về ảnh chụp thống kê số lần và tỷ lệ clipping theo từng chiều trạng thái.
+
+        Args:
+            Không nhận tham số ngoài self.
+
+        Workflow:
+            1. Đọc tổng số lần mã hóa _total_encoded và danh sách _clipped_counts.
+            2. Tính tỷ lệ clipping mỗi chiều (0.0 nếu chưa mã hóa mẫu nào).
+            3. Đóng gói kết quả vào ClippingDiagnostics bất biến.
+
+        Returns:
+            ClippingDiagnostics — thống kê tổng quan về độ tràn biên trong quá trình encode.
+        """
         total = self._total_encoded
         rates = tuple((c / total) if total > 0 else 0.0 for c in self._clipped_counts)
         return ClippingDiagnostics(

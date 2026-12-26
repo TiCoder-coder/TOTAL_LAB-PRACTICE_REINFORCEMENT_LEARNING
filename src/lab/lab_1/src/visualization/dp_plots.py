@@ -25,6 +25,7 @@ def plot_planning_convergence(comparison: PlanningComparison) -> Figure:
         matplotlib.figure.Figure — gồm residual convergence (log scale) và
             computation cost comparison.
     """
+    vi = comparison.vi_result
     pi = comparison.pi_result
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.2))
 

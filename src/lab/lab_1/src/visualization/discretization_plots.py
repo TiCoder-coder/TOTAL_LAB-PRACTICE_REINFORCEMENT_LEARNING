@@ -6,6 +6,21 @@ from ..mdp.discretization import DiscretizationReport
 
 
 def plot_discretization(report: DiscretizationReport) -> Figure:
+    """Vẽ tổng quan 3 biểu đồ của bộ rời rạc hóa trạng thái CartPole-v1.
+
+    Args:
+        report: DiscretizationReport — bản tóm tắt lưới rời rạc hóa từ describe_discretization().
+
+    Workflow:
+        1. Tạo figure gồm 3 subplot đặt ngang.
+        2. Subplot 0: vẽ lưới 2D chiếu lên mặt phẳng cart_position × pole_angle từ các cạnh bin.
+        3. Subplot 1: vẽ vị trí các bin edges trên khoảng giá trị đã clip của cả 4 chiều.
+        4. Subplot 2: vẽ biểu đồ cột thang log so sánh tăng trưởng số trạng thái N = k^4.
+        5. Căn chỉnh bố cục bằng tight_layout() và trả về Figure.
+
+    Returns:
+        Figure — đối tượng Matplotlib Figure chứa 3 biểu đồ tổng quan rời rạc hóa.
+    """
     spec = report.spec
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.2))
 
@@ -45,7 +60,23 @@ def plot_discretization(report: DiscretizationReport) -> Figure:
 
 
 def plot_pole_angle_bins(report: DiscretizationReport) -> Figure:
-    """Show pole-angle bin boundaries on their own scale, without changing bins."""
+    """Vẽ chi tiết ranh giới và chỉ số các bin của chiều pole_angle theo cả thang radian và độ.
+
+    Args:
+        report: DiscretizationReport — bản tóm tắt lưới chứa spec.edges[2], spec.bins[2]
+            và độ rộng bin report.bin_widths[2].
+
+    Workflow:
+        1. Trích mảng cạnh bin edges và số bin của chiều pole_angle (chiều thứ 2).
+        2. Tô màu xen kẽ từng khoảng bin [low, high], gắn nhãn ID 0..n_bins-1 ở giữa mỗi ô
+           và vẽ đường dọc tại từng ranh giới edge.
+        3. Thiết lập trục X dưới theo đơn vị radian kèm độ rộng bin, và tạo trục X phụ
+           phía trên quy đổi trực tiếp sang đơn vị độ (degrees).
+        4. Gắn tiêu đề tổng và căn chỉnh bố cục bằng tight_layout().
+
+    Returns:
+        Figure — đối tượng Matplotlib Figure minh họa chi tiết các bin của pole_angle.
+    """
 
     edges = report.spec.edges[2]
     bin_count = report.spec.bins[2]

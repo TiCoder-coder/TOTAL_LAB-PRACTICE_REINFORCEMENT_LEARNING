@@ -14,7 +14,24 @@ from .state_discretizer import StateDiscretizer
 
 
 def build_discretizer(config: DiscretizationConfig) -> StateDiscretizer:
-    """Build a :class:`StateDiscretizer` and its fingerprint from config."""
+    """Khởi tạo bộ rời rạc hóa StateDiscretizer và mã băm định danh từ DiscretizationConfig.
+
+    Args:
+        config: DiscretizationConfig — cấu hình đã validate gồm tên chiều, đơn vị, số bin
+            và khoảng biên [low, high] cho 4 chiều trạng thái CartPole.
+
+    Workflow:
+        1. Sinh mảng bin edges bằng np.linspace(low, high, n_bins + 1) cho từng chiều và
+           kiểm tra toàn bộ cạnh đều hữu hạn, tăng nghiêm ngặt.
+        2. Tính tổng số trạng thái thường num_states = prod(config.bins) và gán
+           terminal_index = num_states làm sentinel hấp thụ riêng.
+        3. Serialize toàn bộ metadata lưới và danh sách edges bằng json.dumps(sort_keys=True),
+           băm SHA-256 tạo fingerprint duy nhất chống lệch cấu hình giữa sampling/model/eval.
+        4. Đóng gói DiscretizationSpec và khởi tạo StateDiscretizer.
+
+    Returns:
+        StateDiscretizer — bộ mã hóa/giải mã trạng thái rời rạc gắn kèm spec và fingerprint.
+    """
     edges_list = []
     for (low, high), n_bins in zip(config.ranges, config.bins):
         dim_edges = np.linspace(low, high, n_bins + 1, dtype=np.float64)
@@ -54,7 +71,20 @@ def build_discretizer(config: DiscretizationConfig) -> StateDiscretizer:
 
 
 def describe_discretization(discretizer: StateDiscretizer) -> DiscretizationReport:
-    """Summarize bin widths and state cardinality for reporting."""
+    """Tổng hợp báo cáo độ rộng bin và kích thước không gian trạng thái của bộ rời rạc hóa.
+
+    Args:
+        discretizer: StateDiscretizer — bộ rời rạc hóa đã khởi tạo từ build_discretizer().
+
+    Workflow:
+        1. Lấy DiscretizationSpec từ discretizer.
+        2. Tính độ rộng mỗi bin (edges[1] - edges[0]) cho cả 4 chiều trạng thái.
+        3. Lập bảng so sánh tăng trưởng số trạng thái N = b^4 tại các mốc b = 5, 10, 20.
+        4. Đóng gói kết quả kèm kích thước mảng giá trị (num_states + 1) vào DiscretizationReport.
+
+    Returns:
+        DiscretizationReport — bản tóm tắt cấu hình lưới dùng cho bảng báo cáo và biểu đồ.
+    """
     spec = discretizer.spec
     widths = tuple(float(e[1] - e[0]) for e in spec.edges)
     comparison = tuple((b, b**4) for b in (5, 10, 20))
