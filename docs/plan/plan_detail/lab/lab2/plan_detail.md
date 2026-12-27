@@ -3,10 +3,12 @@
 - **Motivation/Background**: Nhóm phát triển một phiên bản tích lũy theo thứ tự M01–M05.
 - **Purpose**: Chọn đúng hồ sơ theo mốc đang làm và kiểm tra điều kiện chuyển lượt.
 - **Overview Pipeline**: Nhật → Minh → Viên → Lạc → Thường → nghiệm thu.
-- **Detailed Plan**: Phạm vi, thứ tự thực hiện, kiểm chứng và bàn giao theo Master Plan v0.6.
+- **Detailed Plan**: Phạm vi, thứ tự thực hiện, kiểm chứng và bàn giao theo Master Plan v0.7.
 - **References**: [Master Plan](../../../plan_overview/lab/lab2/plan_overview.md) · [Quy trình](../../../../../.agents/rules/AGENT_AI.md) · [Quy chuẩn Markdown](../../../../../.agents/rules/MD_CONVENTION.md)
 - **Created**: 2026-12-22T16:46:55+07:00
-- **Last Updated**: 2026-12-22T16:46:55+07:00
+- **Last Updated**: 2026-12-27T16:03:16+07:00
+
+**Trạng thái** — DRAFT · PENDING_OWNER_REVIEW · NOT_RUN.
 
 ## Official assignment
 
@@ -34,3 +36,23 @@ Năm hồ sơ ở trạng thái **DRAFT · NOT_RUN** để từng người revie
 - [Ma trận truy vết](../../../plan_overview/lab/lab2/plan_overview.md#sec-17) quản lý 37 task. [Kế hoạch kiểm chứng](../../../plan_overview/lab/lab2/plan_overview.md#sec-15) định nghĩa 33 ca, trong đó một số ca dùng chung giữa các module.
 
 Khung hiện có tại [src/lab/lab_2](../../../../../src/lab/lab_2/README.md). Tên file Python và notebook trong các hồ sơ là thiết kế dự kiến.
+
+## Đối chiếu trước khi nhận việc
+
+Đọc [đề và mục tiêu](../../../plan_overview/lab/lab2/plan_overview.md#sec-01) → [hợp đồng dữ liệu](../../../plan_overview/lab/lab2/plan_overview.md#sec-04) → hồ sơ cá nhân → [kiểm chứng](../../../plan_overview/lab/lab2/plan_overview.md#sec-15) → [nghiệm thu](../../../plan_overview/lab/lab2/plan_overview.md#sec-19). Phân công giữ nguyên. Tham số, API, lệnh chạy và vị trí lưu chờ duyệt theo [DEC01–DEC08](../../../plan_overview/lab/lab2/plan_overview.md#sec-16).
+
+| Bên nhận | Phép thử ngay khi nhận | Khi chưa khớp |
+|---|---|---|
+| Minh | Từ H01 tạo hai env độc lập, đọc D01, dựng lại D02 | Nhật kiểm tra config, wrapper và phiên bản RNG |
+| Viên | Từ H02 thử phân phối hòa điểm, biên decay và history W = 2 | Minh kiểm tra F04–F05 trước training |
+| Lạc | Từ H03 tính lại V03, kiểm tra mốc D08 cuối và D09 | Viên xử lý sai target hoặc alias mảng |
+| Thường | Từ H04 so chuỗi action TC16, kiểm tra D09 hai trainer cùng schema | Giao lại chủ trainer sai, giữ riêng Q của từng lượt |
+| Nhóm | Từ FINAL tính lại một cặp K08, một cặp K09 và một cửa sổ trên mỗi hình | Truy D13 → D09/D10 → D07/D08 trước khi kết luận |
+
+Phiếu bàn giao ghi người giao và nhận, revision, cấu hình, lệnh, kết quả từng TC, output notebook, lỗi còn mở và quyết định nhận hay trả. Khi lỗi liên quan D01–D13, Nhật điều phối bên ghi và bên đọc kiểm tra lại ca phụ thuộc. Một mốc chỉ có tài liệu vẫn là NOT_RUN.
+
+## Bằng chứng cần tìm khi đọc bài
+
+- N02–N05 trình bày bản đồ, Q-table và hai lịch ε. N06–N09 minh họa sự khác nhau của hai target trên cùng dữ liệu và trả lời C01–C03.
+- N10–N12 dùng phiên đủ 20 khóa, tách training với greedy. N13–N14 trả lời C04–C05. N15 kết luận theo [ba mục tiêu Bài 1](../../../plan_overview/lab/lab2/plan_overview.md#evidence-b1). Nếu thiếu chuẩn đối chiếu, ghi rõ giới hạn của kết luận tối ưu.
+- Chỉ số trong PDF là yêu cầu học thuật. Năm seed, hai decay cụ thể, số episode, tie-break và cách bootstrap timeout thuộc thiết kế đề xuất của nhóm.

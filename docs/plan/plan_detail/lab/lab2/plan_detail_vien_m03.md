@@ -3,10 +3,10 @@
 - **Motivation/Background**: Lạc cần một kết quả tham chiếu để đối chiếu phép tính TD.
 - **Purpose**: Hoàn thành B01C, C01 và bàn giao H03 cho Lạc.
 - **Overview Pipeline**: H02 từ Minh → Viên → H03
-- **Detailed Plan**: Phạm vi, thứ tự thực hiện, kiểm chứng và bàn giao theo Master Plan v0.6.
+- **Detailed Plan**: Phạm vi, thứ tự thực hiện, kiểm chứng và bàn giao theo Master Plan v0.7.
 - **References**: [Master Plan](../../../plan_overview/lab/lab2/plan_overview.md) · [Quy trình](../../../../../.agents/rules/AGENT_AI.md) · [Quy chuẩn Markdown](../../../../../.agents/rules/MD_CONVENTION.md)
 - **Created**: 2026-12-22T16:46:55+07:00
-- **Last Updated**: 2026-12-22T16:46:55+07:00
+- **Last Updated**: 2026-12-27T16:03:16+07:00
 
 [Danh sách năm hồ sơ](plan_detail.md) · [Nhiệm vụ](../../../plan_overview/lab/lab2/plan_overview.md#sec-08) · [Kiểm thử](#tests) · [Nghiệm thu](#accept)
 
@@ -44,7 +44,7 @@
 | D05 · UpdateTrace | `transition`, `next_action`, `old_q`, `bootstrap_value`, `target`, `td_error`, `new_q` |
 | D06 · EpisodeResult | `episode`, `reward_sum`, `steps`, `terminated`, `truncated`, `outcome` |
 | D07 · TrainingRow | `run_key`, `result`, `epsilon_used` |
-| D08 · QDiagnostic | `episode`, `max_abs_delta`, `visits`, `distinct_pairs` |
+| D08 · QDiagnostic | `episode`, `q_snapshot`, `max_abs_delta`, `visits`, `distinct_pairs` |
 | D09 · TrainingResult | `run_key`, `config`, `seeds`, `q_table`, `history`, `q_diagnostics` |
 
 ## 3. Off-policy TD control
@@ -114,6 +114,13 @@ Tại mỗi mốc, so bảng hiện tại với bản sao ở mốc trước b�
 MD07 dùng V03 và một transition của lượt minh họa để giải thích off-policy. Ghi seed, decay và ngân sách của ví dụ. Nếu chưa quan sát được phần thưởng, ghi rõ giới hạn và dùng fixture cho phép tính tay, tách biệt với kết quả học.
 
 **Bằng chứng** — MD07 gồm công thức, phép thay số và lý do off-policy.
+
+### Kiểm chứng N07 và C01
+
+- Dựng D03 theo mục 04.4.2 từ cấu hình một decay và D02. Dùng hàm cập nhật của trainer để lấy D05 cho V03. Ghi state, action đã chọn, ô thực tế đến, old_q, bootstrap_value, target, td_error và new_q. Khi bị trượt vẫn ghi đúng cột đã chọn.
+- TC18–20 thử thêm goal và hole có cả hai cờ bật. Với timeout thuần khi tắt bootstrap, V03 cho 0.1. Dừng sau bước đó trong cả hai chế độ. TC25 thử E = 5, khoảng 2, đối chiếu mốc 2, 4, 5 bằng bản sao Q và visits.
+- C01 nối chuỗi reset → chọn ε-greedy → step → cập nhật → giảm ε cuối episode. Khi a′ thực tế có Q = 0.2 nhưng max = 0.8, target vẫn dùng 0.8 cho phần tương lai trước chiết khấu. Đây là lý do off-policy.
+- Dùng D08 vẽ tập hướng greedy cho mỗi ô hợp lệ, đánh dấu ô chưa thăm. Báo K10, K11 và tỷ lệ thắng đầu/cuối nếu đủ ngân sách demo. Thường dùng [cùng phép đo](../../../plan_overview/lab/lab2/plan_overview.md#evidence-b1) trên lưới chính thức. Không suy ra tối ưu từ một đường thắng.
 
 ## 4. Execution cost & failure handling
 

@@ -3,10 +3,10 @@
 - **Motivation/Background**: Minh cần biết kích thước Q và lịch seed trước khi xây dựng policy.
 - **Purpose**: Hoàn thành B01A và bàn giao H01 cho Minh.
 - **Overview Pipeline**: Thiết kế đã duyệt → Nhật → H01
-- **Detailed Plan**: Phạm vi, thứ tự thực hiện, kiểm chứng và bàn giao theo Master Plan v0.6.
+- **Detailed Plan**: Phạm vi, thứ tự thực hiện, kiểm chứng và bàn giao theo Master Plan v0.7.
 - **References**: [Master Plan](../../../plan_overview/lab/lab2/plan_overview.md) · [Quy trình](../../../../../.agents/rules/AGENT_AI.md) · [Quy chuẩn Markdown](../../../../../.agents/rules/MD_CONVENTION.md)
 - **Created**: 2026-12-22T16:46:55+07:00
-- **Last Updated**: 2026-12-22T16:46:55+07:00
+- **Last Updated**: 2026-12-27T16:03:16+07:00
 
 [Danh sách năm hồ sơ](plan_detail.md) · [Nhiệm vụ](../../../plan_overview/lab/lab2/plan_overview.md#sec-06) · [Kiểm thử](#tests) · [Nghiệm thu](#accept)
 
@@ -50,11 +50,11 @@
 | D05 · UpdateTrace | `transition`, `next_action`, `old_q`, `bootstrap_value`, `target`, `td_error`, `new_q` |
 | D06 · EpisodeResult | `episode`, `reward_sum`, `steps`, `terminated`, `truncated`, `outcome` |
 | D07 · TrainingRow | `run_key`, `result`, `epsilon_used` |
-| D08 · QDiagnostic | `episode`, `max_abs_delta`, `visits`, `distinct_pairs` |
+| D08 · QDiagnostic | `episode`, `q_snapshot`, `max_abs_delta`, `visits`, `distinct_pairs` |
 | D09 · TrainingResult | `run_key`, `config`, `seeds`, `q_table`, `history`, `q_diagnostics` |
 | D10 · EvaluationRow | `run_key`, `eval_index`, `env_seed`, `policy_seed`, `result` |
 | D11 · CurveSeries | `run_key`, `window`, `ending_episodes`, `win_rates` |
-| D12 · RunSummary | `key`, `phase`, `episodes`, `goals`, `holes`, `timeouts`, `mean_steps` |
+| D12 · RunSummary | `key`, `phase`, `first_episode`, `last_episode`, `episodes`, `reward_sum`, `goals`, `holes`, `timeouts`, `mean_steps` |
 | D13 · RunManifest | `schema_version`, `source_revision`, `working_tree_state`, `runtime_versions`, `config`, `environment`, `seed_schedules`, `artifacts`, `run_keys`, `status` |
 
 ## 3. Environment lifecycle
@@ -101,6 +101,13 @@ Từ một base_seed lập hai seed training và hai dãy seed evaluation cho m�
 
 **Bằng chứng** — TC33 chạy độc lập và H01 chạy đến N02.
 
+### Kiểm tra đầu ra H01
+
+1. N02 in bản đồ theo hàng, chú thích S, F, H, G và ánh xạ state = hàng × số cột + cột. Với cấu hình 4×4 dự kiến, kiểm tra 16 hàng Q và 4 cột theo thứ tự 0 trái, 1 xuống, 2 phải, 3 lên. Xác nhận từ runtime trước khi ghi nhận. Ghi horizon hiệu lực và reward terminal.
+2. Dùng env minh họa riêng, reset với các seed khác nhau và chọn cùng hướng từ S. Ghi cả hướng yêu cầu lẫn ô đến, hai cờ và reward. Mẫu nhỏ chỉ minh họa trượt. Nếu mọi mẫu trùng nhau, đối chiếu cấu hình trước khi suy luận.
+3. Thực hiện seed-v1 theo mục 04.4.2. TC24 dùng chuỗi action cố định khi chưa có policy. So lịch D02 và trace trước, sau khi thêm lượt demo. Đổi số episode đánh giá chỉ được ảnh hưởng độ dài phần đánh giá.
+4. TC33 tạo D08 giả có q_snapshot độc lập và D12 cho đoạn 2–4 gồm ba episode với một goal, một hole và một timeout. Kỳ vọng episodes = 3, reward_sum = 1. Từ chối sai shape, chỉ số âm và tổng outcome lệch. Không phụ thuộc trainer.
+
 ## 4. Execution cost & failure handling
 
 Với S ô và A action, đọc bản đồ tốn O(S), kiểm tra Q mẫu O(SA). Lịch cho J lượt đánh giá cần O(J) bộ nhớ. Nếu runtime không khớp, dừng trước H01 và lưu thông tin hai interpreter.
@@ -137,7 +144,7 @@ Mỗi ca dưới đây là dự kiến. Ghi kết quả thực tế, lệnh tái
 
 1. Chuẩn bị — Giữ nguyên seed và runtime.
 2. Thực hiện — Thêm một lượt minh họa trước training bằng RNG riêng.
-3. Đối chiếu — Trace training không đổi.
+3. Đối chiếu — Trace với action cố định và lịch D02 không đổi.
 
 ### [TC33](../../../plan_overview/lab/lab2/plan_overview.md#TC33) · Kiểm tra contracts độc lập
 

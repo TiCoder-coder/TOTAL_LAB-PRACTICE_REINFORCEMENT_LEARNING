@@ -6,7 +6,9 @@
 - **Detailed Plan**: 00–05 quản trị và hợp đồng chung, 06–10 nhiệm vụ cá nhân, 11–13 notebook và Git, 14–19 thực nghiệm và nghiệm thu.
 - **References**: Lab2.pdf trang 1–4, [quy trình](../../../../../.agents/rules/AGENT_AI.md), [quy chuẩn Markdown](../../../../../.agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-22T00:59:55+07:00
-- **Last Updated**: 2026-12-22T16:39:38+07:00
+- **Last Updated**: 2026-12-27T16:03:16+07:00
+
+**Trạng thái** — DRAFT · PENDING_OWNER_REVIEW · NOT_RUN.
 
 <a id="muc-luc"></a>
 
@@ -39,7 +41,7 @@
 
 | Trường | Giá trị |
 |---|---|
-| Mã tài liệu | RL-LAB2-PLAN-OVERVIEW · v0.6 |
+| Mã tài liệu | RL-LAB2-PLAN-OVERVIEW · v0.7 |
 | Tác giả và người chốt | Phạm Xuân Thường · ThuongFEAI |
 | Đã xác nhận | Một lượt triển khai mỗi người, bốn lần bàn giao, mỗi người tự viết source, test và notebook thuộc phạm vi mình |
 | Chờ review | Master Plan, tên file và API dự kiến, tham số, quy trình tích hợp |
@@ -70,7 +72,7 @@ Thường điều phối và duyệt thay đổi ảnh hưởng nhiều người
 
 ### 00.1. Phạm vi bàn giao
 
-Tài liệu dùng cho buổi chốt thiết kế trước khi năm người viết Plan Detail.
+Đọc cùng [bảng điều phối và năm hồ sơ cá nhân](../../../plan_detail/lab/lab2/plan_detail.md). Đối chiếu các quyết định còn mở trước khi khóa thiết kế.
 Mỗi người đọc mục 04 và 05 trước, sau đó đọc mục cá nhân, các cell tại mục 11 và bài kiểm tra ở mục 15.
 Khi có hai cách hiểu về một trường dữ liệu, ghi quyết định ở mục 16 trước khi đổi cả bên ghi lẫn bên đọc.
 
@@ -99,7 +101,7 @@ Nếu môi trường thực tế khác giả định, ghi phiên bản và thôn
 
 ## 01. Objectives & Requirements
 
-Theo Lab2.pdf (nằm cạnh thư mục repo), Agent cần học cách đi từ START đến GOAL và tránh hố. Mỗi người phải giải thích được cách trải nghiệm (s, a, r, s′) làm thay đổi Q[s,a] trong phần việc của mình.
+Theo Lab2.pdf, Agent cần học cách đi từ START đến GOAL và tránh hố. Mỗi người phải giải thích được cách trải nghiệm (s, a, r, s′) làm thay đổi Q[s,a] trong phần việc của mình.
 
 Năm thành viên làm lần lượt theo [phân công chính thức](#assignment). Mã B01A–B02C là mã nội bộ tách hai bài trong đề. C01–C05 chỉ năm câu hỏi trang 4.
 
@@ -130,7 +132,7 @@ Tỉ lệ thắng tăng và Q ổn định là mục tiêu cần kiểm tra. N�
 |---|---|---|
 | B01A | Bài 1, tr. 1–2 | Môi trường FrozenLake, cấu hình, metadata và ví dụ reset/step |
 | B01B | Bài 1, tr. 1–2 | Q khởi tạo bằng 0, ε bắt đầu bằng 1 và giảm sau mỗi episode |
-| B01C | Bài 1, tr. 1–2 | Q-learning, phép cập nhật, tỷ lệ thắng và độ ổn định của Q |
+| B01C | Bài 1, tr. 1–2 | Q-learning, đường đi, xu hướng thắng và độ ổn định Q theo [quy trình đo](#evidence-b1) |
 | B02A | Bài 2, tr. 2–3 | SARSA, trace tái sử dụng action và kết quả riêng |
 | B02B | Bài 2, tr. 2–3 | Đánh giá greedy và so sánh trên cùng trục khi is_slippery=True |
 | B02C | Bài 2, tr. 2–3 | Đối chiếu hai decay trong từng thuật toán |
@@ -138,7 +140,7 @@ Tỉ lệ thắng tăng và Q ổn định là mục tiêu cần kiểm tra. N�
 | C02 | Tr. 4 | Khác biệt giữa hai TD target |
 | C03 | Tr. 4 | Hệ quả của ε cao hoặc thấp qua xác suất và lịch giảm |
 | C04 | Tr. 4 | Rủi ro qua tỷ lệ rơi hố, về đích và timeout |
-| C05 | Tr. 4 | Giả thuyết và phép kiểm tra khi reward dao động |
+| C05 | Tr. 4 | Reward dao động mạnh hoặc không tăng, ba nguyên nhân kèm kiểm tra và cách khắc phục |
 
 ### 01.4. Mô hình bài toán
 
@@ -167,18 +169,30 @@ Cập nhật cột action đã chọn ngay cả khi Agent bị trượt sang hư
 Thống kê riêng từng seed trước khi tính trung bình. Nếu chỉ một seed đạt kết quả tốt, nêu rõ khoảng biến thiên.
 Khi không đủ bằng chứng phân biệt hai phương án, ghi nhận mức chênh lệch quan sát được và giới hạn của năm lần lặp.
 
+### 01.7. Đọc đề theo mạch học và đánh giá
+
+| S01 | Điều cần thể hiện | Nơi người chấm kiểm tra |
+|---|---|---|
+| A, tr. 1 | Nối ô với hàng Q, hướng với cột Q. Phân biệt khám phá với trượt và giải thích TD dùng một mẫu để cập nhật ước lượng hiện tại | N02–N06, C03 |
+| A và B, tr. 1–2 | Phân biệt hành vi lấy mẫu và hành động trong target. Giải thích vì sao bảng lớn dẫn tới ý tưởng xấp xỉ Q bằng mạng ở chương sau | N06–N09, C01–C02, N15 |
+| Bài 1, tr. 1–2 | Từ reset đến cập nhật cuối, giữ Q qua episode. Đối chiếu cả ba mục tiêu với dữ liệu chính thức | N03–N07 minh họa, N10–N11 và N15 kết luận |
+| Bài 2, tr. 2–3 | Bước 1–3 dùng D01, Q mới và siêu tham số. Bước 4–6 chọn, cập nhật, chuyển tiếp đúng a′ và lặp đủ ngân sách. Bước 7 đóng băng Q và đánh giá greedy | N01–N05, N08–N10, TC14–23 |
+| Bài 2 và C, tr. 2–4 | Hai đường học chung trục trên hồ trơn, thay decay trong từng thuật toán, phân tích rủi ro và chẩn đoán reward | N11–N14, [năm câu hỏi](#sec-17) |
+
+Đề cho 16 hoặc 64 ô. Nhóm đề xuất 4×4 cho so sánh chính, dùng 64 ô để thử kích thước động. Hình trang 1 gợi ý trực quan hóa policy. Sơ đồ buffer trang 3 không bổ sung bước replay vào vòng SARSA. Đồ thị trang 4 minh họa cách đặt các đường cạnh nhau, không đặt chuẩn reward âm hay yêu cầu Expected SARSA. Cấu hình ở mục 14 là lựa chọn của nhóm.
+
 [Trở về mục lục](#muc-luc)
 
 <a id="sec-02"></a>
 
 ## 02. Repository Audit
 
-Mốc khảo sát là lab1.v7 tại 6c69a98. Working tree đã có hai bản kế hoạch nháp, thay đổi README và các file giữ chỗ. Đây là mốc đọc source, chưa chốt nhánh triển khai.
+Mốc đối chiếu cấu trúc là `lab2.v1` tại `28ca720`. Kiểm tra lại HEAD và working tree khi nhận từng lượt. Nhánh tích hợp do nhóm quyết định.
 
 - [Khung Lab 2](../../../../../src/lab/lab_2/README.md) có config, src, notebook, __tests__ và reports/assets. Giữ thư mục trống bằng .gitkeep. Các file Python bên dưới là thiết kế dự kiến.
 - [Quy tắc audit](../../../../../.agents/rules/CODEBASE_AUDIT.md) yêu cầu đối chiếu trạng thái thật trước thay đổi nhiều file. Chưa xác minh kernel hay phiên bản thư viện cho Lab 2.
 - [Rule 011–012](../../../../rule_for_human%26AI/rule_code/rule_code.md) ghi COURSE_WORK/docs/plan-doc/plan_before_process/. Repo dùng docs/plan/plan_before_process/. Thường cần chốt đường dẫn áp dụng trước khi lập pre-process.
-- [Bản chi tiết ban đầu](../../../plan_detail/lab/lab2/plan_detail.md) được viết theo mốc cá nhân. Khi có khác biệt về phân công, dùng mục 05 của tài liệu này. Sau review mới tách năm Plan Detail.
+- [Bảng điều phối](../../../plan_detail/lab/lab2/plan_detail.md) dẫn tới năm hồ sơ M01–M05. Dùng mục 05 để đối chiếu trách nhiệm, mục 04 để kiểm tra giao diện.
 
 ### 02.1. Cây thư mục quan sát được trước implementation
 
@@ -377,7 +391,7 @@ Ví dụ khi chỉ đổi cửa sổ, Thường có thể tính lại đường 
 
 **EpisodeResult** gồm episode, reward_sum, steps, terminated, truncated, outcome. Với reward mặc định, nếu terminated thì phân biệt goal (+1) và hole (0). Chỉ timeout khi truncated mà không terminated. Giữ cả hai cờ gốc.
 
-**TrainingResult** gồm algorithm, config, seed, q_table, history và q_diagnostics. Mỗi dòng history gắn EpisodeResult với ε đã dùng. Diagnostics lưu mốc episode, mức thay đổi Q và số lượt thăm từng cặp (s,a). Khóa so sánh là (algorithm, decay, seed). Từ chối khóa trùng, dữ liệu không hữu hạn hoặc sai kích thước.
+**TrainingResult** gồm run_key, config, seeds, q_table, history và q_diagnostics. Mỗi dòng history gắn EpisodeResult với ε đã dùng. Diagnostics lưu mốc episode, mức thay đổi Q và số lượt thăm từng cặp (s,a). Khóa so sánh là (algorithm, decay_id, base_seed). Từ chối khóa trùng, dữ liệu không hữu hạn hoặc sai kích thước.
 
 **Quy tắc TD** dùng Q[s,a] ← Q[s,a] + α × (target − Q[s,a]). Nếu terminated, target = r kể cả khi hai cờ cùng bật. Đề xuất coi timeout là giới hạn ngoài của lượt chạy, vẫn tính giá trị kế tiếp rồi dừng. Với SARSA ở timeout, lấy mẫu a′ để tính target nhưng không gọi step thêm.
 
@@ -533,6 +547,7 @@ Viên và Lạc ghi chẩn đoán cho thuật toán của mình. Thường đọ
 
 ```text
 episode: int
+q_snapshot: float[S,A]
 max_abs_delta: float
 visits: int[S,A]
 distinct_pairs: int
@@ -593,7 +608,10 @@ Thường tạo dữ liệu cho Cả nhóm.
 ```text
 key: RunKey
 phase: enum
+first_episode: int
+last_episode: int
 episodes: int
+reward_sum: float
 goals: int
 holes: int
 timeouts: int
@@ -659,7 +677,7 @@ Chữ ký dưới đây là đề xuất phục vụ review. Các mảng do bên
 
 **Minh** · `summarize(history, window) -> CurveSeries`
 
-- Hành vi — Kiểm tra chỉ một RunKey, sắp theo episode rồi tính trung bình.
+- Hành vi — Yêu cầu một RunKey và thứ tự 1 đến E liên tục. Báo lỗi tại vị trí lệch đầu tiên trước khi tính trung bình.
 - Ràng buộc — Không nối cuối seed trước với đầu seed sau.
 
 **Viên** · `train_q_learning(env, config, seeds) -> TrainingResult`
@@ -706,9 +724,18 @@ Chữ ký dưới đây là đề xuất phục vụ review. Các mảng do bên
 
 - RuntimeReport mô tả môi trường đang mở notebook. Giữ riêng runtime_versions trong D13 để kiểm tra phiên đã sinh kết quả.
 - Mỗi base_seed trong D13 ánh xạ đến đúng một D02. Mỗi RunKey tham chiếu tệp training và evaluation của chính nó. Đường dẫn tương đối được giải từ thư mục manifest.
-- ComparisonSummary gồm bảng summaries theo (RunKey, phase) và bảng contrasts theo (phase, yếu tố cố định, seed, cặp phương án). Với training phải chỉ rõ khoảng episode khi so sánh.
+- ComparisonSummary gồm bảng summaries theo (RunKey, phase, first_episode, last_episode) và bảng contrasts theo (phase, khoảng episode, yếu tố cố định, seed, cặp phương án). Với training phải chỉ rõ khoảng episode khi so sánh.
 - D03 dùng decay_id dạng chuỗi chuẩn. Khi lọc bằng số, ánh xạ về ID theo sổ cấu hình. Không dùng so sánh gần đúng để gộp hai lịch khác nhau.
 - TC24 kiểm tra môi trường với lịch seed. TC28–29 kiểm tra ghép cặp. TC30 kiểm tra cả hai hình. TC31 áp dụng cho cả ba hàm đọc F10.
+
+#### 04.4.2. Quy tắc ghép dữ liệu từ H01 đến FINAL
+
+- F01 tạo D02 theo đề xuất seed-v1. Với mỗi seed gốc, dùng NumPy SeedSequence với entropy [base_seed, stream_id], lần lượt 0, 1, 2, 3 cho train_env, train_policy, eval_env, eval_policy. Sinh một uint32 mỗi luồng training và một vector dài evaluation_episodes mỗi luồng đánh giá. Đổi từng phần tử sang int khi lưu. Kiểm tra lại toàn lịch khi tải. Seed huấn luyện chỉ khởi tạo một lần mỗi lượt, policy dùng Generator riêng với PCG64. Tách demo khỏi phiên chính.
+- D13 giữ lưới đầy đủ. F09 chiếu về cấu hình cục bộ có đúng một decay và một base_seed. F06/F07 tự lập D03 từ tên thuật toán cố định, decay_id dạng chuỗi thập phân chuẩn (ví dụ "0.999") và D02.base_seed. Từ chối giá trị không khớp. F09 so D09.config với phép chiếu, không so trực tiếp tuple một phần tử với cả lưới.
+- D08 lưu bản sao độc lập của Q và visits sau cập nhật cuối mốc. Với E không chia hết khoảng đo, ghi thêm E đúng một lần. Dùng Q ban đầu toàn 0 làm mốc ngầm. D09.q_table phải bằng snapshot cuối. Trace D05 dùng tại bước kiểm tra hoặc demo qua hàm cập nhật nội bộ trả D05, tránh lưu toàn bộ transition của lưới.
+- F08 trả D06. F09 ghép phần tử thứ i của kết quả với hai seed ở vị trí i−1 cho eval_index = episode = i, bắt đầu từ 1. D12 có episodes = last_episode − first_episode + 1 và reward_sum bằng tổng D06.reward_sum trong đoạn, bằng goals với reward mặc định.
+- F09 ghi D09 và D10 riêng cho từng khóa dưới thư mục phiên mới. D13 lưu đường dẫn tương đối, kích thước và SHA-256 từng tệp. Khi tuần tự hóa JSON, biểu diễn mapping có khóa D03 bằng danh sách bản ghi khóa và giá trị, kiểm tra trùng trước khi dựng mapping. Gắn schema và giữ đủ độ chính xác float64.
+- D13 chuyển từ partial sang complete khi kiểm tra nội bộ đọc lại đủ lưới, checksum, schema, số dòng, D02, D08 và D10 thành công. Ghi manifest hoàn tất qua tệp tạm rồi đổi tên trong cùng thư mục. F10 dùng chung bộ kiểm tra nhưng API báo cáo chỉ nhận complete. Phiên lỗi giữ partial và ghi khóa lỗi. TC31 thử cả thiếu tệp lẫn sửa nội dung cùng kích thước.
 
 ### 04.5. Báo lỗi
 
@@ -954,7 +981,7 @@ Dùng RNG giả ép chọn từng phần tử của tập cực đại. Nếu lu
 
 `next_epsilon` → **ε kế** · F04 · N05 · [TC06–07](#TC06)
 
-Episode $e$ tính từ 1 dùng $\epsilon_e=\max(\epsilon_{min},\epsilon_1 d^{e-1})$. Ghi ε đang dùng vào history trước khi giảm. C03 đối chiếu hai lịch tại cùng số episode, cùng thuật toán và seed.
+Episode $e$ tính từ 1 dùng $\epsilon_e=\max(\epsilon_{min},\epsilon_1 d^{e-1})$. Ghi ε đang dùng vào history trước khi giảm. C03 tính hai lịch theo episode trước khi có trainer. N12 đối chiếu thực nghiệm theo cùng thuật toán và seed.
 
 **Miền dữ liệu** — ε đầu, hệ số nhân d và sàn.
 
@@ -1136,7 +1163,7 @@ train_q_learning(env, config, seeds)
             action ← choose_action(q, state, epsilon, rng)
             next_state, reward, terminated, truncated ← step(env, action)
             old ← q[state, action]
-            nếu terminated
+            nếu terminated hoặc (truncated và không config.bootstrap_on_timeout)
                 target ← reward
             ngược lại
                 target ← reward + gamma × max(q[next_state, :])
@@ -1177,7 +1204,7 @@ train_q_learning(env, config, seeds)
 
 **Phép cập nhật và thứ tự ghi** — Tính max trị tuyệt đối của hiệu hai bảng và số cặp đã thăm. Đọc đồng thời số cập nhật và tỉ lệ thắng trong cửa sổ cuối.
 
-**Kiểm chứng Q-learning** — N07 có bảng theo mốc và nhận xét trên từng seed.
+**Kiểm chứng Q-learning** — N07 có bảng theo mốc và nhận xét trên từng seed minh họa. N15 tổng hợp theo [ba mục tiêu](#evidence-b1).
 
 **Sai lệch** — Delta luôn bằng 0 vì snapshot là tham chiếu. Sao chép mảng khi lưu mốc, test bằng một thay đổi biết trước.
 
@@ -1301,7 +1328,7 @@ train_sarsa(env, config, seeds)
         lặp
             next_state, reward, terminated, truncated ← step(env, action)
             old ← q[state, action]
-            nếu terminated
+            nếu terminated hoặc (truncated và không config.bootstrap_on_timeout)
                 next_action ← None
                 target ← reward
             ngược lại
@@ -1439,6 +1466,8 @@ evaluate_greedy(env, q, seeds)
 
 | Reward | Terminated | Truncated | Outcome |
 |---:|---|---|---|
+| 1 | Có | Không | goal |
+| 0 | Có | Không | hole |
 | 1 | Có | Có | goal |
 | 0 | Có | Có | hole |
 | 0 | Không | Có | timeout |
@@ -1468,7 +1497,7 @@ Khóa lưới $2\times2\times5=20$ RunKey trước khi chạy. Một lần chạ
 run_one(key, config)
     kiểm tra key thuộc lưới đã duyệt
     schedule ← build_seed_schedule(key.base_seed, config.evaluation_episodes)
-    local_config ← bản cấu hình chỉ có decay của key
+    local_config ← bản cấu hình chỉ có decay và base_seed của key
     trainer ← hàm ứng với key.algorithm
     train_env ← make_env(local_config)
     thử
@@ -1484,14 +1513,14 @@ run_one(key, config)
     ghép từng EpisodeResult với key và seed tương ứng thành D10
     kiểm tra đủ episode và tính bất biến của Q
     ghi kết quả theo key
-    đánh dấu hoàn thành sau khi đọc lại thành công
+    xác nhận khóa sau kiểm tra nội bộ, giữ phiên partial cho đến khi đủ lưới
 ```
 
 #### Ví dụ kiểm tra chuỗi dữ liệu
 
 Với R01, xác nhận lần lượt các điểm sau trước khi nhân rộng.
 
-1. F03 trả metadata cho 4×4, giới hạn thực tế và seed gốc 0.
+1. F03 trả metadata cho 4×4. F01 tạo lịch D02 từ seed gốc 0.
 2. F04 trả ε đầu bằng 1, sau episode đầu giảm còn 0.999.
 3. F06 trả history mang đúng nhãn q_learning và đủ số dòng theo chế độ đang chạy.
 4. F08 chạy trên Q đã đóng băng. F09 ghép kết cục theo đúng lịch seed.
@@ -1629,6 +1658,7 @@ Các biểu thức dưới đây minh họa cách nối dữ liệu dự kiến.
 Nhật viết MD01 và CODE01. Tạo config từ F01 theo tham số đã duyệt, ghi phiên bản interpreter và đường dẫn kernel. Kiểm tra cấu hình trước khi gọi factory.
 
 ```python
+config = ExperimentConfig()
 runtime_report = get_runtime_report()
 ```
 
@@ -1700,9 +1730,11 @@ q_example = 0.2 + 0.5 * (q_target - 0.2)
 
 #### N07 · Training Q-learning & C01
 
-Viên dùng một cấu hình chỉ có một decay, ghi rõ seed và ngân sách. Với từng seed minh họa, tạo lại env và Q. Chọn cùng điều kiện cho hai phần để đối chiếu trace. Kết quả của lần chạy riêng không tính vào 20 RunKey chính thức.
+Với thiết kế dataclass, import replace từ dataclasses tại N07. Viên dùng một cấu hình chỉ có một decay, ghi rõ seed và ngân sách. Với từng seed minh họa, tạo lại env và Q. Chọn cùng điều kiện cho hai phần để đối chiếu trace. Kết quả của lần chạy riêng không tính vào 20 RunKey chính thức.
 
 ```python
+base_seed = config.base_seeds[0]
+local_config = replace(config, decays=(config.decays[0],), base_seeds=(base_seed,))
 schedule = build_seed_schedule(base_seed, local_config.evaluation_episodes)
 env = make_env(local_config)
 try:
@@ -1735,6 +1767,8 @@ sarsa_example = 0.2 + 0.5 * (sarsa_target - 0.2)
 Lạc dùng một cấu hình chỉ có một decay, ghi rõ seed và ngân sách. Với từng seed minh họa, tạo lại env và Q. Chọn cùng điều kiện cho hai phần để đối chiếu trace. Kết quả của lần chạy riêng không tính vào 20 RunKey chính thức.
 
 ```python
+base_seed = config.base_seeds[0]
+local_config = replace(config, decays=(config.decays[0],), base_seeds=(base_seed,))
 schedule = build_seed_schedule(base_seed, local_config.evaluation_episodes)
 env = make_env(local_config)
 try:
@@ -1750,7 +1784,7 @@ display(sarsa_demo.run_key, sarsa_demo.q_table)
 
 #### N10 · So sánh chính sách greedy
 
-Thường viết MD10 và CODE10. Chỉ định run_path tại đây. Kiểm tra manifest khớp config, runtime và metadata, đủ khóa và đúng phiên trước khi so sánh.
+Thường đối chiếu [ba mục tiêu](#evidence-b1) từ dữ liệu chính thức. Thường viết MD10 và CODE10. Chỉ định run_path tại đây. Kiểm tra manifest khớp config, runtime và metadata, đủ khóa và đúng phiên trước khi so sánh.
 
 ```python
 manifest = read_manifest(run_path)
@@ -1834,7 +1868,7 @@ Kích thước trên áp dụng cho ma trận đầy đủ đang đề xuất. N
 
 ## 12. Documentation Governance
 
-Sau khi duyệt Master Plan, mỗi người viết một Plan Detail dưới docs/plan/plan_detail/lab/lab2/. Tên đề xuất theo thứ tự M01–M05 là plan_detail_nhat_m01.md, plan_detail_minh_m02.md, plan_detail_vien_m03.md, plan_detail_lac_m04.md và plan_detail_thuong_m05.md.
+[Bảng điều phối](../../../plan_detail/lab/lab2/plan_detail.md) liên kết năm Plan Detail theo thứ tự bàn giao. Đối chiếu hồ sơ với quyết định đã duyệt trước khi bắt đầu từng lượt.
 
 Mỗi bản ghi nhiệm vụ, tiền điều kiện, file được sửa, giao diện, thứ tự làm, test, điều kiện dừng và bên nhận. Trước implementation, từng người lập pre-process theo trạng thái Git lúc đó. Áp dụng header bảy trường và cập nhật thời gian theo quy chuẩn. Mỗi tác giả đối chiếu README phần mình với code sau triển khai.
 
@@ -1854,11 +1888,11 @@ Mỗi bản ghi nhiệm vụ, tiền điều kiện, file được sửa, giao d
 
 | ID | Plan Detail | Pre-process dự kiến | Phạm vi |
 |---|---|---|---|
-| M01 | plan_detail_nhat_m01.md | pre_process_nhat_m01.md | T01.1–T01.5 |
-| M02 | plan_detail_minh_m02.md | pre_process_minh_m02.md | T02.1–T02.7 |
-| M03 | plan_detail_vien_m03.md | pre_process_vien_m03.md | T03.1–T03.8 |
-| M04 | plan_detail_lac_m04.md | pre_process_lac_m04.md | T04.1–T04.7 |
-| M05 | plan_detail_thuong_m05.md | pre_process_thuong_m05.md | T05.1–T05.10 |
+| M01 | [plan_detail_nhat_m01.md](../../../plan_detail/lab/lab2/plan_detail_nhat_m01.md) | pre_process_nhat_m01.md | T01.1–T01.5 |
+| M02 | [plan_detail_minh_m02.md](../../../plan_detail/lab/lab2/plan_detail_minh_m02.md) | pre_process_minh_m02.md | T02.1–T02.7 |
+| M03 | [plan_detail_vien_m03.md](../../../plan_detail/lab/lab2/plan_detail_vien_m03.md) | pre_process_vien_m03.md | T03.1–T03.8 |
+| M04 | [plan_detail_lac_m04.md](../../../plan_detail/lab/lab2/plan_detail_lac_m04.md) | pre_process_lac_m04.md | T04.1–T04.7 |
+| M05 | [plan_detail_thuong_m05.md](../../../plan_detail/lab/lab2/plan_detail_thuong_m05.md) | pre_process_thuong_m05.md | T05.1–T05.10 |
 
 ### 12.3. Mẫu nội dung theo loại tài liệu
 
@@ -1970,7 +2004,7 @@ Mỗi phiên chính thức cần truy được dữ liệu đã dùng khi ngư�
 | IN_PROGRESS → VERIFIED | Người thực hiện và reviewer | Đủ output và test, consumer xác nhận | Bằng chứng cũ mất hiệu lực nếu input đổi |
 | VERIFIED → ACCEPTED | Thường và nhóm | Đủ H01–H04, FINAL và bằng chứng kiểm tra theo mục 19 cho bản cuối | Đưa bản cũ về SUPERSEDED khi có phiên thay thế |
 
-Plan Detail chung hiện tại là bản tham khảo. Ghi quan hệ thay thế khi đủ năm bản cá nhân. Giữ nguyên lịch sử phê duyệt và phân biệt trạng thái của tài liệu với trạng thái chạy test.
+Khi giao diện thay đổi, đồng bộ bảng điều phối, hồ sơ bên giao và bên nhận cùng các ca kiểm tra phụ thuộc. Phân biệt duyệt thiết kế với nghiệm thu thực nghiệm.
 
 [Trở về mục lục](#muc-luc)
 
@@ -2178,6 +2212,26 @@ Không dùng R01 so với R12 để kết luận riêng về decay vì cả hai 
 - Cách đọc — Báo số cặp đã thăm cùng số state có thể ra quyết định.
 - Giới hạn — Không đòi hành động từ ô terminal hoặc ô không thể tới.
 
+<a id="evidence-b1"></a>
+
+#### 14.3.1. Bằng chứng cho ba mục tiêu Bài 1
+
+Báo riêng từng decay và seed ở N10–N11. N15 trả lời từng mục bằng quan sát, số liệu, giới hạn. N07 dùng cùng phép đo cho demo. Nếu kết quả yếu, giữ nguyên toàn bộ năm seed.
+
+| Mục tiêu | Dữ liệu và phép kiểm tra | Giới hạn kết luận |
+|---|---|---|
+| Tìm đường từ S tới G | Với mỗi Q cuối, vẽ tập argmax tại các ô quyết định, đánh dấu S/H/G và ô chưa thăm bằng visits. Tái hiện lượt greedy eval_index 1 theo D02, ghi state, hướng chọn, ô đến, reward và cờ cuối. Đối chiếu tổng với D10 kể cả khi thất bại | Một trace thành công không chứng minh tối ưu. Trượt có thể đưa cùng hành động đến các ô khác nhau |
+| Q hội tụ | Tính lại K10 từ D08 và K11 từ visits. Báo dãy toàn kỳ và ba khoảng cuối, số cặp được cập nhật trong mỗi khoảng, số state đổi tập argmax trên các hàng được thăm ở cả hai mốc. Ghi số lần đạt goal cùng khoảng | α cố định và trượt có thể duy trì dao động. Nếu bảng không đổi vì thiếu thăm hoặc chưa có reward, ghi thiếu bằng chứng. Không suy ra hội tụ lý thuyết từ đồ thị |
+| Tỷ lệ thắng tăng | So hai đoạn không giao nhau 1–500 và 19.501–20.000 theo từng khóa. Báo 100 × (cuối − đầu), trung bình, SD mẫu và số seed tăng, bằng, giảm. So với toàn bộ D11 để phát hiện tăng rồi giảm | Không yêu cầu tăng đều từng episode. Phân biệt biến thiên do ε khi học với điểm greedy cuối. Với demo cần E ≥ 2W để so hai cửa sổ độc lập về chỉ số |
+
+**Chuẩn đối chiếu tối ưu nếu nhóm muốn kiểm chứng mạnh hơn.** Ưu tiên mục tiêu discounted return của trainer với DEC02 bật và γ < 1. Chỉ dùng mô hình chuyển đã xác minh đúng bản đồ, xác suất trượt và reward cho khâu đối chiếu sau học. Không đưa mô hình vào trainer. Từ V bằng 0, lặp Bellman tối ưu với tổng theo mọi nhánh xác suất của r + γ × (1 − terminated) × V(s′), rồi lấy max theo action. Đánh giá policy greedy học được bằng cùng phép lặp nhưng lấy trung bình theo tập cực đại khi hòa. Giữ V terminal bằng 0. Ghi residual chuẩn vô cùng cho cả hai phép lặp và sai số chặn trên của khoảng cách tại S bằng tổng hai residual chia (1 − γ). Báo khoảng cách ước lượng, sai số và ngưỡng chấp nhận đã chốt trước khi xem kết quả. Nếu thiếu mô hình hoặc chưa đạt độ chính xác, ghi “chưa xác minh tối ưu”. Tỷ lệ thắng trong giới hạn H là phép đo riêng.
+
+#### 14.3.2. Kiểm tra chéo kết quả chính thức
+
+- Với cấu hình mục 14, mỗi khóa có 20 mốc D08, 19.501 điểm D11 và 1.000 dòng D10. Đối chiếu điểm đầu và cuối D11 với hai đoạn D12 tương ứng. Báo tổng và trung bình reward từng phase cùng ba tỷ lệ và mean_steps.
+- Tạo D12 cho toàn bộ training, đầu kỳ, cuối kỳ và toàn bộ greedy. Với từng khoảng, K08 có 10 cặp và K09 có 10 cặp. Tổng hợp riêng từng nhóm năm hiệu, ghi đơn vị điểm phần trăm. Dải ±1 SD mô tả độ phân tán giữa seed, không phải khoảng tin cậy.
+- N13 tính thêm hiệu tỷ lệ hố và timeout cùng chiều với K08. Ba hiệu goal, hole, timeout phải cộng thành 0 trước làm tròn. SARSA tính cả hậu quả của khám phá trong target nên đôi khi tránh đường rủi ro. Cả hai vẫn chịu trượt. Reward mặc định cho 0 ở cả hố lẫn timeout nên không thể bảo đảm SARSA ít rơi hố hơn.
+
 ### 14.4. Ví dụ đối chiếu độc lập
 
 Giả sử 10 lượt đánh giá có 6 goal, 3 hole và 1 timeout. Khi đó nhóm có 60% thắng, 30% hố và 10% hết giờ.
@@ -2312,7 +2366,7 @@ V02 · Minh
 
 1. Chuẩn bị — Hàng [0, 1, 1, 0], ε = 0.
 2. Thực hiện — Điều khiển RNG lấy lần lượt hai cực đại.
-3. Đối chiếu — Chỉ 1 hoặc 2 có thể được chọn.
+3. Đối chiếu — Chọn lần lượt 1 rồi 2, không chọn 0 hay 3.
 
 <a id="TC10"></a>
 
@@ -2440,7 +2494,7 @@ V05 · Thường
 
 V06 · Thường
 
-1. Chuẩn bị — Tạo snapshot Q và lịch seed đánh giá.
+1. Chuẩn bị — Tạo snapshot Q và lịch seed đánh giá. Dùng hàng có cực đại duy nhất để bắt lỗi chọn action khi ε = 0.
 2. Thực hiện — Chạy evaluation rồi so từng phần tử.
 3. Đối chiếu — Q giữ nguyên và đúng số episode.
 
@@ -2462,7 +2516,7 @@ V07 · Nhật
 
 1. Chuẩn bị — Giữ nguyên seed và runtime.
 2. Thực hiện — Thêm một lượt minh họa trước training bằng RNG riêng.
-3. Đối chiếu — Trace training không đổi.
+3. Đối chiếu — Trace với action cố định và lịch D02 không đổi.
 
 <a id="TC25"></a>
 
@@ -2553,6 +2607,16 @@ V01 · Nhật
 1. Chuẩn bị — Chỉ dùng F01–F03, D01 có 16 state và 4 action.
 2. Thực hiện — Kiểm tra transition với action 3, sau đó thử action 4 và state 16.
 3. Đối chiếu — Nhận mẫu hợp lệ, từ chối từng chỉ số ngoài miền và nêu trường sai. Test không import policy, trainer hoặc runner.
+
+#### Kiểm tra bổ sung trong các ca hiện có
+
+| Ca | Tình huống và kết quả bắt buộc |
+|---|---|
+| TC01, TC24 | Dùng action cố định để kiểm tra hai env trước H01. So cả lịch D02, thử thay số lượt đánh giá, hai seed training giữ nguyên. Đối chiếu runtime thực với cấu hình |
+| TC18–20 | F06 và F07 thử cả goal và hole đúng horizon, giữ hai cờ, target chỉ r. Với timeout thuần và bootstrap tắt, Q mới bằng 0.1 cho fixture V03/V04, không chọn thêm a′ |
+| TC25 | E = 5, khoảng đo 2, có mốc 2, 4, 5. Sửa Q cuối trong bản thử không làm đổi mốc 4. Tính lại K10 và tổng visits tại từng mốc |
+| TC27–29 | Từ chối cả chuỗi 2,1,3 và thiếu episode cuối khi biết E. Thử đảo thứ tự RunKey, kết quả sau ghép theo khóa giữ nguyên |
+| TC30–32 | Tính tay một cửa sổ mỗi hình, so D11 và SD. Tái tạo một lượt D10 bằng Q cuối. Đối chiếu đủ ba mục tiêu Bài 1 và năm câu C trong bản lưu |
 
 ### 15.2. Quy tắc báo cáo test
 
@@ -2767,7 +2831,7 @@ Thường viết MD14.
 Sau khi duyệt Master Plan, mỗi thành viên đi qua cùng một chu trình trong lượt của mình.
 
 1. Đọc phiên bản tích lũy và đối chiếu đầu vào ở mục 05.
-2. Viết Plan Detail theo phạm vi được giao và trình duyệt.
+2. Rà lại Plan Detail theo phạm vi được giao và trình duyệt.
 3. Ghi pre-process trên trạng thái thực tế, xác nhận trước implementation.
 4. Hoàn thành source, test, notebook và tự review. Ghi kết quả và giới hạn.
 5. Chuyển phiên bản đã kiểm tra cho đúng người kế tiếp. M05 trình FINAL.
@@ -2881,17 +2945,9 @@ Trước khi nhóm xác nhận hoàn thành, ghi lại các mục sau bằng d�
 - Notebook đã lưu output, hai hình, bảng theo seed và đường dẫn nguồn.
 - Bằng chứng từng phần đã kiểm tra tại bốn mốc và FINAL.
 
-### 19.3. Lịch sử quyết định
+### 19.3. Truy vết trước khi nghiệm thu
 
-| Phiên bản | Nội dung | Phạm vi phê duyệt |
-|---|---|---|
-| v0.2 | Ghi nhận phân công và khung 20 mục | Đã chốt vai trò |
-| v0.3 | Mở rộng nhiệm vụ, kiểu dữ liệu, luồng notebook, kiểm thử và nghiệm thu | Đã thay thế bằng v0.4 |
-| v0.4 | Đặc tả theo vai trò, truy vết file–API–cell–test, vòng đời và nghiệm thu | Đã thay thế bằng v0.5 |
-| v0.5 | REV-01–REV-10 · 36 nhiệm vụ, đặc tả kỹ thuật, truy vết và nghiệm thu | Đã thay thế bằng v0.6 |
-| v0.6 | 37 task, bốn bàn giao tuần tự, N00–N15, TC33 | Đã chốt phân công, chờ review tài liệu |
-
-Sau khi Master Plan được duyệt, từng thành viên dùng mục cá nhân và checklist 18.1 để viết Plan Detail. Việc duyệt tài liệu chưa phải bằng chứng rằng một module đã chạy.
+Mỗi kết luận ở N15 dẫn về câu hỏi, khóa chạy, khoảng episode và bảng hoặc hình có thể tính lại. Ghi riêng mức đạt mục tiêu học thuật và trạng thái kiểm tra kỹ thuật.
 
 ### 19.4. Biên bản nghiệm thu theo mốc
 
@@ -2933,9 +2989,9 @@ Nếu bước 2 thất bại, tạm giữ kết luận so sánh và kiểm tra F
 
 ## Danh mục nguồn tham chiếu
 
-Số trang tính từ 1 theo thứ tự trang PDF. Hai PDF nằm ở thư mục cha của repo trong workspace hiện tại.
+Số trang tính từ 1 theo thứ tự trang PDF. S01 là bản đề do người học cung cấp. S02 là tài liệu bổ trợ theo danh mục của nhóm, cần kiểm tra lại trang khi có bản gốc.
 
-| Mã | Nguồn đã đối chiếu | Nội dung sử dụng |
+| Mã | Nguồn tham chiếu | Nội dung sử dụng |
 |---|---|---|
 | S01 | Lab2.pdf · tr. 1–2 | Mục tiêu, FrozenLake, Bài 1, yêu cầu so sánh Bài 2 |
 | S01 | Lab2.pdf · tr. 2–3 | Thứ tự chọn a′ trong SARSA và đánh giá greedy |
@@ -2948,7 +3004,7 @@ Số trang tính từ 1 theo thứ tự trang PDF. Hai PDF nằm ở thư mục 
 | E03 | [NumPy Generator](https://numpy.org/doc/stable/reference/random/generator.html) | RNG cho policy và ví dụ tái lập |
 | E04 | [Matplotlib fill_between](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.fill_between.html) | Dải dao động giữa seed |
 | R01 | [Workflow](../../../../../.agents/rules/AGENT_AI.md) | Quyền duyệt và bàn giao |
-| R02 | [Quy tắc kiến trúc](../../../../rule_for_human%26AI/architecture_rule/architecture_rule.md) | Phân tầng và phạm vi thay đổi |
+| R02 | [Quy tắc kiến trúc](../../../../rule_for_human%26AI/architecture_rule/architecture_rule.md) | Tài liệu ghi UAV_DATA_PIPELINE, cần xác nhận phạm vi trước khi áp dụng cho RL |
 | R03 | [Quy chuẩn notebook](../../../../../.agents/rules/NOTEBOOK_HEADER_CONVENTION.md) | Header, liên kết và cách chạy |
 | R04 | [Master Plan tham khảo](../lab1/plan_overview.md) | Cấu trúc điều phối nhóm |
 

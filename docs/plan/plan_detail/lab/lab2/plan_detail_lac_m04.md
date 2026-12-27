@@ -3,10 +3,10 @@
 - **Motivation/Background**: Thường cần hai trainer có cùng giao diện nhưng chọn target theo hai quy tắc khác nhau.
 - **Purpose**: Hoàn thành B02A, C02 và bàn giao H04 cho Thường.
 - **Overview Pipeline**: H03 từ Viên → Lạc → H04
-- **Detailed Plan**: Phạm vi, thứ tự thực hiện, kiểm chứng và bàn giao theo Master Plan v0.6.
+- **Detailed Plan**: Phạm vi, thứ tự thực hiện, kiểm chứng và bàn giao theo Master Plan v0.7.
 - **References**: [Master Plan](../../../plan_overview/lab/lab2/plan_overview.md) · [Quy trình](../../../../../.agents/rules/AGENT_AI.md) · [Quy chuẩn Markdown](../../../../../.agents/rules/MD_CONVENTION.md)
 - **Created**: 2026-12-22T16:46:55+07:00
-- **Last Updated**: 2026-12-22T16:46:55+07:00
+- **Last Updated**: 2026-12-27T16:03:16+07:00
 
 [Danh sách năm hồ sơ](plan_detail.md) · [Nhiệm vụ](../../../plan_overview/lab/lab2/plan_overview.md#sec-09) · [Kiểm thử](#tests) · [Nghiệm thu](#accept)
 
@@ -44,7 +44,7 @@
 | D05 · UpdateTrace | `transition`, `next_action`, `old_q`, `bootstrap_value`, `target`, `td_error`, `new_q` |
 | D06 · EpisodeResult | `episode`, `reward_sum`, `steps`, `terminated`, `truncated`, `outcome` |
 | D07 · TrainingRow | `run_key`, `result`, `epsilon_used` |
-| D08 · QDiagnostic | `episode`, `max_abs_delta`, `visits`, `distinct_pairs` |
+| D08 · QDiagnostic | `episode`, `q_snapshot`, `max_abs_delta`, `visits`, `distinct_pairs` |
 | D09 · TrainingResult | `run_key`, `config`, `seeds`, `q_table`, `history`, `q_diagnostics` |
 
 ## 3. On-policy TD control
@@ -95,7 +95,7 @@ Khởi tạo Q và RNG theo RunKey. Chọn action đầu bên trong mỗi episod
 
 [B02A](../../../plan_overview/lab/lab2/plan_overview.md#T04-6) · F07 · N09 · TC18–20
 
-Với T bước kết thúc tự nhiên, có T lần chọn action. Timeout thuần cần T+1 lần chọn để tính bootstrap cuối, nhưng chỉ T lần step. Khi cả hai cờ bật, dùng T lần chọn. Bắt đầu episode sau bằng action mới.
+Với DEC02 bật và T bước kết thúc tự nhiên, có T lần chọn action. Timeout thuần cần T+1 lần chọn để tính bootstrap cuối, nhưng chỉ T lần step. Khi cả hai cờ bật, dùng T lần chọn. Bắt đầu episode sau bằng action mới.
 
 **Bằng chứng** — Trace mô tả cả số action chọn và số step thật.
 
@@ -106,6 +106,13 @@ Với T bước kết thúc tự nhiên, có T lần chọn action. Timeout thu�
 MD09 so V04 với V03 khi a′ thấp hơn cực đại và khi a′ bằng cực đại. Nêu khả năng giá trị học phản ánh chi phí khám phá. Để kết luận về mức an toàn cho phần đánh giá có đủ dữ liệu tại N13.
 
 **Bằng chứng** — MD09 nêu hệ quả đối với chiến lược học và ví dụ số.
+
+### Kiểm chứng N09 và C02
+
+- Ghi trace D05 hai bước. Với TC16, policy giả cấp 0, 2, 1. Bước đầu thực thi 0, chọn 2 trước khi ghi Q. Bước sau thực thi 2 rồi kết thúc tự nhiên. Action 1 phải còn nguyên trong hàng đợi. Thử lại với self-loop để phát hiện chọn a′ sau khi sửa Q.
+- TC18–20 kiểm tra cả hai cờ cùng bật cho đích và hố. Nếu timeout thuần và tắt bootstrap, dùng r, không lấy a′, V04 cho 0.1. Nếu bật, chọn thêm đúng một lần nhưng không step. TC25 thử mốc 2, 4, 5 khi E = 5 và khoảng 2, đối chiếu q_snapshot với visits.
+- C02 đặt hai phép cập nhật cạnh nhau, cùng Q cũ, r, γ và α. Q-learning dùng max, SARSA dùng Q của a′ theo hành vi. Nêu trường hợp bằng nhau khi a′ cực đại và khi terminal. Với ε dương, hành động khám phá có thể kéo giảm target SARSA, ảnh hưởng lựa chọn đường đi. N13 kiểm tra bằng tỷ lệ hố, goal và timeout.
+- Đối chiếu bảy bước SARSA trang 3. H04 bàn giao bước 1–6 cùng D09 mới. Bước 7 do Thường thực hiện qua F08 trên Q đóng băng.
 
 ## 4. Execution cost & failure handling
 

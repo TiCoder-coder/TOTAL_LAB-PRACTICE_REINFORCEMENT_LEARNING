@@ -3,10 +3,10 @@
 - **Motivation/Background**: Nhóm cần kết luận có thể truy về từng seed, lượt đánh giá và đường học.
 - **Purpose**: Hoàn thành B02B, B02C, C04, C05 và bàn giao FINAL cho Nhóm nghiệm thu.
 - **Overview Pipeline**: H04 từ Lạc → Thường → FINAL
-- **Detailed Plan**: Phạm vi, thứ tự thực hiện, kiểm chứng và bàn giao theo Master Plan v0.6.
+- **Detailed Plan**: Phạm vi, thứ tự thực hiện, kiểm chứng và bàn giao theo Master Plan v0.7.
 - **References**: [Master Plan](../../../plan_overview/lab/lab2/plan_overview.md) · [Quy trình](../../../../../.agents/rules/AGENT_AI.md) · [Quy chuẩn Markdown](../../../../../.agents/rules/MD_CONVENTION.md)
 - **Created**: 2026-12-22T16:46:55+07:00
-- **Last Updated**: 2026-12-22T16:46:55+07:00
+- **Last Updated**: 2026-12-27T16:03:16+07:00
 
 [Danh sách năm hồ sơ](plan_detail.md) · [Nhiệm vụ](../../../plan_overview/lab/lab2/plan_overview.md#sec-10) · [Kiểm thử](#tests) · [Nghiệm thu](#accept)
 
@@ -54,7 +54,7 @@
 | D09 · TrainingResult | `run_key`, `config`, `seeds`, `q_table`, `history`, `q_diagnostics` |
 | D10 · EvaluationRow | `run_key`, `eval_index`, `env_seed`, `policy_seed`, `result` |
 | D11 · CurveSeries | `run_key`, `window`, `ending_episodes`, `win_rates` |
-| D12 · RunSummary | `key`, `phase`, `episodes`, `goals`, `holes`, `timeouts`, `mean_steps` |
+| D12 · RunSummary | `key`, `phase`, `first_episode`, `last_episode`, `episodes`, `reward_sum`, `goals`, `holes`, `timeouts`, `mean_steps` |
 | D13 · RunManifest | `schema_version`, `source_revision`, `working_tree_state`, `runtime_versions`, `config`, `environment`, `seed_schedules`, `artifacts`, `run_keys`, `status` |
 
 ## 3. Experimental protocol
@@ -140,6 +140,15 @@ Tính tỷ lệ rơi hố theo từng cặp cùng điều kiện. Nếu tỷ l�
 Chạy từ kernel mới theo N00–N15. Mở lại bản lưu, đối chiếu một cặp tỷ lệ với D10 và một điểm trên mỗi hình với D07. Ghi revision, lệnh, phiên bản, giới hạn, test chưa đạt và khóa bị thiếu. Chỉ trình FINAL khi có đủ bằng chứng.
 
 **Bằng chứng** — N15 và FINAL qua kiểm tra từ kernel mới.
+
+### Trình tự kiểm tra từ H04 đến N15
+
+1. F09 chiếu cấu hình, tạo D03 và ghép D10 theo mục 04.4.2. Đọc lại từng khóa bằng kiểm tra nội bộ trước khi công bố complete. TC31 thử thiếu file, sai checksum và manifest partial. F10 phải từ chối cả ba.
+2. N10 kiểm tra 20 khóa, mỗi khóa 20 mốc Q, 20.000 D07 và 1.000 D10. Tạo D12 cho training toàn kỳ, episode 1–500, 19.501–20.000 và greedy toàn kỳ. In tổng reward, trung bình reward, goal, hole, timeout và mean_steps. So reward_sum với goals.
+3. N11–N12 tính K08 và K09 theo từng khoảng, mỗi hiệu ứng có hai nhóm năm cặp. Báo trung bình, SD mẫu, số cặp tăng, hòa và giảm. Mỗi đường có 19.501 mốc. Kiểm tra x = 500, 10.250, 20.000 từ đúng 500 dòng D07 kết thúc tại x. Dải ±1 SD giữa seed không biểu diễn khoảng tin cậy.
+4. N13 giải thích SARSA có thể phản ánh chi phí khám phá qua a′, trong khi max giả định khai thác ở bước kế. Cả hai vẫn chịu trượt. Tính hiệu tỷ lệ hố, đích, timeout cùng chiều, tổng phải bằng 0 trước làm tròn. Báo riêng training và greedy, kể cả khi dữ liệu trái kỳ vọng.
+5. N14 trả lời cả reward dao động mạnh và không tăng. Với nhiễu do trượt, xem tỷ lệ theo seed và tăng mẫu đánh giá nếu được duyệt. Với khám phá lệch, xem visits và so hai decay. Với lỗi TD, kiểm tra V03–V05 và Q qua reset, sửa nguyên nhân đã tái hiện rồi chạy lại khóa ảnh hưởng. Báo phép đo lại theo [mục 17.2](../../../plan_overview/lab/lab2/plan_overview.md#sec-17).
+6. N15 đối chiếu [đường đi, ổn định Q và xu hướng thắng](../../../plan_overview/lab/lab2/plan_overview.md#evidence-b1). Tái hiện eval_index 1 từ D02 và Q cuối, so D10. Kết luận theo từng decay, ghi mức xác minh tối ưu và giới hạn năm seed. Liên hệ việc thay bảng bằng hàm xấp xỉ Q khi số trạng thái lớn.
 
 ## 4. Execution cost & failure handling
 

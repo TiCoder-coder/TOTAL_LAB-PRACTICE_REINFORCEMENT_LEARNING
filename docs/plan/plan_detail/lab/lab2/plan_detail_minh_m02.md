@@ -3,10 +3,10 @@
 - **Motivation/Background**: Hai trainer cần cùng quy tắc lựa chọn action và cùng định dạng history.
 - **Purpose**: Hoàn thành B01B, C03 và bàn giao H02 cho Viên.
 - **Overview Pipeline**: H01 từ Nhật → Minh → H02
-- **Detailed Plan**: Phạm vi, thứ tự thực hiện, kiểm chứng và bàn giao theo Master Plan v0.6.
+- **Detailed Plan**: Phạm vi, thứ tự thực hiện, kiểm chứng và bàn giao theo Master Plan v0.7.
 - **References**: [Master Plan](../../../plan_overview/lab/lab2/plan_overview.md) · [Quy trình](../../../../../.agents/rules/AGENT_AI.md) · [Quy chuẩn Markdown](../../../../../.agents/rules/MD_CONVENTION.md)
 - **Created**: 2026-12-22T16:46:55+07:00
-- **Last Updated**: 2026-12-22T16:46:55+07:00
+- **Last Updated**: 2026-12-27T16:03:16+07:00
 
 [Danh sách năm hồ sơ](plan_detail.md) · [Nhiệm vụ](../../../plan_overview/lab/lab2/plan_overview.md#sec-07) · [Kiểm thử](#tests) · [Nghiệm thu](#accept)
 
@@ -108,6 +108,18 @@ Chuyển outcome thành chỉ báo về đích, cộng cửa sổ đầu rồi t
 
 **Bằng chứng** — N05 nhận đúng E − W + 1 điểm cho mỗi đường theo seed.
 
+### Bảng kiểm N04–N05 và C03
+
+| Tình huống | Kỳ vọng độc lập |
+|---|---|
+| Q toàn 0, ε bất kỳ | Bốn xác suất đều 0.25 nếu DEC01 dùng uniform_max |
+| Hàng [0,1,1,0], ε = 0.2 | [0.05, 0.45, 0.45, 0.05]. TC09 ép chọn từng cực đại khi ε = 0 |
+| ε đầu 1, sàn 0.05 | Với d = 0.999, episode 2.995 còn khoảng 0.050012 và 2.996 dùng 0.05. Với d = 0.9999, episode 20.000 dùng khoảng 0.135335 |
+
+C03 giải thích ε lớn kéo dài khiến agent tiếp tục chọn hướng kém dù Q đã phân biệt được. ε quá nhỏ sớm có thể khiến agent ít thử đường khác khi reward thưa. Cả hai dùng ε cho hành vi, SARSA còn dùng a′ lấy mẫu trong target. Khi ε = 0 vẫn có thể hòa điểm và trượt. N05 minh họa bằng xác suất và lịch, N12 mới dùng số liệu học.
+
+TC27 từ chối thứ tự 2,1,3. F05 kiểm tra tính liên tục từ 1, bên có ngân sách E kiểm tra cả episode cuối. Phân biệt đoạn ngắn hợp lệ với lượt chính thức bị thiếu dữ liệu.
+
 ## 4. Execution cost & failure handling
 
 Khởi tạo Q tốn O(SA). Chọn action tốn O(A) để tìm đủ cực đại. Với E episode, rolling sum tốn O(E) thời gian và lưu E − W + 1 điểm. Nếu history thiếu dòng, trả lỗi kèm RunKey thay vì nội suy.
@@ -168,7 +180,7 @@ Mỗi ca dưới đây là dự kiến. Ghi kết quả thực tế, lệnh tái
 
 1. Chuẩn bị — Hàng [0, 1, 1, 0], ε = 0.
 2. Thực hiện — Điều khiển RNG lấy lần lượt hai cực đại.
-3. Đối chiếu — Chỉ 1 hoặc 2 có thể được chọn.
+3. Đối chiếu — Chọn lần lượt 1 rồi 2, không chọn 0 hay 3.
 
 ### [TC26](../../../plan_overview/lab/lab2/plan_overview.md#TC26) · Cửa sổ tối thiểu
 
