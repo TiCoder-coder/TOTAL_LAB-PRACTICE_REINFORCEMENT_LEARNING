@@ -7,7 +7,9 @@ def test_default_config_is_deterministic():
     first = ExperimentConfig()
     second = ExperimentConfig()
     assert first == second
-    assert first.seed >= 0
+    assert first.base_seeds
+    assert all(type(seed) is int and seed >= 0 for seed in first.base_seeds)
+    assert len(set(first.base_seeds)) == len(first.base_seeds)
 
 
 def test_config_declares_frozenlake_environment():
