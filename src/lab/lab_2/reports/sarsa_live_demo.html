@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lab 2 · SARSA Live Interactive Demo (FrozenLake-v1)</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f1f5f9; --muted: #94a3b8;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  body { margin: 0; padding: 24px; background: var(--bg); color: var(--text); display: flex; justify-content: center; }
+  .wrap { width: 100%; max-width: 1020px; }
+  .header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+  .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 700; }
+  h1 { margin: 4px 0 0; font-size: 24px; }
+  .sub { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+  .layout { display: grid; grid-template-columns: 440px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .tile {
+    aspect-ratio: 1; border-radius: 12px; border: 2px solid var(--border);
+    padding: 8px; display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .tile.S { background: linear-gradient(145deg, #166534, #14532d); }
+  .tile.F { background: linear-gradient(145deg, #1e3a5f, #172554); }
+  .tile.H { background: linear-gradient(145deg, #7f1d1d, #450a0a); }
+  .tile.G { background: linear-gradient(145deg, #ca8a04, #854d0e); }
+  .tile.active { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,.35); transform: scale(1.03); }
+  .tile.active.goal-hit { border-color: #4ade80; box-shadow: 0 0 0 4px rgba(74,222,128,.45); }
+  .tile.active.hole-hit { border-color: #f87171; box-shadow: 0 0 0 4px rgba(248,113,113,.45); }
+  .tile-top { display: flex; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,.78); font-weight: 700; }
+  .tile-arrow { font-size: 26px; text-align: center; line-height: 1; font-weight: 800; color: rgba(255,255,255,.88); }
+  .tile-q { font-size: 11px; text-align: center; color: rgba(255,255,255,.72); }
+  .agent-badge {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 34px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); pointer-events: none;
+    animation: pop .2s ease;
+  }
+  @keyframes pop { from { transform: scale(.7); } to { transform: scale(1); } }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+  button, select {
+    background: #0f172a; color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; cursor: pointer; font-weight: 600;
+  }
+  button.primary { background: #0284c7; border-color: #38bdf8; }
+  button:hover { filter: brightness(1.15); }
+  .speed { display: flex; align-items: center; gap: 6px; margin-left: auto; font-size: 12.5px; color: var(--muted); }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .kpi { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+  .kpi .v { font-size: 20px; font-weight: 800; color: var(--accent); }
+  .kpi .l { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .status-banner { padding: 10px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 600; margin-bottom: 14px; background: #0f172a; border: 1px solid var(--border); }
+  .status-banner.goal { background: rgba(22,163,74,.2); border-color: #4ade80; color: #bbf7d0; }
+  .status-banner.hole { background: rgba(220,38,38,.2); border-color: #f87171; color: #fecaca; }
+  .log { max-height: 290px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; background: #0f172a; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 7px 9px; border-bottom: 1px solid #1e293b; text-align: left; }
+  th { position: sticky; top: 0; background: #1e293b; color: var(--muted); }
+  tr.cur { background: rgba(56,189,248,.18); }
+  .slip { color: #fbbf24; font-weight: 700; }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <div class="eyebrow">Lab 02 · M04 · SARSA Interactive Live Player</div>
+      <h1>Agent SARSA di chuyển thực tế trên FrozenLake-v1 (4×4 Slippery)</h1>
+      <div class="sub">Chạy trực tiếp từ Q-table đã huấn luyện (5,000 episodes · sarsa, decay=0.999, seed=0)</div>
+    </div>
+    <div>
+      <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">Chọn ván mẫu thật:</label>
+      <select id="epSelect"></select>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <div class="grid" id="grid"></div>
+      <div class="controls">
+        <button class="primary" id="playBtn">▶ Chạy</button>
+        <button id="prevBtn">◀ Lùi</button>
+        <button id="nextBtn">Tiến ▶</button>
+        <button id="resetBtn">↺ Reset</button>
+        <div class="speed">
+          <span>Tốc độ</span>
+          <input type="range" id="speedRange" min="150" max="1000" step="50" value="450" />
+        </div>
+      </div>
+      <div class="legend">
+        <span>🟩 <b>S</b>: Xuất phát</span>
+        <span>🟦 <b>F</b>: Băng</span>
+        <span>🟥 <b>H</b>: Hố (Thua)</span>
+        <span>🟨 <b>G</b>: Đích (+1)</span>
+        <span>🤖: Agent</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="kpis">
+        <div class="kpi"><div class="v" id="kStep">0</div><div class="l">Bước hiện tại (t)</div></div>
+        <div class="kpi"><div class="v" id="kState">0</div><div class="l">Ô đang đứng (s)</div></div>
+        <div class="kpi"><div class="v" id="kReward">0.0</div><div class="l">Reward nhận được</div></div>
+      </div>
+      <div class="status-banner" id="banner">Bấm ▶ Chạy để xem agent SARSA bước từ S tới G.</div>
+      <div class="log">
+        <table>
+          <thead><tr><th>t</th><th>s → s'</th><th>Yêu cầu (a)</th><th>Trượt băng?</th><th>Reward</th></tr></thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {"map_rows": ["SFFF", "FHFH", "FFFH", "HFFG"], "q_table": [[0.3669, 0.3107, 0.3039, 0.3156], [0.2201, 0.1459, 0.1607, 0.2958], [0.2798, 0.2249, 0.2033, 0.2258], [0.0815, 0.0276, 0.0268, 0.1839], [0.408, 0.2892, 0.2701, 0.229], [0.0, 0.0, 0.0, 0.0], [0.1155, 0.1523, 0.2508, 0.0993], [0.0, 0.0, 0.0, 0.0], [0.2511, 0.2929, 0.2762, 0.4218], [0.3304, 0.4908, 0.2887, 0.2887], [0.5118, 0.3824, 0.267, 0.2636], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [0.3469, 0.4341, 0.6256, 0.4994], [0.5987, 0.8296, 0.6386, 0.592], [0.0, 0.0, 0.0, 0.0]], "episodes": [{"seed": 101, "outcome": "goal", "length": 28, "steps": [{"t": 0, "state": 0, "action": null, "next_state": 0, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 1, "state": 0, "action": 0, "next_state": 0, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 2, "state": 0, "action": 0, "next_state": 4, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 3, "state": 4, "action": 0, "next_state": 4, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 4, "state": 4, "action": 0, "next_state": 0, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 5, "state": 0, "action": 0, "next_state": 4, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 6, "state": 4, "action": 0, "next_state": 8, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 7, "state": 8, "action": 3, "next_state": 4, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 8, "state": 4, "action": 0, "next_state": 8, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 9, "state": 8, "action": 3, "next_state": 9, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 10, "state": 9, "action": 1, "next_state": 10, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 11, "state": 10, "action": 0, "next_state": 14, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 12, "state": 14, "action": 1, "next_state": 14, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 13, "state": 14, "action": 1, "next_state": 13, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 14, "state": 13, "action": 2, "next_state": 9, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 15, "state": 9, "action": 1, "next_state": 13, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 16, "state": 13, "action": 2, "next_state": 14, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 17, "state": 14, "action": 1, "next_state": 14, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 18, "state": 14, "action": 1, "next_state": 14, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 19, "state": 14, "action": 1, "next_state": 14, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 20, "state": 14, "action": 1, "next_state": 14, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 21, "state": 14, "action": 1, "next_state": 14, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 22, "state": 14, "action": 1, "next_state": 13, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 23, "state": 13, "action": 2, "next_state": 13, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 24, "state": 13, "action": 2, "next_state": 9, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 25, "state": 9, "action": 1, "next_state": 10, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 26, "state": 10, "action": 0, "next_state": 14, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 27, "state": 14, "action": 1, "next_state": 14, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 28, "state": 14, "action": 1, "next_state": 15, "reward": 1.0, "outcome": "goal", "slipped": true}]}, {"seed": 109, "outcome": "goal", "length": 9, "steps": [{"t": 0, "state": 0, "action": null, "next_state": 0, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 1, "state": 0, "action": 0, "next_state": 4, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 2, "state": 4, "action": 0, "next_state": 8, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 3, "state": 8, "action": 3, "next_state": 9, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 4, "state": 9, "action": 1, "next_state": 13, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 5, "state": 13, "action": 2, "next_state": 13, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 6, "state": 13, "action": 2, "next_state": 13, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 7, "state": 13, "action": 2, "next_state": 14, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 8, "state": 14, "action": 1, "next_state": 14, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 9, "state": 14, "action": 1, "next_state": 15, "reward": 1.0, "outcome": "goal", "slipped": true}]}, {"seed": 111, "outcome": "goal", "length": 15, "steps": [{"t": 0, "state": 0, "action": null, "next_state": 0, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 1, "state": 0, "action": 0, "next_state": 0, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 2, "state": 0, "action": 0, "next_state": 0, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 3, "state": 0, "action": 0, "next_state": 0, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 4, "state": 0, "action": 0, "next_state": 4, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 5, "state": 4, "action": 0, "next_state": 0, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 6, "state": 0, "action": 0, "next_state": 4, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 7, "state": 4, "action": 0, "next_state": 8, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 8, "state": 8, "action": 3, "next_state": 9, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 9, "state": 9, "action": 1, "next_state": 8, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 10, "state": 8, "action": 3, "next_state": 4, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 11, "state": 4, "action": 0, "next_state": 8, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 12, "state": 8, "action": 3, "next_state": 9, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 13, "state": 9, "action": 1, "next_state": 13, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 14, "state": 13, "action": 2, "next_state": 14, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 15, "state": 14, "action": 1, "next_state": 15, "reward": 1.0, "outcome": "goal", "slipped": true}]}, {"seed": 100, "outcome": "hole", "length": 12, "steps": [{"t": 0, "state": 0, "action": null, "next_state": 0, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 1, "state": 0, "action": 0, "next_state": 0, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 2, "state": 0, "action": 0, "next_state": 0, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 3, "state": 0, "action": 0, "next_state": 0, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 4, "state": 0, "action": 0, "next_state": 4, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 5, "state": 4, "action": 0, "next_state": 4, "reward": 0.0, "outcome": "running", "slipped": false}, {"t": 6, "state": 4, "action": 0, "next_state": 8, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 7, "state": 8, "action": 3, "next_state": 8, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 8, "state": 8, "action": 3, "next_state": 8, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 9, "state": 8, "action": 3, "next_state": 9, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 10, "state": 9, "action": 1, "next_state": 10, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 11, "state": 10, "action": 0, "next_state": 6, "reward": 0.0, "outcome": "running", "slipped": true}, {"t": 12, "state": 6, "action": 2, "next_state": 7, "reward": 0.0, "outcome": "hole", "slipped": false}]}], "training_episodes": 5000, "run_key": "sarsa | decay=0.999 | seed=0"};
+const ARROWS = ["←", "↓", "→", "↑"];
+const NAMES = ["Left (←)", "Down (↓)", "Right (→)", "Up (↑)"];
+const TILES = DATA.map_rows.join("").split("");
+
+let epIdx = 0, stepIdx = 0, timer = null;
+
+const epSelect = document.getElementById("epSelect");
+DATA.episodes.forEach((ep, i) => {
+  const opt = document.createElement("option");
+  const tag = ep.outcome === "goal" ? "✅ TỚI ĐÍCH G" : "💥 RƠI HỐ H";
+  opt.value = i;
+  opt.textContent = `Ván ${i+1} (seed=${ep.seed}) — ${tag} (${ep.length} bước)`;
+  epSelect.appendChild(opt);
+});
+
+function bestAction(s) {
+  const row = DATA.q_table[s];
+  let best = 0;
+  for (let i = 1; i < row.length; i++) if (row[i] > row[best]) best = i;
+  return { idx: best, val: row[best] };
+}
+
+function render() {
+  const ep = DATA.episodes[epIdx];
+  const cur = ep.steps[stepIdx];
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  for (let s = 0; s < 16; s++) {
+    const t = TILES[s];
+    const div = document.createElement("div");
+    let cls = `tile ${t}`;
+    if (cur.next_state === s) {
+      cls += " active";
+      if (cur.outcome === "goal") cls += " goal-hit";
+      if (cur.outcome === "hole") cls += " hole-hit";
+    }
+    div.className = cls;
+    const ba = bestAction(s);
+    const arrowText = (t === "H") ? "☠" : (t === "G" ? "🏁" : ARROWS[ba.idx]);
+    const qText = (t === "H" || t === "G") ? (t === "G" ? "Goal +1" : "Terminal 0") : `maxQ=${ba.val.toFixed(2)}`;
+    div.innerHTML = `
+      <div class="tile-top"><span>${t}</span><span>s=${s}</span></div>
+      <div class="tile-arrow">${arrowText}</div>
+      <div class="tile-q">${qText}</div>
+      ${cur.next_state === s ? '<div class="agent-badge">🤖</div>' : ''}
+    `;
+    grid.appendChild(div);
+  }
+
+  document.getElementById("kStep").textContent = `${cur.t} / ${ep.length}`;
+  document.getElementById("kState").textContent = `s = ${cur.next_state}`;
+  document.getElementById("kReward").textContent = cur.reward.toFixed(1);
+
+  const banner = document.getElementById("banner");
+  banner.className = "status-banner" + (cur.outcome === "goal" ? " goal" : (cur.outcome === "hole" ? " hole" : ""));
+  if (stepIdx === 0) {
+    banner.textContent = "Đang ở ô xuất phát S (s=0). Bấm ▶ Chạy hoặc Tiến ▶ để xem từng bước.";
+  } else if (cur.outcome === "goal") {
+    banner.textContent = `🎉 THÀNH CÔNG! Agent SARSA đã đi tới đích G (s=15) sau ${cur.t} bước, nhận Reward = +1.0.`;
+  } else if (cur.outcome === "hole") {
+    banner.textContent = `💥 Rơi xuống hố H (s=${cur.next_state}) ở bước ${cur.t} do mặt băng trơn (is_slippery=True).`;
+  } else {
+    const slipTxt = cur.slipped ? " (bị trượt băng lệch hướng!)" : " (đi đúng hướng yêu cầu)";
+    banner.textContent = `Bước ${cur.t}: từ ô ${cur.state} chọn ${NAMES[cur.action]} → sang ô ${cur.next_state}${slipTxt}.`;
+  }
+
+  const tbody = document.getElementById("logBody");
+  tbody.innerHTML = "";
+  ep.steps.slice(1).forEach((st, i) => {
+    const tr = document.createElement("tr");
+    if (i + 1 === stepIdx) tr.className = "cur";
+    tr.innerHTML = `
+      <td>${st.t}</td>
+      <td>${st.state} → <b>${st.next_state}</b></td>
+      <td>${NAMES[st.action]}</td>
+      <td class="${st.slipped ? 'slip' : ''}">${st.slipped ? 'Trượt' : 'Không'}</td>
+      <td>${st.reward.toFixed(1)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function stopPlay() {
+  if (timer) { clearInterval(timer); timer = null; }
+  document.getElementById("playBtn").textContent = "▶ Chạy";
+}
+
+function startPlay() {
+  const ep = DATA.episodes[epIdx];
+  if (stepIdx >= ep.steps.length - 1) stepIdx = 0;
+  stopPlay();
+  document.getElementById("playBtn").textContent = "⏸ Tạm dừng";
+  const delay = 1150 - Number(document.getElementById("speedRange").value);
+  timer = setInterval(() => {
+    if (stepIdx < DATA.episodes[epIdx].steps.length - 1) {
+      stepIdx++;
+      render();
+    } else {
+      stopPlay();
+    }
+  }, delay);
+}
+
+document.getElementById("playBtn").onclick = () => timer ? stopPlay() : startPlay();
+document.getElementById("nextBtn").onclick = () => { stopPlay(); if (stepIdx < DATA.episodes[epIdx].steps.length - 1) { stepIdx++; render(); } };
+document.getElementById("prevBtn").onclick = () => { stopPlay(); if (stepIdx > 0) { stepIdx--; render(); } };
+document.getElementById("resetBtn").onclick = () => { stopPlay(); stepIdx = 0; render(); };
+document.getElementById("speedRange").oninput = () => { if (timer) startPlay(); };
+epSelect.onchange = () => { stopPlay(); epIdx = Number(epSelect.value); stepIdx = 0; render(); };
+
+render();
+</script>
+</body>
+</html>

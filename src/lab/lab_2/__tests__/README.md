@@ -16,4 +16,6 @@ Bổ sung M02: [policies/tests/test_epsilon_greedy.py](../src/policies/tests/tes
 
 Bổ sung M03: [test Q-learning](test_q_learning.py) kiểm tra V03, self-loop, gamma 0, terminal/timeout, epsilon, Q qua reset và snapshot; [test workflow](test_q_learning_workflow.py) kiểm tra checkpoint/resume (kể cả ngắt giữa episode và lỗi ghi file), khóa writer, run hoàn tất, trace thật, artifact hỏng và tương thích history cũ nếu artifact local tồn tại. Các lượt train trong test chỉ dùng ngân sách ngắn, không phải lượt demo 20.000 episode.
 
+Bổ sung M04: [test SARSA](test_sarsa.py) kiểm tra đầy đủ `TC14–TC20` và `TC25` (fixture V04 với `a'=1` → `0.19` và `a'=2` → `0.46`, không chọn lại `a'`, self-loop đọc Q trước khi ghi, action mới sau reset, đích/hố, timeout có/không bootstrap và tính tái lập). Chạy: `python -m pytest -q -p no:cacheprovider src/lab/lab_2/__tests__/test_sarsa.py --import-mode=importlib`.
+
 Kết quả review hiện tại: **72 passed, 1 failed** cho toàn Lab 2 với `--import-mode=importlib`. Lỗi kế thừa ở [test cấu hình H01](../config/tests/test_experiment_config.py) gọi `ExperimentConfig.seed` trong khi config có `base_seeds`; chưa sửa ngoài phạm vi Viên.
