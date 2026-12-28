@@ -46,7 +46,8 @@
 | Gate | Lệnh / Phạm vi | Kết quả |
 |---|---|---|
 | H03 (Viên) | `python -m pytest -q -p no:cacheprovider src/lab/lab_2/__tests__/test_q_learning.py src/lab/lab_2/__tests__/test_q_learning_workflow.py --import-mode=importlib` | **35 passed, 1 skipped** |
-| M04 SARSA (`TC14–TC20`, `TC25`) | `python -m pytest -v -p no:cacheprovider src/lab/lab_2/__tests__/test_sarsa.py --import-mode=importlib` | **16 passed** (`0.68s`) |
+| M04 SARSA (`TC14–TC20`, `TC25`, artifact & renderer) | `python -m pytest -v -p no:cacheprovider src/lab/lab_2/__tests__/test_sarsa.py --import-mode=importlib` | **17 passed** (`0.75s`) |
+| Demo 20.000 episode (`run_sarsa_demo.py`) | `experiments/runs/20261228_035435_688472_sarsa_demo/` (`manifest`, `history.jsonl`, `diagnostics.jsonl`, `q_table.npz`, `trace.json`, `checkpoints/last.npz`, `best.npz`, `logs/training.log`) | Đạt (~26s, checksum LF/CRLF safe) |
 | Fixture V04 (`N08`) | `a'=1` → `target=0.18, td_error=-0.02, new_q=0.19`; `a'=2` → `target=0.72, td_error=0.52, new_q=0.46` | Đạt |
 | Notebook `N08–N09` | Chạy sạch `N01` + `N08` + `N09`, lưu HTML output; `N00–N07` giữ nguyên source & output của H01–H03 | Đạt (không error output) |
 

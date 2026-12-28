@@ -8,7 +8,7 @@
 - **Created**: 2026-12-27T16:11:21+07:00
 - **Last Updated**: 2026-12-28T07:28:37+07:00
 
-[Notebook](lab2_frozenlake.ipynb) có N00–N09. Chọn kernel Python với [requirements](../requirements.txt), chạy các cell theo thứ tự. Source N00–N05 của Nhật/Minh và N06–N07 của Viên giữ nguyên; N08–N09 thuộc Lạc (M04 SARSA: kiểm chứng V04, chạy `train_sarsa` độc lập 5.000 episode với trace 2 bước và đối chiếu C02).
+[Notebook](lab2_frozenlake.ipynb) có N00–N09. Chọn kernel Python với [requirements](../requirements.txt), chạy các cell theo thứ tự. Source N00–N05 của Nhật/Minh và N06–N07 của Viên giữ nguyên; N08–N09 thuộc Lạc (M04 SARSA: kiểm chứng V04 bằng `sarsa_renderer.py`, N09 đọc artifact run 20.000 episode `experiments/runs/20261228_035435_688472_sarsa_demo/` kèm bản đồ lưới 4×4 mũi tên policy, trace 2 bước và phân tích C02).
 
 N01–N02 dùng [HTML visualization](../src/html_visualize/README.md). N06–N07 dùng [renderer Q-learning riêng](../src/algorithms/q_learning_renderer.py), kế thừa stylesheet và hàm bảng chung. N06 trình bày V03; N07 đọc run qua [loader](../src/algorithms/run_q_learning_demo.py), hiển thị K10/K11, Q-table, bản đồ greedy, goal rate và trace C01 nếu có. Jupyter có thể cần Trust Notebook để hiển thị CSS đã lưu.
 

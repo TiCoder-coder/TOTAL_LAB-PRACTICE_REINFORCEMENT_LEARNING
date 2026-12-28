@@ -1,0 +1,34 @@
+[
+  {
+    "transition": {
+      "state": 0,
+      "action": 3,
+      "reward": 0,
+      "next_state": 0,
+      "terminated": false,
+      "truncated": false
+    },
+    "next_action": 2,
+    "old_q": 0.0,
+    "bootstrap_value": 0.0,
+    "target": 0.0,
+    "td_error": 0.0,
+    "new_q": 0.0
+  },
+  {
+    "transition": {
+      "state": 0,
+      "action": 2,
+      "reward": 0,
+      "next_state": 0,
+      "terminated": false,
+      "truncated": false
+    },
+    "next_action": 3,
+    "old_q": 0.0,
+    "bootstrap_value": 0.0,
+    "target": 0.0,
+    "td_error": 0.0,
+    "new_q": 0.0
+  }
+]

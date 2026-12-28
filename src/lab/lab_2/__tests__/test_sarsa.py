@@ -287,3 +287,35 @@ def test_validation_rejects_bad_inputs_without_mutating_q():
         train_sarsa(env, ExperimentConfig(), seeds)
     with pytest.raises(ValueError, match="matching base seed"):
         train_sarsa(env, demo_config(base_seeds=(1,)), seeds)
+
+
+def test_sarsa_demo_artifact_save_load_and_resume_consistency(tmp_path):
+    from src.lab.lab_2.src.algorithms.run_sarsa_demo import load_sarsa_demo, run_demo
+    from src.lab.lab_2.src.algorithms.sarsa_renderer import render_sarsa_training, render_sarsa_update
+
+    full_dir = run_demo(tmp_path / "full", training_episodes=40, checkpoint_every=20)
+    manifest, history, diagnostics, q_full, trace_pair = load_sarsa_demo(full_dir)
+
+    assert manifest["status"] == "completed"
+    assert len(history) == 40
+    assert len(trace_pair) == 2
+    assert trace_pair[0]["next_action"] == trace_pair[1]["transition"]["action"]
+
+    # Verify LF/CRLF normalization keeps checksum valid even if history.jsonl has CRLF
+    hist_path = full_dir / "metrics" / "history.jsonl"
+    hist_path.write_bytes(hist_path.read_bytes().replace(b"\n", b"\r\n"))
+    load_sarsa_demo(full_dir)
+
+    # Verify corrupted artifact fails checksum validation
+    hist_path.write_text(hist_path.read_text(encoding="utf-8") + "corrupt\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="checksum mismatch"):
+        load_sarsa_demo(full_dir)
+
+    # Verify HTML renderers produce valid sections for N08 and N09
+    q_v04 = np.zeros((16, 4), dtype=np.float64)
+    q_v04[14, 2] = 0.2
+    q_v04[10] = [0.1, 0.2, 0.8, 0.3]
+    tr1 = _update_sarsa(q_v04.copy(), Transition(14, 2, 0.0, 10, False, False), 1, 0.5, 0.9, True)
+    tr2 = _update_sarsa(q_v04.copy(), Transition(14, 2, 0.0, 10, False, False), 2, 0.5, 0.9, True)
+    assert "N08 SARSA Theory" in render_sarsa_update(tr1, tr2)
+    assert "N09 SARSA Training" in render_sarsa_training(manifest, history, diagnostics, q_full, trace_pair)

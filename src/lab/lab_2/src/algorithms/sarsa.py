@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from copy import deepcopy
+from dataclasses import asdict
 from math import isfinite
 
 import numpy as np
@@ -115,6 +117,9 @@ def train_sarsa(
     config: ExperimentConfig,
     seeds: SeedSchedule,
     trace_observer: Callable[[UpdateTrace], bool] | None = None,
+    *,
+    episode_callback: Callable[[dict], None] | None = None,
+    resume_state: dict | None = None,
 ) -> TrainingResult:
     """Huấn luyện một lượt SARSA (on-policy TD control), giữ nguyên Q và RNG qua các episode.
 
@@ -165,8 +170,51 @@ def train_sarsa(
     diagnostics: list[QDiagnostic] = []
     previous_q = q.copy()
     trace_done = False
+    completed = 0
 
-    for episode in range(1, config.training_episodes + 1):
+    if resume_state is not None:
+        if resume_state["config"] != asdict(config) or resume_state["seeds"] != asdict(seeds):
+            raise ValueError("resume config or seeds disagree")
+        completed = resume_state["completed"]
+        if type(completed) is not int or not 0 <= completed <= config.training_episodes:
+            raise ValueError("invalid resume episode")
+        q = np.array(resume_state["q"], dtype=np.float64, copy=True)
+        visits = np.array(resume_state["visits"], dtype=np.int64, copy=True)
+        previous_q = np.array(resume_state["previous_q"], dtype=np.float64, copy=True)
+        if q.shape != (n_states, n_actions) or visits.shape != q.shape or previous_q.shape != q.shape:
+            raise ValueError("resume array shape mismatch")
+        history = list(resume_state["history"])
+        diagnostics = list(resume_state["diagnostics"])
+        if len(history) != completed:
+            raise ValueError("resume history length mismatch")
+        epsilon = resume_state["epsilon"]
+        rng.set_state(resume_state["policy_rng"])
+        if completed and resume_state.get("env_rng") is not None:
+            env.unwrapped.np_random.bit_generator.state = deepcopy(resume_state["env_rng"])
+        trace_done = bool(resume_state.get("trace_done", False))
+
+    def _snapshot(episode_num: int) -> dict:
+        env_rng = (
+            deepcopy(env.unwrapped.np_random.bit_generator.state)
+            if episode_num and hasattr(env, "unwrapped") and hasattr(env.unwrapped, "np_random")
+            else None
+        )
+        return {
+            "config": asdict(config),
+            "seeds": asdict(seeds),
+            "completed": episode_num,
+            "q": q,
+            "visits": visits,
+            "previous_q": previous_q,
+            "epsilon": epsilon,
+            "history": history,
+            "diagnostics": diagnostics,
+            "policy_rng": rng.get_state(),
+            "env_rng": env_rng,
+            "trace_done": trace_done,
+        }
+
+    for episode in range(completed + 1, config.training_episodes + 1):
         observation, _ = env.reset(seed=seeds.train_env_seed) if episode == 1 else env.reset()
         state = _state_index(observation, n_states)
         action = choose_action(q, state, epsilon, rng)
@@ -215,5 +263,7 @@ def train_sarsa(
             )
             previous_q = q.copy()
         epsilon = next_epsilon(epsilon, config.decays[0], config.epsilon_floor)
+        if episode_callback is not None:
+            episode_callback(_snapshot(episode))
 
     return TrainingResult(run_key, config, seeds, q, tuple(history), tuple(diagnostics))

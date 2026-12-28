@@ -1,0 +1,40 @@
+ep=  500 eps=0.6064 best_rate=0.016@500
+ep= 1000 eps=0.3677 best_rate=0.052@946
+ep= 1500 eps=0.2230 best_rate=0.146@1500
+ep= 2000 eps=0.1352 best_rate=0.274@1998
+ep= 2500 eps=0.0820 best_rate=0.368@2480
+ep= 3000 eps=0.0500 best_rate=0.494@2998
+ep= 3500 eps=0.0500 best_rate=0.556@3408
+ep= 4000 eps=0.0500 best_rate=0.556@3408
+ep= 4500 eps=0.0500 best_rate=0.556@3408
+ep= 5000 eps=0.0500 best_rate=0.556@3408
+ep= 5500 eps=0.0500 best_rate=0.556@3408
+ep= 6000 eps=0.0500 best_rate=0.556@3408
+ep= 6500 eps=0.0500 best_rate=0.556@3408
+ep= 7000 eps=0.0500 best_rate=0.556@3408
+ep= 7500 eps=0.0500 best_rate=0.556@3408
+ep= 8000 eps=0.0500 best_rate=0.556@3408
+ep= 8500 eps=0.0500 best_rate=0.556@3408
+ep= 9000 eps=0.0500 best_rate=0.556@3408
+ep= 9500 eps=0.0500 best_rate=0.564@9160
+ep=10000 eps=0.0500 best_rate=0.564@9160
+ep=10500 eps=0.0500 best_rate=0.564@9160
+ep=11000 eps=0.0500 best_rate=0.572@10863
+ep=11500 eps=0.0500 best_rate=0.572@10863
+ep=12000 eps=0.0500 best_rate=0.572@10863
+ep=12500 eps=0.0500 best_rate=0.572@10863
+ep=13000 eps=0.0500 best_rate=0.572@10863
+ep=13500 eps=0.0500 best_rate=0.572@10863
+ep=14000 eps=0.0500 best_rate=0.572@10863
+ep=14500 eps=0.0500 best_rate=0.572@10863
+ep=15000 eps=0.0500 best_rate=0.572@10863
+ep=15500 eps=0.0500 best_rate=0.572@10863
+ep=16000 eps=0.0500 best_rate=0.576@15935
+ep=16500 eps=0.0500 best_rate=0.576@15935
+ep=17000 eps=0.0500 best_rate=0.576@15935
+ep=17500 eps=0.0500 best_rate=0.576@15935
+ep=18000 eps=0.0500 best_rate=0.576@15935
+ep=18500 eps=0.0500 best_rate=0.576@15935
+ep=19000 eps=0.0500 best_rate=0.576@15935
+ep=19500 eps=0.0500 best_rate=0.576@15935
+ep=20000 eps=0.0500 best_rate=0.576@15935
