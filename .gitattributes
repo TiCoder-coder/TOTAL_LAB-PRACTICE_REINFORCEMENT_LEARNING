@@ -1,0 +1,7 @@
+experiments/runs/**/metrics/*.jsonl text eol=lf
+experiments/runs/**/metrics/*.json text eol=lf
+experiments/runs/**/metrics/*.npz binary
+experiments/runs/*_m05_comparison/runs/**/*.jsonl text eol=lf
+experiments/runs/*_m05_comparison/runs/**/*.json text eol=lf
+experiments/runs/*_m05_comparison/runs/**/*.npz binary
+experiments/runs/*_m05_comparison/manifest.json text eol=lf

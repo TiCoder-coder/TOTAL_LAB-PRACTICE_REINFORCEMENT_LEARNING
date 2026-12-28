@@ -30,6 +30,7 @@ node_modules/
 # Virtual Environments
 # ==========================================
 .venv/
+/.venv-lab2/
 venv/
 ENV/
 env/
@@ -57,6 +58,22 @@ output/
 outputs/
 draft/
 runs/
+# Lab 2 E01: expose only the verified comparison manifest and run files.
+!/experiments/runs/
+/experiments/runs/*
+!/experiments/runs/20261228_160001_715441_m05_comparison/
+/experiments/runs/20261228_160001_715441_m05_comparison/**
+!/experiments/runs/20261228_160001_715441_m05_comparison/manifest.json
+!/experiments/runs/20261228_160001_715441_m05_comparison/runs/
+!/experiments/runs/20261228_160001_715441_m05_comparison/runs/q_learning/
+!/experiments/runs/20261228_160001_715441_m05_comparison/runs/sarsa/
+!/experiments/runs/20261228_160001_715441_m05_comparison/runs/*/decay_0.999/
+!/experiments/runs/20261228_160001_715441_m05_comparison/runs/*/decay_0.9999/
+!/experiments/runs/20261228_160001_715441_m05_comparison/runs/*/decay_*/seed_[0-4]/
+!/experiments/runs/20261228_160001_715441_m05_comparison/runs/*/decay_*/seed_[0-4]/q_table.npz
+!/experiments/runs/20261228_160001_715441_m05_comparison/runs/*/decay_*/seed_[0-4]/history.jsonl
+!/experiments/runs/20261228_160001_715441_m05_comparison/runs/*/decay_*/seed_[0-4]/diagnostics.jsonl
+!/experiments/runs/20261228_160001_715441_m05_comparison/runs/*/decay_*/seed_[0-4]/evaluation.jsonl
 *.log
 logs/
 
