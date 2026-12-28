@@ -15,7 +15,7 @@ import numpy as np
 
 from ..contracts import UpdateTrace
 from ..html_visualize.renderers import table
-from ..html_visualize.theme import STYLE
+from ..html_visualize.theme import metrics, panel
 
 _MAP_4X4 = ("SFFF", "FHFH", "FFFH", "HFFG")
 _ARROWS = ("←", "↓", "→", "↑")
@@ -25,22 +25,11 @@ def _esc(value: object) -> str:
     return escape(str(value), quote=True)
 
 
-def _metrics(items: tuple[tuple[object, str], ...]) -> str:
-    return (
-        '<div class="metrics">'
-        + "".join(
-            f'<div class="metric"><strong>{_esc(val)}</strong><span>{_esc(label)}</span></div>'
-            for val, label in items
-        )
-        + "</div>"
-    )
-
-
 def render_sarsa_update(trace_explore: UpdateTrace, trace_greedy: UpdateTrace) -> str:
     """Render N08 fixture V04 comparing exploratory and greedy next_action with V03."""
     rows = [
         (
-            "V04 · SARSA (a'=1 khám phá)",
+            "SARSA (a'=1 khám phá)",
             trace_explore.next_action,
             f"{trace_explore.old_q:.2f}",
             f"{trace_explore.bootstrap_value:.2f}",
@@ -49,7 +38,7 @@ def render_sarsa_update(trace_explore: UpdateTrace, trace_greedy: UpdateTrace) -
             f"{trace_explore.new_q:.2f}",
         ),
         (
-            "V04 · SARSA (a'=2 cực đại)",
+            "SARSA (a'=2 cực đại)",
             trace_greedy.next_action,
             f"{trace_greedy.old_q:.2f}",
             f"{trace_greedy.bootstrap_value:.2f}",
@@ -57,28 +46,20 @@ def render_sarsa_update(trace_explore: UpdateTrace, trace_greedy: UpdateTrace) -
             f"{trace_greedy.td_error:+.2f}",
             f"{trace_greedy.new_q:.2f}",
         ),
-        ("V03 · Q-learning (max hàng s')", "max (2)", "0.20", "0.80", "0.72", "+0.52", "0.46"),
+        ("Q-learning (max hàng s')", "max (2)", "0.20", "0.80", "0.72", "+0.52", "0.46"),
     ]
     body = (
         table(
-            "Kiểm chứng số học một bước (V04 vs V03)",
-            ("Trường hợp", "a'", "Q cũ", "Bootstrap", "Target Y", "TD error δ", "Q mới"),
+            "Ví dụ tính toán SARSA và Q-learning",
+            ("Trường hợp", "a'", "Giá trị Q trước cập nhật", "Bootstrap", "Target Y", "TD error δ", "Giá trị Q sau cập nhật"),
             rows,
         )
-        + '<aside class="note"><strong>Nhận xét V04</strong><br>'
-        "Khi a′ = 2 trùng cực đại, SARSA cho đúng Q mới = 0.46 như Q-learning. "
+        + '<aside class="note"><strong>Nhận xét</strong><br>'
+        "Khi a′ = 2 trùng cực đại, SARSA cho đúng giá trị Q sau cập nhật = 0.46 như Q-learning. "
         "Khi behavior policy chọn action khám phá a′ = 1 (Q = 0.2 &lt; 0.8), target SARSA hạ xuống 0.18 "
-        "làm Q mới giảm về 0.19 — phản ánh trực tiếp chi phí khám phá của policy đang chạy.</aside>"
+        "làm giá trị Q sau cập nhật giảm về 0.19 — phản ánh trực tiếp chi phí khám phá của policy đang chạy.</aside>"
     )
-    return (
-        STYLE
-        + '<section class="rl2" aria-label="N08 SARSA Theory">'
-        + '<header class="hero"><div class="eyebrow">Lab 02 / N08 / Lạc</div>'
-        + "<h2>SARSA Theory · Fixture V04</h2>"
-        + "<p>Đối chiếu phép cập nhật on-policy SARSA (Y = r + γ Q[s′, a′]) trên hai bản Q độc lập với cùng transition V03.</p></header>"
-        + body
-        + "</section>"
-    )
+    return panel("N08", "SARSA Theory", "So sánh hai action kế tiếp trên cùng transition ở N06.", body)
 
 
 def render_sarsa_instructions(run_path: Path | None) -> str:
@@ -90,14 +71,7 @@ def render_sarsa_instructions(run_path: Path | None) -> str:
         "Chạy lệnh sau tại thư mục gốc repo để tạo run 20.000 episode mới:<br>"
         "<code>python -m src.lab.lab_2.src.algorithms.run_sarsa_demo</code></aside>"
     )
-    return (
-        STYLE
-        + '<section class="rl2" aria-label="N09 SARSA Demo Missing">'
-        + '<header class="hero"><div class="eyebrow">Lab 02 / N09 / Lạc</div>'
-        + "<h2>SARSA Training &amp; On-policy Artifact</h2></header>"
-        + body
-        + "</section>"
-    )
+    return panel("N09", "SARSA Training", "Chờ kết quả training trong terminal.", body)
 
 
 def _learning_curve_img_html(
@@ -117,20 +91,20 @@ def _learning_curve_img_html(
         rolling[i] = (csum[i + 1] - csum[start]) / (i + 1 - start)
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 3.6))
-    ax1.plot(episodes, rolling, color="#0284c7", linewidth=1.8, label=f"Rolling goal rate ({win} ep)")
+    ax1.plot(episodes, rolling, color="#B85326", linewidth=1.8, label=f"Trung bình trượt ({win} episode)")
     ax1.set_ylim(-0.02, 1.02)
     ax1.set_xlabel("Training episode")
     ax1.set_ylabel("Goal rate")
-    ax1.set_title("SARSA Training Learning Curve (Rolling Goal Rate)")
+    ax1.set_title("Tỷ lệ về đích trong training SARSA")
     ax1.grid(True, alpha=0.3)
     ax1.legend(loc="upper left", fontsize=9)
 
-    ax2.plot(episodes, epsilons, color="#d97706", linewidth=1.8, label="Epsilon (ε)")
+    ax2.plot(episodes, epsilons, color="#166B87", linewidth=1.8, label="Epsilon (ε)")
     ax2.set_xlabel("Training episode")
-    ax2.set_ylabel("Epsilon", color="#b45309")
+    ax2.set_ylabel("Epsilon", color="#166B87")
     ax2.set_ylim(-0.02, 1.05)
     ax2.grid(True, alpha=0.3)
-    ax2.set_title("Exploration Decay (ε) & Q-table Change (max |ΔQ|)")
+    ax2.set_title("Xác suất khám phá và mức thay đổi Q")
     ax2_r = ax2.twinx()
     diag_eps = [int(d["episode"]) for d in diagnostics]
     diag_dq = [float(d["max_abs_delta"]) for d in diagnostics]
@@ -167,7 +141,7 @@ def _policy_grid_html(q_table: np.ndarray, map_rows: tuple[str, ...] = _MAP_4X4)
                 f'<div class="tile {kinds[tile]}" title="State {s}">'
                 f"<strong>{tile} · {arrow}</strong><small>s={s} · {sub}</small></div>"
             )
-    return f'<div class="map" style="grid-template-columns:repeat({width},1fr)">' + "".join(tiles) + "</div>"
+    return f'<div class="map policy-map" style="grid-template-columns:repeat({width},1fr)">' + "".join(tiles) + "</div>"
 
 
 def render_sarsa_training(
@@ -191,11 +165,14 @@ def render_sarsa_training(
     seeds = manifest["seeds"]
     last_diag = diagnostics[-1]
 
-    kpis = _metrics((
-        (f"{len(history):,}", "Training episodes"),
-        (f"{n_goal:,}", "Tổng lượt tới đích G"),
-        (f"{last_rate:.3f}", f"Goal rate {window} ep cuối"),
-        (f"{last_diag['distinct_pairs']} / {q_table.size}", "Cặp (s, a) đã thăm"),
+    available_pairs = sum(tile in "SF" for row in _MAP_4X4 for tile in row) * q_table.shape[1]
+    kpis = metrics((
+        (len(history), "Episode hoàn tất"),
+        (n_goal, "Về đích"),
+        (n_hole, "Rơi hố"),
+        (n_timeout, "Hết thời gian"),
+        (f"{last_rate:.2%}".replace(".", ","), f"Tỷ lệ về đích · {window} episode cuối"),
+        (f"{last_diag['distinct_pairs']}/{available_pairs}", "Cặp state–action đã thăm"),
     ))
     meta_rows = [
         ("RunKey", f"{rk['algorithm']} | decay={rk['decay_id']} | seed={rk['base_seed']}"),
@@ -229,19 +206,19 @@ def render_sarsa_training(
 
     content = (
         kpis
-        + "<h3>Thông tin lượt chạy SARSA (D09)</h3>"
+        + "<h3>Thông tin lượt chạy SARSA</h3>"
         + table("Cấu hình & kết quả từ artifact", ("Chỉ số", "Giá trị"), meta_rows)
-        + "<h3>Learning Curve huấn luyện SARSA (20.000 episode)</h3>"
+        + "<h3>Đường cong học của SARSA (20.000 episode)</h3>"
         + _learning_curve_img_html(history, diagnostics, window)
         + "<h3>Bản đồ policy SARSA trên lưới 4×4 (S / F / H / G)</h3>"
         + _policy_grid_html(q_table)
-        + "<h3>Trace 2 bước thật chứng minh tái sử dụng a′ (T04.4 &amp; C02)</h3>"
+        + "<h3>Trace 2 bước thật chứng minh tái sử dụng a′ · C02</h3>"
         + table(
             "a′ ở Step 1 trùng khớp chính xác action thực thi ở Step 2",
-            ("Bước", "s", "a", "r", "s'", "a'", "Target Y", "Q mới"),
+            ("Bước", "s", "a", "r", "s'", "a'", "Target Y", "Giá trị Q sau cập nhật"),
             trace_rows,
         )
-        + '<details><summary>Xem chẩn đoán Q-table theo mốc (20 mốc D08)</summary>'
+        + '<details><summary>Xem chẩn đoán Q-table theo mốc (20 mốc)</summary>'
         + table("QDiagnostic theo mốc", ("Episode", "max |ΔQ|", "Tổng visits", "Cặp (s,a)"), diag_rows)
         + "</details>"
         + '<details><summary>Xem Q-table cuối cùng (16 × 4)</summary>'
@@ -249,14 +226,6 @@ def render_sarsa_training(
         + "</details>"
         + '<aside class="note"><strong>C02 &amp; Giới hạn diễn giải</strong><br>'
         "SARSA cập nhật on-policy bằng Q(s′, a′) của hành động sắp thực thi nên phản ánh trực tiếp rủi ro khám phá khi ε &gt; 0. "
-        "Run này là demo 1 seed (20.000 episode); đánh giá greedy nhiều seed và so sánh thống kê Q-learning vs SARSA thuộc N13 (M05).</aside>"
+        "Run này là demo 1 seed (20.000 episode); đánh giá greedy nhiều seed và so sánh thống kê Q-learning vs SARSA ở N10–N13.</aside>"
     )
-    return (
-        STYLE
-        + '<section class="rl2" aria-label="N09 SARSA Training">'
-        + '<header class="hero"><div class="eyebrow">Lab 02 / N09 / Lạc</div>'
-        + "<h2>SARSA Training, Artifact &amp; C02 Analysis</h2>"
-        + "<p>Đọc artifact đã kiểm chứng từ run demo SARSA 20.000 episode (decay 0.999, seed 0) trên FrozenLake-v1 4×4 slippery.</p></header>"
-        + content
-        + "</section>"
-    )
+    return panel("N09", "SARSA Training", "Kết quả từ lần training minh họa trên FrozenLake-v1 với Slippery bật.", content)

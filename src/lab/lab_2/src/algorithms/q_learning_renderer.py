@@ -8,28 +8,11 @@ import numpy as np
 
 from ..contracts import UpdateTrace
 from ..html_visualize.renderers import table
-from ..html_visualize.theme import STYLE
+from ..html_visualize.theme import metrics, panel
 
 
 def _text(value: object) -> str:
     return escape(str(value), quote=True)
-
-
-def _panel(section: str, title: str, description: str, content: str) -> str:
-    return (
-        STYLE
-        + f'<section class="rl2" aria-label="{_text(title)}">'
-        + f'<header class="hero"><div class="eyebrow">Lab 02 / {_text(section)} / Viên</div>'
-        + f'<h2>{_text(title)}</h2><p>{_text(description)}</p></header>{content}</section>'
-    )
-
-
-def _metrics(items: tuple[tuple[object, str], ...]) -> str:
-    cards = "".join(
-        f'<div class="metric"><strong>{_text(value)}</strong><span>{_text(label)}</span></div>'
-        for value, label in items
-    )
-    return f'<div class="metrics">{cards}</div>'
 
 
 def render_q_update(trace: UpdateTrace) -> str:
@@ -37,20 +20,20 @@ def render_q_update(trace: UpdateTrace) -> str:
     if not isinstance(trace, UpdateTrace):
         raise TypeError("trace must be UpdateTrace")
     transition = trace.transition
-    content = _metrics(
-        ((f"{trace.target:.3f}", "Target Y"), (f"{trace.td_error:.3f}", "TD error δ"), (f"{trace.new_q:.3f}", "Q mới"))
+    content = metrics(
+        ((f"{trace.target:.3f}", "Target Y"), (f"{trace.td_error:.3f}", "TD error δ"), (f"{trace.new_q:.3f}", "Giá trị Q sau cập nhật"))
     )
     content += "<h3>Trace cập nhật một transition</h3>" + table(
-        "V03 · phép tính minh họa, không phải kết quả huấn luyện",
+        "Ví dụ tính toán Q-learning",
         ("Đại lượng", "Giá trị"),
         (
             ("State, action, next state", f"{transition.state}, {transition.action}, {transition.next_state}"),
             ("Reward", transition.reward),
-            ("Old Q(s,a)", trace.old_q),
+            ("Giá trị Q trước cập nhật", trace.old_q),
             ("max Q(s′, ·)", trace.bootstrap_value),
             ("Target Y", trace.target),
             ("TD error δ", trace.td_error),
-            ("New Q(s,a)", trace.new_q),
+            ("Giá trị Q sau cập nhật", trace.new_q),
         ),
     )
     content += (
@@ -58,7 +41,7 @@ def render_q_update(trace: UpdateTrace) -> str:
         "Action được chọn để tương tác có thể khác action tốt nhất ở state kế tiếp. "
         "Target Q-learning vẫn dùng max Q tại state thực tế vừa quan sát.</aside>"
     )
-    return _panel("N06", "Q-learning Theory", "Từ transition đến một lần cập nhật Q.", content)
+    return panel("N06", "Q-learning Theory", "Từ transition đến một lần cập nhật Q.", content)
 
 
 def render_training_result(
@@ -110,16 +93,16 @@ def render_training_result(
     total_steps = int(final_visits.sum())
     visited_pairs = int(np.count_nonzero(final_visits))
 
-    cards = _metrics(
+    cards = metrics(
         (
             (len(history), "Episode hoàn tất"),
-            (goals, "Goal"),
-            (holes, "Hole"),
-            (timeouts, "Timeout"),
-            (f"{last_rate:.1%}", f"Goal rate · {window} episode cuối"),
+            (goals, "Về đích"),
+            (holes, "Rơi hố"),
+            (timeouts, "Hết thời gian"),
+            (f"{last_rate:.2%}".replace(".", ","), f"Tỷ lệ về đích · {window} episode cuối"),
             (f"{visited_pairs}/{len(decision_state_ids) * q_table.shape[1]}", "Cặp state–action đã thăm"),
             (f"{len(visited_state_ids)}/{len(decision_state_ids)}", "State quyết định đã thăm"),
-            (total_steps, "Tổng bước train"),
+            (total_steps, "Tổng số bước training"),
         )
     )
     config_rows = (
@@ -173,7 +156,7 @@ def render_training_result(
         previous_q = current_q
         previous_episode = episode
     content += "<h3>Diagnostics theo mốc</h3>" + table(
-        "K10/K11 · toàn kỳ, gồm ba khoảng cuối",
+        "Biến động Q và độ phủ toàn kỳ, gồm ba khoảng cuối",
         ("Khoảng", "Max |ΔQ|", "Cặp được cập nhật trong khoảng", "Cặp tích lũy", "Steps trong khoảng", "State đổi argmax", "Goal trong khoảng"),
         diagnostic_rows,
     )
@@ -198,14 +181,11 @@ def render_training_result(
                 f'<strong>{_text(tile)}</strong><small>s = {state}</small><span>{_text(label)}</span></div>'
             )
     content += "<h3>Hướng greedy theo Q cuối</h3>" + (
-        '<style>.rl2 .policy-map .tile{min-height:90px;aspect-ratio:unset;padding:8px;text-align:center}'
-        '.rl2 .policy-map .tile span{font-size:11px;font-weight:650}.rl2 .policy-map .tile.unvisited{opacity:.62}'
-        '</style>'
-        + f'<div class="map policy-map" style="grid-template-columns:repeat({len(map_rows[0])},1fr)">'
+        f'<div class="map policy-map" style="grid-template-columns:repeat({len(map_rows[0])},1fr)">'
         + "".join(tiles) + "</div>"
     )
     content += (
-        '<aside class="note"><strong>Đọc K10/K11</strong><br>'
+        '<aside class="note"><strong>Cách đọc các mốc</strong><br>'
         f'Đã thăm {len(visited_state_ids)}/{len(decision_state_ids)} state có thể quyết định và '
         f'{visited_pairs}/{len(decision_state_ids) * q_table.shape[1]} cặp state–action; '
         f'tổng visits {total_steps}; tổng bước history {sum(row["steps"] for row in history)}. Các state terminal không được tính vào mẫu số độ phủ.'
@@ -216,10 +196,10 @@ def render_training_result(
         '. Với learning rate cố định và môi trường trượt, Q có thể tiếp tục dao động. '
         'Độ phủ đầy đủ và tỉ lệ thắng tăng chưa chứng minh Q hội tụ hoặc policy tối ưu.</aside>'
     )
-    content += "<h3>Tỉ lệ goal theo cửa sổ</h3>" + table(
+    content += "<h3>Tỷ lệ về đích theo cửa sổ</h3>" + table(
         f"Cửa sổ trượt · W = {window}",
         ("Khoảng episode", "Goal rate"),
-        ((f"1–{window}", f"{first_rate:.1%}"), (f"{len(history)-window+1}–{len(history)}", f"{last_rate:.1%}")),
+        ((f"1–{window}", f"{first_rate:.1%}"), (f"{len(history)-window+1}–{len(history)}", f"{last_rate:.2%}".replace(".", ","))),
     )
     content += '<aside class="note">Hai cửa sổ training có chênh lệch ' + _text(f'{100*(last_rate-first_rate):+.1f}') + (
         ' điểm phần trăm. Đây là hành vi ε-greedy khi học; chưa phải kết quả đánh giá greedy độc lập. '
@@ -240,26 +220,26 @@ def render_training_result(
             ("max Q(s′, ·) dùng trong target", demo_trace["bootstrap_value"]),
             ("α / γ", f'{config["alpha"]} / {config["gamma"]}'),
             ("Q(s′, ·) trước update", demo_trace["next_q_row"]),
-            ("Old Q(s,a)", demo_trace["old_q"]),
+            ("Giá trị Q trước cập nhật", demo_trace["old_q"]),
             ("Target Y", demo_trace["target"]),
             ("TD error δ", demo_trace["td_error"]),
-            ("New Q(s,a)", demo_trace["new_q"]),
+            ("Giá trị Q sau cập nhật", demo_trace["new_q"]),
         )
         content += table("Transition được ghi trong lúc train; target Q-learning lấy max, không lấy Q của action ε-greedy đã chọn", ("Đại lượng", "Giá trị"), trace_rows)
         if demo_trace['off_policy_example']:
             content += '<aside class="note"><strong>Ví dụ off-policy quan sát được</strong><br>' + _text(
                 f"Y = {transition['reward']} + {config['gamma']} × {demo_trace['bootstrap_value']:.6f} = {demo_trace['target']:.6f}; "
-                f"Q mới = {demo_trace['old_q']:.6f} + {config['alpha']} × {demo_trace['td_error']:.6f} = {demo_trace['new_q']:.6f}. "
+                f"Giá trị Q sau cập nhật = {demo_trace['old_q']:.6f} + {config['alpha']} × {demo_trace['td_error']:.6f} = {demo_trace['new_q']:.6f}. "
                 f"Action ε-greedy tiếp theo có Q={demo_trace['actual_next_action_q']:.6f}, thấp hơn max; target vẫn dùng max."
             ) + '</aside>'
         else:
-            content += '<aside class="note">Trace thật này có action kế tiếp đạt max, nên hai target trùng nhau; dùng V03 để giải thích trường hợp khác nhau. Chưa có ví dụ action kế tiếp dưới max trong trace đã lưu.</aside>'
+            content += '<aside class="note">Trace thật này có action kế tiếp đạt max, nên hai target trùng nhau; dùng ví dụ N06 để giải thích trường hợp khác nhau. Chưa có ví dụ action kế tiếp dưới max trong trace đã lưu.</aside>'
     content += (
         '<aside class="note"><strong>Cách đọc</strong><br>'
         "Đây là một lượt demo với một seed; goal rate và diagnostics mô tả run này, "
         "không phải kết luận so sánh nhiều seed của M05.</aside>"
     )
-    return _panel("N07", "Q-learning Training & C01", "Kết quả được đọc từ run do script lưu.", content)
+    return panel("N07", "Q-learning Training", "Kết quả được đọc từ run do script lưu.", content)
 
 
 def render_run_instructions(run_dir=None):
@@ -267,4 +247,4 @@ def render_run_instructions(run_dir=None):
         '. Hãy chạy lệnh sau từ thư mục gốc, rồi gán đường dẫn run được in ra vào RUN_DIR.</aside>'
         '<pre><code>venv/bin/python -m src.lab.lab_2.src.algorithms.run_q_learning_demo</code></pre>'
     )
-    return _panel('N07', 'Q-learning Training & C01', 'Chờ kết quả do bạn chạy trong terminal.', content)
+    return panel('N07', 'Q-learning Training', 'Chờ kết quả do bạn chạy trong terminal.', content)

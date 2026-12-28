@@ -4,6 +4,16 @@ from pathlib import Path
 from src.lab.lab_2.config.experiment_config import ExperimentConfig, build_seed_schedule
 from src.lab.lab_2.src.environments.factory import inspect_env, make_env
 from src.lab.lab_2.src.html_visualize import render_runtime, render_environment
+from src.lab.lab_2.src.html_visualize.theme import metrics, panel
+
+
+def test_shared_panel_escapes_text_and_preserves_renderer_markup():
+    cards = metrics(((20000, "Episodes"), ("<value>", "A & B")))
+    result = panel("N10", "Greedy & Training", "<unsafe>", cards)
+    assert "20.000" in result and "M05 · Thường" in result
+    assert "&lt;value&gt;" in result and "A &amp; B" in result
+    assert "Greedy &amp; Training" in result and "&lt;unsafe&gt;" in result
+    assert result.count('<div class="metric">') == 2
 
 
 def test_runtime_escapes_values_and_shows_complete_configuration():
