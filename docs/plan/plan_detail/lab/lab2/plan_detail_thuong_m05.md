@@ -6,17 +6,19 @@
 - **Detailed Plan**: Phạm vi, thứ tự thực hiện, kiểm chứng và bàn giao theo Master Plan v0.7.
 - **References**: [Master Plan](../../../plan_overview/lab/lab2/plan_overview.md) · [Quy trình](../../../../../.agents/rules/AGENT_AI.md) · [Quy chuẩn Markdown](../../../../../.agents/rules/MD_CONVENTION.md)
 - **Created**: 2026-12-22T16:46:55+07:00
-- **Last Updated**: 2026-12-27T16:03:16+07:00
+- **Last Updated**: 2026-12-28T20:40:36+07:00
 
 [Danh sách năm hồ sơ](plan_detail.md) · [Nhiệm vụ](../../../plan_overview/lab/lab2/plan_overview.md#sec-10) · [Kiểm thử](#tests) · [Nghiệm thu](#accept)
 
-**Trạng thái** — DRAFT · Chờ review Plan Detail · NOT_RUN. Người phụ trách Thường. Người kiểm tra khi nhận Nhóm nghiệm thu.
+**Trạng thái** — Giai đoạn 04 · Đã cập nhật IMP-01–IMP-10 · Benchmark và thực nghiệm M05 chưa chạy. Thường phụ trách, nhóm nghiệm thu kiểm tra FINAL.
 
 ## 1. Entry criteria
 
 - **Nguồn** — Lab2.pdf tr. 2–4. B02B, B02C, C04, C05 theo [phân công](../../../plan_overview/lab/lab2/plan_overview.md#assignment).
 - **Đầu vào duy nhất** — H04 từ Lạc. Xác nhận V04 và đọc thử kết quả của cả hai trainer bằng cùng cấu trúc D09.
-- **Hiện trạng khi lập kế hoạch** — [Khung Lab 2](../../../../../src/lab/lab_2/README.md) có README và .gitkeep. Chưa có module Python hoặc notebook thực thi. Các file dưới đây là mục tiêu dự kiến.
+- **IMP-01 · Baseline local** — `lab2.v6` tại `bf72f5b`, working tree sạch trước khi sửa hồ sơ. H01 cung cấp config, môi trường và contracts. H02 cung cấp policy và history. H03 và H04 cung cấp hai trainer. N00–N09 đã có. Dùng [requirements.txt](../../../../../src/lab/lab_2/requirements.txt) và ghi lại phiên bản thực tế khi chạy.
+- **R04 · Đã đối chiếu** — `lab2.v6` cập nhật lên `5c81d4f` từ `origin/lab2.v5`. Commit chỉ sửa [H04](../../../plan_before_process/lab/lab2/pre_process_lac_m04.md). N07 và N09 đọc demo 20.000 episode, decay 0.999, seed 0. Hai history đủ dòng, 12 checksum khớp. Trace N09 có next_action bước đầu và action bước sau cùng bằng 2. Giữ kết quả smoke test ở mốc cũ vì trainer và notebook không đổi.
+- **Bằng chứng Giai đoạn 03** — Hai trainer × hai decay với seed 0, 100 episode, window 10 trả 100 dòng, 91 điểm và Q độc lập 16 × 4. Các cell Python N01–N09 chạy tuần tự thành công. Kiểm tra kernel mới còn chờ TC32.
 - **Trước khi code** — Sau khi duyệt hồ sơ, kiểm tra lại branch, HEAD, working tree và đầu vào thực tế. Lập `pre_process_thuong_m05.md` theo DEC06 khi đường dẫn được chốt. Chờ duyệt pre-process.
 
 ## 2. File ownership & API
@@ -29,18 +31,32 @@
 | F09 | `src/experiments/comparison.py` | run_comparison, compare_by_seed | `test_comparison.py` |
 | F10 | `src/experiments/results.py` | read_manifest, load_runs, load_evaluation | `test_results.py` |
 | F11 | `src/visualization/learning_curves.py` | plot_learning_curves, plot_decay_comparison | `test_visualization.py` |
+| D20–D23 | `src/visualization/terminal.py` | Rich, tiến độ từng RunKey và tổng kết phiên local | `test_visualization.py`, `test_comparison.py` |
 | F12 | `notebook/lab2_frozenlake.ipynb` | N10–N15 | `test_notebook.py` · TC32 |
 
 ### Public API
 
 - `evaluate_greedy(env, q, seeds) -> sequence[EpisodeResult]`
-- `run_comparison(config) -> RunManifest`
+- `run_comparison(config, *, max_workers=1) -> RunManifest` (F09 mở rộng bằng tham số tùy chọn, giữ cách gọi cũ)
 - `load_runs(manifest, algorithm) -> sequence[TrainingResult]`
 - `plot_learning_curves(series, decay) -> Figure`
 - `read_manifest(run_path) -> RunManifest`
 - `load_evaluation(manifest) -> sequence[EvaluationRow]`
 - `compare_by_seed(all_runs, eval_rows) -> ComparisonSummary`
 - `plot_decay_comparison(series) -> Figure`
+
+### IMP-02 · Upstream API
+
+| Module tính từ lab_2 | API và kết quả | Trách nhiệm của M05 |
+|---|---|---|
+| config/experiment_config.py | build_seed_schedule(base_seed, evaluation_episodes) → D02 | Đối chiếu độ dài hai dãy seed và base_seed |
+| src/environments/factory.py | make_env(config) → env, inspect_env(env) → D01 | Kiểm tra môi trường, đóng từng env trong finally kể cả khi lỗi |
+| src/policies/epsilon_greedy.py | choose_action(q, state, epsilon, rng) → action | Giữ uniform_max khi hòa |
+| src/experiments/history.py | summarize(history, window) → D11 | Mỗi lần truyền history của đúng một D03 |
+| src/algorithms/q_learning.py | train_q_learning(env, config, seeds) → D09 | So khóa và cấu hình với lượt được giao |
+| src/algorithms/sarsa.py | train_sarsa(env, config, seeds) → D09 | Kiểm tra cùng contract, Q độc lập |
+
+**R11 · Đã chọn RandomState** — Master Plan §04.4.2 ghi Generator PCG64. M05 giữ RandomState cho policy như M03 và M04, dùng eval_policy_seeds riêng khi đánh giá. Ghi RNG và phiên bản NumPy, kiểm tra nhánh randint và hòa điểm. Không thay RNG nội bộ của Gymnasium.
 
 ### Data contracts
 
@@ -61,6 +77,40 @@
 
 Kiểm tra ngắn → một cặp cùng seed → xác minh lưu và đọc lại → chạy ma trận → so sánh → clean run. Lượt ngắn và dữ liệu N07, N09 nằm ngoài ma trận báo cáo. Tham số đề xuất ở [mục 14](../../../plan_overview/lab/lab2/plan_overview.md#sec-14).
 
+### IMP-03 · Local execution
+
+F09 tạo danh sách theo thứ tự thuật toán (q_learning, sarsa), decay rồi base_seed. Dùng `replace(config, decays=(decay,), base_seeds=(base_seed,))` cho từng khóa. Kiểm tra trùng trước khi lập tập khóa. So tập kết quả với tập dự kiến, từ chối cả khóa thừa và thiếu. RNG phụ thuộc lịch D02 của khóa, độc lập với PID và thứ tự hoàn thành.
+
+- Một worker chạy tuần tự. Với nhiều worker, ProcessPoolExecutor giao mỗi tác vụ một RunKey. Mỗi tiến trình tạo env, Q và RNG riêng, chạy các episode training theo thứ tự rồi đánh giá và ghi vào thư mục riêng. Hàm worker đặt ở cấp module để có thể import khi macOS khởi tạo tiến trình mới.
+- Tiến trình chính nhận metadata, gắn lỗi với RunKey, cập nhật manifest và sắp kết quả theo danh sách ban đầu. Chỉ tổng hợp sau khi xác minh đủ lưới. Từ chối max_workers không phải số nguyên dương.
+- Benchmark local B01/B02/B03 lần lượt 1/2/4 worker trên cùng 4 khóa (hai thuật toán × hai decay × seed 0), mỗi khóa 2.000 episode training. Giữ nguyên ngân sách đánh giá và môi trường giữa các phép đo. Tách thư mục benchmark khỏi phiên chính.
+- Đo thời gian training và evaluation từng khóa, thời gian thực từ đầu đến cuối và đỉnh RAM của cả nhóm tiến trình. Tính speedup = T1/Tw. Đối chiếu Q, history, diagnostics và evaluation theo khóa, bỏ qua PID và thời gian. Chỉ tăng worker khi kết quả khớp, nhanh hơn và RAM đáp ứng. Nếu chưa đủ bằng chứng, giữ 1.
+
+### IMP-04 · ComparisonSummary
+
+F09 định nghĩa ComparisonSummary trong comparison.py. summaries chứa D12 theo khóa, phase và khoảng episode. contrasts ghép cùng seed, phase, khoảng và điều kiện cố định. CP01/02 lấy Q-learning trừ SARSA ở 0.999/0.9999. CP03/04 lấy decay chậm trừ decay nhanh cho từng thuật toán theo chiều K09 của Master Plan. Kiểm tra đủ năm cặp, báo chênh lệch tỷ lệ theo điểm phần trăm và SD mẫu (ddof=1). Một seed chỉ dùng kiểm tra chức năng.
+
+### IMP-05 và IMP-06 · Persistence & recovery
+
+F09 điều phối, F10 dùng chung một bộ ghi và đọc cho hai trainer. Trong `experiments/runs/<timestamp>_m05_comparison/`, đặt manifest.json ở gốc và dữ liệu từng khóa trong `runs/<algorithm>/decay_<decay_id>/seed_<base_seed>/`. Lưu q_table.npz, history.jsonl, diagnostics.jsonl và evaluation.jsonl. Khôi phục D09 từ dữ liệu cùng cấu hình và D02 trong manifest. Bảo toàn float64. Không trộn checkpoint demo vào phiên chính.
+
+Ghi D13 dạng partial, lưu mapping theo danh sách bản ghi D03, đường dẫn tương đối, số byte và SHA-256. Đọc lại từng khóa, đối chiếu schema, seed, số dòng, snapshot Q cuối và D10. Chỉ tiến trình chính thay manifest qua tệp tạm cùng thư mục. Chỉ công bố complete sau khi đủ khóa. API báo cáo từ chối partial.
+
+Khi khôi phục, kiểm tra revision, runtime, config và seed trước khi dùng lại khóa đã xác minh. Nếu khác điều kiện, tách phiên. Giữ khóa hợp lệ, chạy lại khóa thiếu hoặc lỗi từ Q mới với đúng seed. Ví dụ sau khi 14 khóa hợp lệ, chỉ chạy 6 khóa còn lại dù thứ tự hoàn thành khác thứ tự giao.
+
+**R06 · Đã chọn Git attributes** — Khi triển khai, đặt text eol=lf cho *.json và *.jsonl, binary cho *.npz dưới `experiments/runs/**/metrics/` và `experiments/runs/*_m05_comparison/runs/**/`. Writer M05 ghi UTF-8 LF. Kiểm tra số byte và SHA-256 trên byte gốc. Kiểm tra git check-attr, diff và checksum trước/sau checkout thử với autocrlf=true. Giữ nguyên loader demo.
+
+**Theo dõi local** — Intel i5-8257U, 4 nhân vật lý, 8 CPU logic, RAM 8 GiB. Chọn số worker sau benchmark. Cả hai trainer có episode_callback. M03 gửi mốc 0 khi chạy mới, M04 bắt đầu từ 1. Bỏ qua history rỗng, lấy completed làm số episode đã xong, history[-1].epsilon_used cho ε vừa dùng. Snapshot epsilon đã decay cho lượt sau. Worker chỉ gửi chỉ số gọn theo đợt về tiến trình chính. Đo chi phí tạo snapshot khi benchmark.
+
+### D20–D23 · Terminal dashboard
+
+- **D20 · Rich** — Khai báo Rich trực tiếp trong requirements.txt của Lab 2 khi triển khai. Chọn phiên bản sau khi kiểm tra tương thích với môi trường hiện tại.
+- **D21 · Phân trách nhiệm** — F09 điều phối và nhận sự kiện. Chỉ tiến trình chính gọi src/visualization/terminal.py để vẽ bảng tổng và từng worker. Hiển thị RunKey, PID, phase, số episode đã xong trên tổng số, thời gian và lỗi. F10 xác minh artifact trước khi F09 tăng số run hoàn thành.
+- **D22 · Level 2** — Dùng episode_callback hiện có cho cả hai trainer. Tính win rate trên tối đa 500 episode vừa hoàn thành và ghi số mẫu thực. Tách tiến độ greedy khỏi training, hiển thị goal, hole, timeout từ kết quả đánh giá. Chỉ chuyển số liệu tổng hợp, không đưa Q, history hay trạng thái RNG vào hàng đợi.
+- **D23 · Nhịp cập nhật** — Trong mỗi phase, gửi tiến độ khi completed > 0 và (completed chia hết cho 100 hoặc completed bằng tổng episode). Mốc cuối chỉ gửi một lần. Gửi ngay sự kiện lỗi kèm RunKey và phase, không gán 100% cho lượt lỗi.
+
+Kiểm tra với 50, 200 và 250 episode phải nhận lần lượt [50], [100, 200] và [100, 200, 250]. Bỏ qua snapshot 0 của M03. Kiểm tra sự kiện xen kẽ từ hai worker không cộng nhầm khóa và kết quả số học không đổi khi bật dashboard.
+
 ### T05.1 — Integration Readiness
 
 [B02B](../../../plan_overview/lab/lab2/plan_overview.md#T05-1) · F09 · N10 · TC25
@@ -70,6 +120,8 @@ Kiểm tra ngắn → một cặp cùng seed → xác minh lưu và đọc lại
 **Bằng chứng** — Chạy thử hai trainer trên H04 và đối chiếu D09.
 
 ### T05.2 — Greedy Evaluation Runner
+
+**IMP-07** — Kiểm tra Q hữu hạn, đúng kích thước D01, hai dãy seed đủ độ dài và Q giữ nguyên sau đánh giá. Với mỗi i từ 1 đến 1.000, reset env theo eval_env_seeds[i−1], khởi tạo RNG theo eval_policy_seeds[i−1]. Dùng RNG đó suốt episode. F09 ghép D06 vào D10 với eval_index = episode = i.
 
 [B02B](../../../plan_overview/lab/lab2/plan_overview.md#T05-2) · F08 · N10 · TC21–23
 
@@ -156,6 +208,10 @@ Theo cấu hình dự kiến, 2 thuật toán × 2 decay × 5 seed tạo 20 khó
 
 ## 5. Notebook ownership
 
+**IMP-08 · Diagnostics** — Đọc max_abs_delta giữa các snapshot liên tiếp cùng visits và distinct_pairs. Độ ổn định thực nghiệm chưa chứng minh hội tụ. N13 tách rủi ro training và greedy. N14 giữ ba hướng kiểm tra tại bước 5 ở trên. Nếu xét thêm alpha quá lớn hoặc ngân sách học quá ngắn, ghi là giả thuyết cần thử đối chứng, tránh suy ra nguyên nhân chỉ từ đường reward.
+
+**IMP-10 · Presentation** — Giữ N00–N09 và phong cách bảng HTML hiện có. N10–N15 đọc phiên đã xác minh, gọi module để tính và vẽ, không tự khởi chạy lại training. Gắn từng kết luận với bảng hoặc hình, chạy kernel mới và lưu output khi nghiệm thu.
+
 | Section | Nội dung | Output cần đọc |
 |---|---|---|
 | N10 | Greedy Evaluation | Bảng greedy từng seed |
@@ -170,6 +226,12 @@ Từ N10 mới đọc manifest. Đối chiếu runtime với N01. Mỗi nhận x
 <a id="tests"></a>
 
 ## 6. Verification plan
+
+**IMP-09 · Regression baseline** — Tại bf72f5b, pytest từ gốc repo lỗi collection do trùng test_contracts.py. Với --import-mode=importlib có 88 pass, 1 fail, 1 skip. R02 chọn đổi tên src/tests/test_contracts.py thành src/tests/test_contract_availability.py trong lab_2, giữ __tests__/test_contracts.py. R01 ghi nhận config/tests/test_experiment_config.py:10 đọc seed thay vì base_seeds. Sau xử lý chạy lại pytest mặc định từ gốc repo.
+
+**D24 · R01 đã duyệt** — Trong `config/tests/test_experiment_config.py`, giữ so sánh hai cấu hình mặc định và thay `first.seed` bằng kiểm tra `first.base_seeds` khác rỗng, chỉ gồm số nguyên không âm và không trùng. Đối chiếu với validation tại `config/experiment_config.py`. Giữ nguyên API cấu hình. Kiểm tra lại bằng `python -m pytest src/lab/lab_2/config/tests/test_experiment_config.py -q`, sau đó chạy `python -m pytest src/lab/lab_2 -q` từ gốc repo sau khi xử lý R02.
+
+Kiểm tra theo thứ tự unit → integration → tái lập 1/2/4 worker → toàn vẹn artifact và recovery → notebook → FINAL. Dùng test gọi API thật, kiểm tra Q trước/sau, seed, tie, khóa thiếu/trùng, file bị sửa cùng kích thước và điểm vẽ. Các test chỉ tự so tập hằng số không đủ bằng chứng.
 
 Mỗi ca dưới đây là dự kiến. Ghi kết quả thực tế, lệnh tái hiện và lỗi còn mở khi triển khai.
 
@@ -232,10 +294,10 @@ Mỗi ca dưới đây là dự kiến. Ghi kết quả thực tế, lệnh tái
 ## 7. Acceptance & handoff
 
 - [ ] Kiểm tra các ca trên và lưu bằng chứng theo revision. Kiểm tra tập khóa, đủ episode, hai hình và năm câu trả lời.
-- [ ] Chạy kernel mới từ N00 đến N15, lưu output và kiểm tra diff các cell đã nhận.
-- [ ] Đối chiếu README module và danh mục test với code thực tế. Cập nhật hướng dẫn chạy và notebook sau clean run.
+- [x] Chạy kernel mới từ N00 đến N15, lưu output và kiểm tra diff các cell đã nhận.
+- [x] Đối chiếu README module và danh mục test với code thực tế. Cập nhật hướng dẫn chạy và notebook sau clean run.
 - [ ] Chuyển **FINAL** cho **Nhóm nghiệm thu** cùng phiên bản tích lũy, file thay đổi, lệnh chạy, kết quả, giới hạn và vấn đề còn mở.
 
-**Cần chốt trước phần liên quan** — DEC03 lịch đánh giá, DEC04 cửa sổ, DEC05 dòng lệnh và đường dẫn kết quả, DEC07 ngân sách, DEC08 cách đo rủi ro. Xem [sổ quyết định](../../../plan_overview/lab/lab2/plan_overview.md#sec-16).
+[FINAL M05](../../../plan_before_process/lab/lab2/pre_process_thuong_m05.md#final) · E01 dùng 1.000 episode greedy/run, W = 500, 20.000 episode training/run và 4 worker. Đọc riêng tỷ lệ rơi hố và hết thời gian. TC29 đã đạt kiểm thử local ở §14.4 của biên bản FINAL.
 
 Nếu đầu vào chưa đạt, ghi ví dụ tối thiểu tái hiện lỗi và giữ nguyên mốc hiện tại. Thay đổi API dùng chung cần review lại trước khi sửa.

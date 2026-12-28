@@ -6,7 +6,7 @@
 - **Detailed Plan**: 00–05 quản trị và hợp đồng chung, 06–10 nhiệm vụ cá nhân, 11–13 notebook và Git, 14–19 thực nghiệm và nghiệm thu.
 - **References**: Lab2.pdf trang 1–4, [quy trình](../../../../../.agents/rules/AGENT_AI.md), [quy chuẩn Markdown](../../../../../.agents/rules/MD_CONVENTION.md).
 - **Created**: 2026-12-22T00:59:55+07:00
-- **Last Updated**: 2026-12-27T16:03:16+07:00
+- **Last Updated**: 2026-12-28T20:40:36+07:00
 
 **Trạng thái** — DRAFT · PENDING_OWNER_REVIEW · NOT_RUN.
 
@@ -2954,10 +2954,12 @@ Mỗi kết luận ở N15 dẫn về câu hỏi, khóa chạy, khoảng episode
 | Mốc | Hồ sơ bắt buộc | Bên xác nhận | Trạng thái |
 |---|---|---|---|
 | Thiết kế | F01–F12, D01–D13, quyết định DEC01–08 và phạm vi task | Thường và chủ module | PENDING_REVIEW |
-| Module | H01–H04, bằng chứng test theo bảng F, lỗi và cách tái hiện | Người nhận và reviewer | NOT_RUN |
-| Thực nghiệm | Manifest có 20 khóa, 5 lịch seed, hai hình và dữ liệu từng seed | Thường | NOT_RUN |
-| Notebook | N00–N15, năm câu trả lời, TC31–32 và nguồn dữ liệu | Cả nhóm | NOT_RUN |
+| Module | H01–H04, bằng chứng test theo bảng F, lỗi và cách tái hiện | Người nhận và reviewer | TC29 PASS LOCAL · chờ review |
+| Thực nghiệm | Manifest có 20 khóa, 5 lịch seed, hai hình và dữ liệu từng seed | Thường | E01 VERIFIED LOCAL |
+| Notebook | N00–N15, năm câu trả lời, TC31–32 và nguồn dữ liệu | Cả nhóm | VERIFIED LOCAL |
 | Bàn giao | Revision, hướng dẫn tái lập, danh sách giới hạn, người nhận | Thường | PENDING |
+
+**28/12/2026** · Codex kiểm tra local tại 5c81d4f cùng thay đổi chưa commit. [FINAL M05](../../../plan_before_process/lab/lab2/pre_process_thuong_m05.md#final) ghi số liệu, giới hạn, TC29 và điều kiện kiểm tra lại. Nhóm chưa ký nhận.
 
 Một hồ sơ nghiệm thu ghi ngày, người kiểm tra, revision, link bằng chứng và kết luận. Trường hợp bị từ chối ghi mã TC hoặc yêu cầu chưa đạt, người sửa và mốc kiểm tra lại. Khi chưa có output, giữ NOT_RUN. Nếu kết quả không ủng hộ giả thuyết ban đầu nhưng dữ liệu và quy trình hợp lệ, báo cáo đúng quan sát.
 

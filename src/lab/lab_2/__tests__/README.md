@@ -1,12 +1,12 @@
 # Lab 2 · Tests
 
-- **Motivation/Background**: H01 cần kiểm chứng trước khi chuyển M02.
-- **Purpose**: Liệt kê test M01.
-- **Overview Pipeline**: Configuration → contracts → environment.
+- **Motivation/Background**: Kiểm chứng từng module và kết quả tích hợp E01.
+- **Purpose**: Tra cứu test M01–M05.
+- **Overview Pipeline**: Configuration → contracts → environment → training → evaluation → notebook.
 - **Detailed Plan**: Test và lệnh chạy.
 - **References**: [M01 Detail](../../../../docs/plan/plan_detail/lab/lab2/plan_detail_nhat_m01.md)
 - **Created**: 2026-12-27T16:11:21+07:00
-- **Last Updated**: 2026-12-28T07:01:58+07:00
+- **Last Updated**: 2026-12-28T20:40:37+07:00
 
 [Configuration tests](test_configuration.py) kiểm tra TC04 và seed-v1. [Contract tests](test_contracts.py) kiểm tra TC33. [Environment tests](test_environment.py) kiểm tra TC01, map 8×8 và runtime. Chạy `python -m pytest -q src/lab/lab_2/__tests__` từ root với môi trường Lab 2.
 
@@ -18,4 +18,6 @@ Bổ sung M03: [test Q-learning](test_q_learning.py) kiểm tra V03, self-loop, 
 
 Bổ sung M04: [test SARSA](test_sarsa.py) kiểm tra đầy đủ `TC14–TC20` và `TC25` (fixture V04 với `a'=1` → `0.19` và `a'=2` → `0.46`, không chọn lại `a'`, self-loop đọc Q trước khi ghi, action mới sau reset, đích/hố, timeout có/không bootstrap và tính tái lập). Chạy: `python -m pytest -q -p no:cacheprovider src/lab/lab_2/__tests__/test_sarsa.py --import-mode=importlib`.
 
-Kết quả review hiện tại: **72 passed, 1 failed** cho toàn Lab 2 với `--import-mode=importlib`. Lỗi kế thừa ở [test cấu hình H01](../config/tests/test_experiment_config.py) gọi `ExperimentConfig.seed` trong khi config có `base_seeds`; chưa sửa ngoài phạm vi Viên.
+M05 kiểm tra [greedy](test_evaluation.py), [ghép seed và worker](test_comparison.py), [artifact và khôi phục](test_results.py), [biểu đồ và tiến độ](test_visualization.py) và [notebook](../notebook/tests/test_notebook_sections.py).
+
+Từ root chạy `python -m pytest -q -rs -p no:cacheprovider src/lab/lab_2`. Ngày 28/12/2026 có 111 ca đạt, một ca tương thích history cũ bị bỏ qua. TC29 kiểm tra tên trường và hai giá trị gamma khi đảo thứ tự run. Cấu hình dùng base_seeds. Test hợp đồng cũ nằm tại [test_contract_availability.py](../src/tests/test_contract_availability.py).
